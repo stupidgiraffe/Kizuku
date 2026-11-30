@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 34981,
+      "stars": 35099,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-11-26T16:45:40Z",
       "license": "Apache-2.0",
-      "stars": 349,
+      "stars": 352,
       "archived": false,
       "fork": false
     },
@@ -58,9 +58,9 @@
       "release_notes": [
         "fix(adb): include NUL terminator in SPAKE2 names to match AOSP/BoringSSL by @LandonMoran in https://github.com/HmnDev-Tech/shevery/pull/400"
       ],
-      "pushed_at": "2026-11-28T19:47:40Z",
+      "pushed_at": "2026-11-29T16:48:31Z",
       "license": "Apache-2.0",
-      "stars": 1792,
+      "stars": 1809,
       "archived": false,
       "fork": false
     },
@@ -69,20 +69,22 @@
       "origin": "curated",
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
-      "head": "dd12c440fcd221c984b16075f62fc70b67d915e7",
-      "head_changes": [],
-      "commit_subject": "feat: M3 Expressive toggles (motion, wavy progress, dialogs, dock style) (#716)",
-      "release": "13.7.0.r3459",
-      "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3459",
-      "release_published": "2026-11-28T06:33:34Z",
-      "release_notes": [
-        "🚀 **Most recent major release — [13.7.0.r3445](https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3445)**",
-        "[Full changelog](https://github.com/thejaustin/ShizukuPlus/blob/master/CHANGELOG.md)",
-        "[13.7.0.r3459](https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3459) _(this release)_ feat: M3 Expressive toggles (motion, wavy progress, dialogs, dock style) (#716)"
+      "head": "3ba8a3f063a75fe986bb25e71152e756d0766aa6",
+      "head_changes": [
+        "Stable batch: boot/reconnect fixes, PR unit-test gate, status and compare docs (#721)"
       ],
-      "pushed_at": "2026-11-28T06:33:28Z",
+      "commit_subject": "Stable batch: boot/reconnect fixes, PR unit-test gate, status and compare docs (#721)",
+      "release": "13.7.0.r3460",
+      "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3460",
+      "release_published": "2026-11-29T14:33:07Z",
+      "release_notes": [
+        "🛠 Fixes & Improvements",
+        "Wireless ADB comes back after a reboot** — Wi-Fi debugging is turned back on when Wi-Fi reconnects, a leftover TCP port setting no longer makes Shizuku+ think Wi-Fi is required, and starting wirelessl",
+        "Auto-disable USB debugging works after a reboot** — the setting is applied again once the phone has started."
+      ],
+      "pushed_at": "2026-11-30T02:23:07Z",
       "license": "Apache-2.0",
-      "stars": 1927,
+      "stars": 1947,
       "archived": false,
       "fork": false
     },
@@ -91,9 +93,12 @@
       "origin": "curated",
       "url": "https://github.com/qianyumeng0228/ShizukuX",
       "description": "ShizukuX 是 Shizuku 的增强分支：让普通应用借助 ADB / Root 特权进程直接调用系统级 API，并内置 Dhizuku、Extra API、Root 兼容桥等高级能力。继承自 ShizukuPlus（Apache 2.0）。",
-      "head": "d76d4a851b998cdca92b68eacafdbb51c4110c11",
-      "head_changes": [],
-      "commit_subject": "Polish Liquid Glass UI and simplify Appearance",
+      "head": "446efaa984eae392451450f6bf2c23b4e392552b",
+      "head_changes": [
+        "Fix lint errors across manager",
+        "Add domestic COS mirrors for module and app stores"
+      ],
+      "commit_subject": "Report R2 bucket usage after store sync",
       "release": "v13.7.0.k2018",
       "release_url": "https://github.com/qianyumeng0228/ShizukuX/releases/tag/v13.7.0.k2018",
       "release_published": "2026-11-21T05:34:29Z",
@@ -102,9 +107,9 @@
         "这是一个可直接覆盖原版 Shizuku 的 Drop-In 包，包名 `moe.shizuku.privileged.api`，使用 AOSP testkey 签名；专门用于 OPPO / ColorOS 系 ROM 上激活 Device Owner，激活后可进入 Dhizuku 模式，使用设备所有者级能力（无线调试常驻、应用冻结/停止、权限管理等）",
         "激活优先以 shell 身份执行，与上游 Dhizuku 的路径一致；应用身份作为回退。`cmd role add-role-holder` 失败不再中断整个激活，`role` 旁路在 `finally` 中强制收回，避免激活失败后留下“任何应用都能跳过 Role 资格”的口子"
       ],
-      "pushed_at": "2026-11-22T21:04:48Z",
+      "pushed_at": "2026-11-30T02:05:05Z",
       "license": "Apache-2.0",
-      "stars": 243,
+      "stars": 249,
       "archived": false,
       "fork": false
     },
@@ -113,18 +118,11 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "d1fb8bb922bdb1b0726b239d44ab7afda7f64765",
+      "head": "10e11ea50fd70db32897f11812e497337b0db355",
       "head_changes": [
-        "fix(receiver): avoid ContextCompat not-exported permission check on Android 12 and below",
-        "fix(receiver): require MANAGER permission for installer result receiver",
-        "Merge pull request #286 from sahuadarsh0/fix/284-dynamic-receiver-registration",
-        "fix(start): stop retrying a refused ADB port write",
-        "fix(watchdog): stop reporting a shutdown as a crash",
-        "fix(home): let stop cancel a start in flight",
-        "fix(start): end the start when its notification is cancelled",
-        "fix(home): keep debugging switches working when state is unreadable"
+        "fix(lab): toggle a switch whose state cannot be read"
       ],
-      "commit_subject": "fix(home): keep debugging switches working when state is unreadable",
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.41-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.41-next",
       "release_published": "2026-11-28T05:27:59Z",
@@ -133,9 +131,9 @@
         "start:** stop retrying a refused ADB port write",
         "receiver:** require MANAGER permission for installer result receiver"
       ],
-      "pushed_at": "2026-11-29T01:54:19Z",
+      "pushed_at": "2026-11-29T12:09:15Z",
       "license": "Apache-2.0",
-      "stars": 2497,
+      "stars": 2606,
       "archived": false,
       "fork": false
     },
@@ -144,20 +142,29 @@
       "origin": "curated",
       "url": "https://github.com/kerneldroid/Nightzuku",
       "description": "Shizuku fork with Material 3 Expressive and Android SDK 37 updates",
-      "head": "01a4d0f0510a43874847f6e08f4ad1de6765b37a",
-      "head_changes": [],
-      "commit_subject": "refactor(module): replace hand-written tar sync codec with commons-compress",
-      "release": "v13.7.1-r63",
-      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r63",
-      "release_published": "2026-11-21T14:48:12Z",
-      "release_notes": [
-        "FD-backed transport and argv trampoline for app_process command lines over 1 MiB (API + server).",
-        "User isolation for Knox and secondary profiles; Security & Access settings tab.",
-        "Wireless ADB boot autostart via Wi-Fi JobScheduler: mDNS ServiceInfoCallback with MulticastLock, ADB Wi-Fi 2.0, TCP port and lockscreen handling, Root/Wireless selector, fallback notifications."
+      "head": "419b17607db744d100af573e5815c6fc03db7805",
+      "head_changes": [
+        "fix(server): add Android 14 IPermissionManager overloads and harden Android17Compat",
+        "fix(boot): fix Android TV ADB start-on-boot and harden manager ADB stack",
+        "fix(server): fix permission bypasses, config persistence race, timers, and IPC leaks",
+        "fix(rust): fix starter --replace SIGKILL, rish FD/fork safety, selinux errno, and lan-starter",
+        "feat(boot): add pre-unlock wireless ADB startup and loopback port scanner",
+        "docs: document Android 17 GSI compatibility findings",
+        "docs: consolidate Android 17 GSI audit",
+        "docs: restore Android 17 credits and Pixel evidence"
       ],
-      "pushed_at": "2026-11-27T07:00:54Z",
+      "commit_subject": "chore(release): bump version counter to r64",
+      "release": "v13.7.1-r64",
+      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r64",
+      "release_published": "2026-11-29T08:04:12Z",
+      "release_notes": [
+        "Version 13.7.1 r64. Signed default, stealth, and compatibility stub APKs are attached.",
+        "Wireless ADB start-on-boot fixed on Android TV, plus Android 14 permission-manager overloads ([#18](https://github.com/kerneldroid/Nightzuku/issues/18)).",
+        "Boot before first unlock: Direct Boot service and loopback port scanner for wireless ADB, based on findings from BombPerry (BombPerry/Shizuku) and Dimlos-jp (Dimzuku) in [discussion #19](https://githu"
+      ],
+      "pushed_at": "2026-11-29T07:53:30Z",
       "license": "Apache-2.0",
-      "stars": 367,
+      "stars": 371,
       "archived": false,
       "fork": false
     },
@@ -166,18 +173,18 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "b971353b8a60bd954a3f47de3580eb200f98d64c",
+      "head": "8c8005a4862fca23ee81b7a329709fef195aae3c",
       "head_changes": [],
-      "commit_subject": "Merge pull request #78 from krishna3163/dependabot/gradle/androidx.security-security-crypto-1.1.0",
+      "commit_subject": "Merge pull request #90 from krishna3163/dependabot/github_actions/github/codeql-action/analyze-4.39.5",
       "release": "latest",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/latest",
       "release_published": "2026-11-08T04:08:07Z",
       "release_notes": [
-        "Automated build from commit b971353b8a60bd954a3f47de3580eb200f98d64c (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
+        "Automated build from commit 8c8005a4862fca23ee81b7a329709fef195aae3c (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
       ],
-      "pushed_at": "2026-11-28T10:24:15Z",
+      "pushed_at": "2026-11-29T13:26:56Z",
       "license": "Apache-2.0",
-      "stars": 53,
+      "stars": 62,
       "archived": false,
       "fork": false
     },
@@ -208,7 +215,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "51d84a2608846416b749292564f062acbacb2438",
+      "head": "11f61671f90adeb4b67c2e6816db2b9796a6a08b",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4",
@@ -219,9 +226,9 @@
         "首页状态只探活一次**：单次 binder 探活失败不再把整页判成「服务未运行」，`onResume` 再校准，减少无效重载与状态闪烁",
         "特权存储代理 `IStorageProxy`**：shell/root 服务进程提供的受限文件接口（列目录 / 开文件 / tar 打包 / 安全解压 / 复制 / 删除 / 建目录 / 存在性），四层访问降级（直连 → shell 管道 → run-as（仅 debuggable）→ content://），所有路径先过白名单与注入校验；第三方应用需在「第三方调用」页单独授权，每次调用写审计"
       ],
-      "pushed_at": "2026-11-29T02:09:07Z",
+      "pushed_at": "2026-11-30T01:56:51Z",
       "license": "Apache-2.0",
-      "stars": 148,
+      "stars": 149,
       "archived": false,
       "fork": false
     },
@@ -243,7 +250,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 1991,
+      "stars": 2010,
       "archived": false,
       "fork": false
     },
@@ -265,7 +272,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1596,
+      "stars": 1598,
       "archived": false,
       "fork": false
     },
@@ -305,7 +312,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 132,
+      "stars": 134,
       "archived": false,
       "fork": false
     },
@@ -327,7 +334,7 @@
       ],
       "pushed_at": "2026-11-08T08:59:44Z",
       "license": "Apache-2.0",
-      "stars": 261,
+      "stars": 263,
       "archived": false,
       "fork": true
     },
@@ -347,7 +354,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7141,
+      "stars": 7152,
       "archived": false,
       "fork": true
     },
@@ -369,7 +376,7 @@
       ],
       "pushed_at": "2026-11-28T23:51:28Z",
       "license": "GPL-3.0",
-      "stars": 4349,
+      "stars": 4403,
       "archived": false,
       "fork": false
     },
@@ -475,7 +482,7 @@
       "release_notes": [],
       "pushed_at": "2026-09-05T13:41:25Z",
       "license": "Apache-2.0",
-      "stars": 46,
+      "stars": 47,
       "archived": false,
       "fork": false
     },
