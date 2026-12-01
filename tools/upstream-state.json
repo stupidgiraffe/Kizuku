@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35099,
+      "stars": 35209,
       "archived": false,
       "fork": false
     },
@@ -27,9 +27,11 @@
       "origin": "curated",
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
-      "head": "d6fb5372528f029005899507d42fd9efb8088ccf",
-      "head_changes": [],
-      "commit_subject": "fix(build): use the stable NDK r29 (29.0.14206865)",
+      "head": "2f023662b1abeb5c698e23d3c7cc4adea68745e2",
+      "head_changes": [
+        "build: bump api from `2f28052` to `309e12a` (#189)"
+      ],
+      "commit_subject": "build: bump api from `2f28052` to `309e12a` (#189)",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
       "release_published": "2026-11-09T05:40:05Z",
@@ -38,9 +40,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-11-26T16:45:40Z",
+      "pushed_at": "2026-11-30T22:18:18Z",
       "license": "Apache-2.0",
-      "stars": 352,
+      "stars": 358,
       "archived": false,
       "fork": false
     },
@@ -58,9 +60,9 @@
       "release_notes": [
         "fix(adb): include NUL terminator in SPAKE2 names to match AOSP/BoringSSL by @LandonMoran in https://github.com/HmnDev-Tech/shevery/pull/400"
       ],
-      "pushed_at": "2026-11-29T16:48:31Z",
+      "pushed_at": "2026-11-30T19:04:30Z",
       "license": "Apache-2.0",
-      "stars": 1809,
+      "stars": 1813,
       "archived": false,
       "fork": false
     },
@@ -69,11 +71,9 @@
       "origin": "curated",
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
-      "head": "3ba8a3f063a75fe986bb25e71152e756d0766aa6",
-      "head_changes": [
-        "Stable batch: boot/reconnect fixes, PR unit-test gate, status and compare docs (#721)"
-      ],
-      "commit_subject": "Stable batch: boot/reconnect fixes, PR unit-test gate, status and compare docs (#721)",
+      "head": "9dfc606f27cf222432430e0c8b52f16db0c2e6c4",
+      "head_changes": [],
+      "commit_subject": "Update copyright notice in NOTICE file",
       "release": "13.7.0.r3460",
       "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3460",
       "release_published": "2026-11-29T14:33:07Z",
@@ -82,9 +82,9 @@
         "Wireless ADB comes back after a reboot** — Wi-Fi debugging is turned back on when Wi-Fi reconnects, a leftover TCP port setting no longer makes Shizuku+ think Wi-Fi is required, and starting wirelessl",
         "Auto-disable USB debugging works after a reboot** — the setting is applied again once the phone has started."
       ],
-      "pushed_at": "2026-11-30T02:23:07Z",
+      "pushed_at": "2026-11-30T23:19:19Z",
       "license": "Apache-2.0",
-      "stars": 1947,
+      "stars": 1951,
       "archived": false,
       "fork": false
     },
@@ -93,23 +93,23 @@
       "origin": "curated",
       "url": "https://github.com/qianyumeng0228/ShizukuX",
       "description": "ShizukuX 是 Shizuku 的增强分支：让普通应用借助 ADB / Root 特权进程直接调用系统级 API，并内置 Dhizuku、Extra API、Root 兼容桥等高级能力。继承自 ShizukuPlus（Apache 2.0）。",
-      "head": "446efaa984eae392451450f6bf2c23b4e392552b",
+      "head": "57621da61b7dc2e2fc4a4472095147b34de4ab60",
       "head_changes": [
-        "Fix lint errors across manager",
-        "Add domestic COS mirrors for module and app stores"
+        "Ignore cross-flavor UniquePermission lint false positive",
+        "Stage WebUI module scripts under /data/local/tmp"
       ],
-      "commit_subject": "Report R2 bucket usage after store sync",
-      "release": "v13.7.0.k2018",
-      "release_url": "https://github.com/qianyumeng0228/ShizukuX/releases/tag/v13.7.0.k2018",
-      "release_published": "2026-11-21T05:34:29Z",
+      "commit_subject": "Stage WebUI module scripts under /data/local/tmp",
+      "release": "v13.7.0.k2019",
+      "release_url": "https://github.com/qianyumeng0228/ShizukuX/releases/tag/v13.7.0.k2019",
+      "release_published": "2026-11-30T04:21:29Z",
       "release_notes": [
-        "本版本首次随 Release 提供 **OPPO / ColorOS 专用的 AOSP testkey 签名 Drop-In 包**：不用退出系统账户，也不用删除工作资料或应用分身，即可把 ShizukuX 激活为设备所有者（Device Owner）。同时修复 OPPO 签名包的内置更新通道，避免它被推送普通 Drop-In 更新后报 `INSTALL_FAILED_UPDATE_INCOMPA",
-        "这是一个可直接覆盖原版 Shizuku 的 Drop-In 包，包名 `moe.shizuku.privileged.api`，使用 AOSP testkey 签名；专门用于 OPPO / ColorOS 系 ROM 上激活 Device Owner，激活后可进入 Dhizuku 模式，使用设备所有者级能力（无线调试常驻、应用冻结/停止、权限管理等）",
-        "激活优先以 shell 身份执行，与上游 Dhizuku 的路径一致；应用身份作为回退。`cmd role add-role-holder` 失败不再中断整个激活，`role` 旁路在 `finally` 中强制收回，避免激活失败后留下“任何应用都能跳过 Role 资格”的口子"
+        "版本亮点：液态玻璃界面收口 + 模块 WebUI 强制模式修复 + 商店镜像迁入 Cloudflare R2",
+        "本版完成液态玻璃界面的最后一轮统一与外观项精简，修复模块 WebUI 在 SELinux Enforcing 设备上执行脚本报 `exit 127` 的问题，并把模块/应用商店镜像从腾讯云 COS 迁到 Cloudflare R2。商店同步现在会清理过期对象并逐个校验 catalog 下载地址；旧 COS 商店与更新包链路继续保留。",
+        "商店镜像从腾讯云 COS 切换到 Cloudflare R2，`cdn.shizukux.xyz/store` 继续作为统一入口，客户端无需改地址"
       ],
-      "pushed_at": "2026-11-30T02:05:05Z",
+      "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 249,
+      "stars": 253,
       "archived": false,
       "fork": false
     },
@@ -118,22 +118,21 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "10e11ea50fd70db32897f11812e497337b0db355",
+      "head": "0ebd34a3f12c94e2e9f37c522fb45c8c2224dcd8",
       "head_changes": [
-        "fix(lab): toggle a switch whose state cannot be read"
+        "fix(start): stop the no-network retry loop"
       ],
-      "commit_subject": "chore(i18n): new translations from Crowdin",
-      "release": "v14.0.41-next",
-      "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.41-next",
-      "release_published": "2026-11-28T05:27:59Z",
+      "commit_subject": "chore: bump version to 14.0.42 [skip ci]",
+      "release": "v14.0.42-next",
+      "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.42-next",
+      "release_published": "2026-11-30T19:38:17Z",
       "release_notes": [
-        "watchdog:** stop reporting a shutdown as a crash",
-        "start:** stop retrying a refused ADB port write",
-        "receiver:** require MANAGER permission for installer result receiver"
+        "Full Changelog**: https://github.com/rushiranpise/Shizuku-Next/compare/v14.0.41-next...v14.0.42-next",
+        "[Scan report](https://www.virustotal.com/gui/file/593eba6e17923d5e45ba8ce6badc972cfcb6706db60b05e3a29b2d4f9a182005)"
       ],
-      "pushed_at": "2026-11-29T12:09:15Z",
+      "pushed_at": "2026-11-30T19:30:43Z",
       "license": "Apache-2.0",
-      "stars": 2606,
+      "stars": 2680,
       "archived": false,
       "fork": false
     },
@@ -142,29 +141,28 @@
       "origin": "curated",
       "url": "https://github.com/kerneldroid/Nightzuku",
       "description": "Shizuku fork with Material 3 Expressive and Android SDK 37 updates",
-      "head": "419b17607db744d100af573e5815c6fc03db7805",
+      "head": "d58cecf158aaddee2781b7f741905a70ac09c2ca",
       "head_changes": [
-        "fix(server): add Android 14 IPermissionManager overloads and harden Android17Compat",
-        "fix(boot): fix Android TV ADB start-on-boot and harden manager ADB stack",
-        "fix(server): fix permission bypasses, config persistence race, timers, and IPC leaks",
-        "fix(rust): fix starter --replace SIGKILL, rish FD/fork safety, selinux errno, and lan-starter",
-        "feat(boot): add pre-unlock wireless ADB startup and loopback port scanner",
-        "docs: document Android 17 GSI compatibility findings",
-        "docs: consolidate Android 17 GSI audit",
-        "docs: restore Android 17 credits and Pixel evidence"
+        "docs: rewrite documentation, add Automation & Intents and security policy, streamline README",
+        "feat(manager): add Automation & Intents control plane, remove ADB Modules & LPE Connectors, streamline settings and icons",
+        "feat(adb): add TCP auto-switch, optional ADB auto-disable, Nightzuku wiki links, and NightDog scope docs",
+        "fix(manager): fix ADB start races, forced mode, loopback TCP, A17 grant, alternate IDs, NightDog revive, and TV/Wear settings",
+        "fix: harden control plane, boot handoff, NightDog revive, starter split-APK, and lan-starter guard",
+        "chore(api): bump nightzuku-api submodule to v13.2.2",
+        "chore(release): bump version counter to r65 and update api submodule"
       ],
-      "commit_subject": "chore(release): bump version counter to r64",
-      "release": "v13.7.1-r64",
-      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r64",
-      "release_published": "2026-11-29T08:04:12Z",
+      "commit_subject": "docs(readme): credit thedjchi for feature ideas",
+      "release": "v13.7.1-r65",
+      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r65",
+      "release_published": "2026-11-30T15:59:06Z",
       "release_notes": [
-        "Version 13.7.1 r64. Signed default, stealth, and compatibility stub APKs are attached.",
-        "Wireless ADB start-on-boot fixed on Android TV, plus Android 14 permission-manager overloads ([#18](https://github.com/kerneldroid/Nightzuku/issues/18)).",
-        "Boot before first unlock: Direct Boot service and loopback port scanner for wireless ADB, based on findings from BombPerry (BombPerry/Shizuku) and Dimlos-jp (Dimzuku) in [discussion #19](https://githu"
+        "This release introduces a major architectural cleanup, a new authenticated Automation & Intents control plane, ADB/boot reliability fixes, and `nightzuku-api` v13.2.2.",
+        "Removed ADB Modules** (embedded runtime, WebUI asset server, JS bridge, module catalog, installer, and updater).",
+        "Removed LPE Connectors** (`ShizukuConnectorProvider` and obsolete `test_activator.sh`)."
       ],
-      "pushed_at": "2026-11-29T07:53:30Z",
+      "pushed_at": "2026-11-30T16:51:47Z",
       "license": "Apache-2.0",
-      "stars": 371,
+      "stars": 372,
       "archived": false,
       "fork": false
     },
@@ -173,18 +171,29 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "8c8005a4862fca23ee81b7a329709fef195aae3c",
-      "head_changes": [],
-      "commit_subject": "Merge pull request #90 from krishna3163/dependabot/github_actions/github/codeql-action/analyze-4.39.5",
+      "head": "6b77720b900470d6382bf221fccb942a996de364",
+      "head_changes": [
+        "fix(#96): strip 'adb shell' prefix in on-device terminal and handle starter command when Shizuku is already running",
+        "ui(labs): use Material theme colors and add dismiss button on default installer banner",
+        "feat(ui): add an antigravity mode to the app shell",
+        "fix: stop logging the ADB key, release the module WebView, and drop dead UI code",
+        "Merge pull request #97 from krishna3163/codex/labs-ui-batch-controls-ci",
+        "feat: finish core labs controls and permission summaries",
+        "Add safe mode power option and fix CI compile errors",
+        "Add status bar icon presets to SystemUI tuner",
+        "Record audio and screen security Labs audit",
+        "Merge pull request #98 from krishna3163/codex/labs-ui-batch-controls-ci"
+      ],
+      "commit_subject": "Merge pull request #98 from krishna3163/codex/labs-ui-batch-controls-ci",
       "release": "latest",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/latest",
       "release_published": "2026-11-08T04:08:07Z",
       "release_notes": [
-        "Automated build from commit 8c8005a4862fca23ee81b7a329709fef195aae3c (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
+        "Automated build from commit da35f0c426e8d4ea8e2f14e9e0e2b9b0f6e569f4 (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
       ],
-      "pushed_at": "2026-11-29T13:26:56Z",
+      "pushed_at": "2026-11-30T16:41:25Z",
       "license": "Apache-2.0",
-      "stars": 62,
+      "stars": 68,
       "archived": false,
       "fork": false
     },
@@ -215,7 +224,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "11f61671f90adeb4b67c2e6816db2b9796a6a08b",
+      "head": "be1280c505f4edb0928bd3d15ede9ea6b284b477",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4",
@@ -226,9 +235,9 @@
         "首页状态只探活一次**：单次 binder 探活失败不再把整页判成「服务未运行」，`onResume` 再校准，减少无效重载与状态闪烁",
         "特权存储代理 `IStorageProxy`**：shell/root 服务进程提供的受限文件接口（列目录 / 开文件 / tar 打包 / 安全解压 / 复制 / 删除 / 建目录 / 存在性），四层访问降级（直连 → shell 管道 → run-as（仅 debuggable）→ content://），所有路径先过白名单与注入校验；第三方应用需在「第三方调用」页单独授权，每次调用写审计"
       ],
-      "pushed_at": "2026-11-30T01:56:51Z",
+      "pushed_at": "2026-12-01T02:17:55Z",
       "license": "Apache-2.0",
-      "stars": 149,
+      "stars": 155,
       "archived": false,
       "fork": false
     },
@@ -250,7 +259,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2010,
+      "stars": 2022,
       "archived": false,
       "fork": false
     },
@@ -272,7 +281,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1598,
+      "stars": 1597,
       "archived": false,
       "fork": false
     },
@@ -312,7 +321,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 134,
+      "stars": 138,
       "archived": false,
       "fork": false
     },
@@ -354,7 +363,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7152,
+      "stars": 7165,
       "archived": false,
       "fork": true
     },
@@ -376,7 +385,7 @@
       ],
       "pushed_at": "2026-11-28T23:51:28Z",
       "license": "GPL-3.0",
-      "stars": 4403,
+      "stars": 4453,
       "archived": false,
       "fork": false
     },
@@ -429,9 +438,14 @@
       "origin": "curated",
       "url": "https://github.com/Youngupdatesource/fOxygen",
       "description": "fOxygen: ADB/Root environment manager for Android with plugins, WebUI, permission manager, and an axsh terminal shell. Fork of AxManager.",
-      "head": "243a9ed842afeb74a0a2180fc56df12c7ea246b4",
-      "head_changes": [],
-      "commit_subject": "Release v1.4 (30000)",
+      "head": "c617f18c8397212bd470603761b1952fdc89f641",
+      "head_changes": [
+        "Add Process Manager; fix QuickShell foreground commands being treated as background tasks",
+        "redesign task manager ui",
+        "fix animation error",
+        "fix animation error, adjust search function in procces manager"
+      ],
+      "commit_subject": "fix animation error, adjust search function in procces manager",
       "release": "v1.4",
       "release_url": "https://github.com/Youngupdatesource/fOxygen/releases/tag/v1.4",
       "release_published": "2026-11-20T11:12:31Z",
@@ -440,7 +454,7 @@
         "Direct AIDL v3 Server & Rootless Support**: Updated `AxeronService`, `ClientCapability`, `AxshServer`, and `ShellBinderRequestHandler` to implement the official API v3 AIDL methods (`newAxshProcess`, ",
         "Privilege Manager Terminal Launch Fix**: Fixed `TerminalAppDialog` (`libtermux.so`) Launch cancellation in `Privilege.kt` by hoisting the coroutine scope outside the dialog condition, added parent dir"
       ],
-      "pushed_at": "2026-11-20T11:12:31Z",
+      "pushed_at": "2026-11-30T23:45:50Z",
       "license": "Apache-2.0",
       "stars": 22,
       "archived": false,
