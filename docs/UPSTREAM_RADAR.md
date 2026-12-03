@@ -1,28 +1,21 @@
 # Kizuku upstream radar
 
-Last changed: 2026-12-02 02:39 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
+Last changed: 2026-12-03 02:41 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
 
 Source discovery is best-effort and not exhaustive. No upstream code, APKs, or dependencies are copied or upgraded.
 
 ## Recent signals
 
-- **[d4rken-org/porter](https://github.com/d4rken-org/porter)** — New HEAD fix(ci): keep Robolectric's android-all jars between test runs
-  - fix(ci): keep Robolectric's android-all jars between test runs
 - **[rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** — New HEAD chore(i18n): new translations from Crowdin
+  - fix(firewall): prune uninstalled apps so the firewall can be turned off
+  - fix(firewall): guard partial enumeration, lookup failures, and concurrent prunes
+  - Merge pull request #308 from sahuadarsh0/fix/307-firewall-uninstalled-app
 - **[cr1437/Shizako](https://github.com/cr1437/Shizako)** — New HEAD docs: 刷新徽章计数
-- **[krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku)** — New HEAD Prevent signature diagnostics from blocking APK artifacts
-  - Integrate release signing and module updates
-  - Merge pull request #102 from krishna3163/codex/labs-ui-batch-controls-ci
-  - v2.0.0: Redesign Modules Hub, clean up UI with Info dialogs, and adaptive navigation
-- **[iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku)** — New HEAD Bump gradle-wrapper from 9.9.2 to 9.9.3 in the maven-dependencies group (#365)
 
 ## Feature opportunities to evaluate
 
-- **ADB activation and service recovery** — [d4rken-org/porter](https://github.com/d4rken-org/porter): fix(ci): keep Robolectric's android-all jars between test runs
-- **Review change against Kizuku feature gaps** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): chore(i18n): new translations from Crowdin
-- **Capability security and grants** — [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku): Integrate release signing and module updates
+- **ADB activation and service recovery** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): fix(firewall): prune uninstalled apps so the firewall can be turned off
 - **Android 16/17 and stock Shizuku compatibility** — [cr1437/Shizako](https://github.com/cr1437/Shizako): docs: 刷新徽章计数
-- **Device Owner / Dhizuku interoperability** — [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku): Bump gradle-wrapper from 9.9.2 to 9.9.3 in the maven-dependencies group (#365)
 
 ## Tracked projects
 
@@ -30,19 +23,19 @@ Source discovery is best-effort and not exhaustive. No upstream code, APKs, or d
 |---|---|---|---|---|
 | [AMINODa/aMiNo-App](https://github.com/AMINODa/aMiNo-App) | ADB workflows and client compatibility | v1.4.2 | 2026-11-10 | Apache-2.0 |
 | [corvexis/Axora](https://github.com/corvexis/Axora) | Axeron family alternative | 26.10.21 | 2026-10-21 | Apache-2.0 |
-| [cr1437/Shizako](https://github.com/cr1437/Shizako) | compatibility and manager UX | zako4 | 2026-12-01 | Apache-2.0 |
+| [cr1437/Shizako](https://github.com/cr1437/Shizako) | compatibility and manager UX | zako4 | 2026-12-02 | Apache-2.0 |
 | [d4rken-org/porter](https://github.com/d4rken-org/porter) | compatibility, companion, authorization | v0.8.2-rc0 | 2026-12-01 | Apache-2.0 |
 | [fahrez182/AxManager](https://github.com/fahrez182/AxManager) | Axeron, plugins, WebUI and security | v3.0.0 | 2026-11-01 | Apache-2.0 |
-| [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery) | UX, permissions, Dhizuku, modules | 15.0.r1102 | 2026-11-30 | Apache-2.0 |
+| [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery) | UX, permissions, Dhizuku, modules | 15.0.r1102 | 2026-12-02 | Apache-2.0 |
 | [HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku) | device and wireless fixes | v13.6.2 | 2026-11-08 | Apache-2.0 |
 | [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku) | Device Owner protocol reference | v2.13.1 | 2026-12-01 | GPL-3.0 |
-| [kerneldroid/Nightzuku](https://github.com/kerneldroid/Nightzuku) | Android platform fixes; paused project | v13.7.1-r65 | 2026-11-30 | Apache-2.0 |
-| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | latest | 2026-12-01 | Apache-2.0 |
+| [kerneldroid/Nightzuku](https://github.com/kerneldroid/Nightzuku) | Android platform fixes; paused project | v13.7.1-r65 | 2026-12-02 | Apache-2.0 |
+| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | latest | 2026-12-02 | Apache-2.0 |
 | [qianyumeng0228/ShizukuX](https://github.com/qianyumeng0228/ShizukuX) | compatibility features | v13.7.0.k2019 | 2026-11-30 | Apache-2.0 |
 | [revBlackCore/RevCoreManager](https://github.com/revBlackCore/RevCoreManager) | Axora-derived plugin runtime compatibility and UI reference | v26.10.21.r1 | 2026-11-17 | Apache-2.0 |
 | [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku) | baseline protocol | v13.6.0 | 2025-06-18 | Apache-2.0 |
 | [roro2239/Stellar](https://github.com/roro2239/Stellar) | boot recovery and script execution | v1.1(101000) | 2026-10-18 | MPL-2.0 |
-| [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) | ADB and diagnostics | v14.0.42-next | 2026-12-01 | Apache-2.0 |
+| [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) | ADB and diagnostics | v14.0.42-next | 2026-12-03 | Apache-2.0 |
 | [Sharif-bot-cmd/ShizuPosed](https://github.com/Sharif-bot-cmd/ShizuPosed) | optional Labs inspiration | 1.5.1 | 2026-11-22 | Apache-2.0 |
 | [thedjchi/Shizuku](https://github.com/thedjchi/Shizuku) | legacy startup and automation | v13.7.0-thedjchi | 2026-07-15 | Apache-2.0 |
 | [thejaustin/ShizukuPlus](https://github.com/thejaustin/ShizukuPlus) | extended compatibility and SU bridge | 13.7.0.r3460 | 2026-12-01 | Apache-2.0 |

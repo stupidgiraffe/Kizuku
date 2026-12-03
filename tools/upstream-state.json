@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35301,
+      "stars": 35386,
       "archived": false,
       "fork": false
     },
@@ -28,9 +28,7 @@
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
       "head": "eaca735dc47a626ed35f040068b832a4bdbb4ea1",
-      "head_changes": [
-        "fix(ci): keep Robolectric's android-all jars between test runs"
-      ],
+      "head_changes": [],
       "commit_subject": "fix(ci): keep Robolectric's android-all jars between test runs",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
@@ -42,7 +40,7 @@
       ],
       "pushed_at": "2026-12-01T21:41:50Z",
       "license": "Apache-2.0",
-      "stars": 363,
+      "stars": 369,
       "archived": false,
       "fork": false
     },
@@ -60,9 +58,9 @@
       "release_notes": [
         "fix(adb): include NUL terminator in SPAKE2 names to match AOSP/BoringSSL by @LandonMoran in https://github.com/HmnDev-Tech/shevery/pull/400"
       ],
-      "pushed_at": "2026-11-30T19:04:30Z",
+      "pushed_at": "2026-12-02T11:36:53Z",
       "license": "Apache-2.0",
-      "stars": 1823,
+      "stars": 1832,
       "archived": false,
       "fork": false
     },
@@ -84,7 +82,7 @@
       ],
       "pushed_at": "2026-12-01T12:28:17Z",
       "license": "Apache-2.0",
-      "stars": 1959,
+      "stars": 1971,
       "archived": false,
       "fork": false
     },
@@ -106,7 +104,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 256,
+      "stars": 254,
       "archived": false,
       "fork": false
     },
@@ -115,8 +113,16 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "e70800417c0db0c5997a80cd1888d7213c7c7dee",
-      "head_changes": [],
+      "head": "565b84d8737fc82a9527c006b0b60c2ce7739d0a",
+      "head_changes": [
+        "fix(firewall): prune uninstalled apps so the firewall can be turned off",
+        "fix(firewall): guard partial enumeration, lookup failures, and concurrent prunes",
+        "Merge pull request #308 from sahuadarsh0/fix/307-firewall-uninstalled-app",
+        "fix(firewall): prune blocks from deleted profiles",
+        "feat(start)!: require opt-in for ADB fallback from root",
+        "fix(settings): let Start without Wi-Fi settings be overridden",
+        "fix(settings): keep unavailable Root visible in start method dialog"
+      ],
       "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.42-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.42-next",
@@ -125,9 +131,9 @@
         "Full Changelog**: https://github.com/rushiranpise/Shizuku-Next/compare/v14.0.41-next...v14.0.42-next",
         "[Scan report](https://www.virustotal.com/gui/file/593eba6e17923d5e45ba8ce6badc972cfcb6706db60b05e3a29b2d4f9a182005)"
       ],
-      "pushed_at": "2026-12-01T21:28:36Z",
+      "pushed_at": "2026-12-03T02:36:49Z",
       "license": "Apache-2.0",
-      "stars": 2726,
+      "stars": 2761,
       "archived": false,
       "fork": false
     },
@@ -147,9 +153,9 @@
         "Removed ADB Modules** (embedded runtime, WebUI asset server, JS bridge, module catalog, installer, and updater).",
         "Removed LPE Connectors** (`ShizukuConnectorProvider` and obsolete `test_activator.sh`)."
       ],
-      "pushed_at": "2026-11-30T16:51:47Z",
+      "pushed_at": "2026-12-02T17:15:32Z",
       "license": "Apache-2.0",
-      "stars": 374,
+      "stars": 379,
       "archived": false,
       "fork": false
     },
@@ -159,18 +165,7 @@
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
       "head": "cd2f93a05b8ec7129bc1f21043ba6c20417ca04c",
-      "head_changes": [
-        "Integrate release signing and module updates",
-        "Merge pull request #102 from krishna3163/codex/labs-ui-batch-controls-ci",
-        "v2.0.0: Redesign Modules Hub, clean up UI with Info dialogs, and adaptive navigation",
-        "Merge pull request #103 from krishna3163/codex/labs-ui-batch-controls-ci",
-        "Fix CI release build: remove bundleRelease conflict with ABI splits, plus UI & Store updates",
-        "Clean up Audio/MixedAudio UI with Info dialogs and enhance WallYou settings",
-        "Fix store thumbnail OOM and add Gmail bug report option",
-        "Merge pull request #104 from krishna3163/codex/labs-ui-batch-controls-ci",
-        "Fix APK workflow and Kotlin build errors",
-        "Prevent signature diagnostics from blocking APK artifacts"
-      ],
+      "head_changes": [],
       "commit_subject": "Prevent signature diagnostics from blocking APK artifacts",
       "release": "latest",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/latest",
@@ -178,9 +173,9 @@
       "release_notes": [
         "Automated build from commit da35f0c426e8d4ea8e2f14e9e0e2b9b0f6e569f4 (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
       ],
-      "pushed_at": "2026-12-01T19:27:53Z",
+      "pushed_at": "2026-12-02T17:27:22Z",
       "license": "Apache-2.0",
-      "stars": 76,
+      "stars": 82,
       "archived": false,
       "fork": false
     },
@@ -211,7 +206,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "a93ff979b08c78c3ca8f5d76a3ab3e56a877e072",
+      "head": "ed75df815f2f21624f42e73c944499e522428a38",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4",
@@ -222,9 +217,9 @@
         "首页状态只探活一次**：单次 binder 探活失败不再把整页判成「服务未运行」，`onResume` 再校准，减少无效重载与状态闪烁",
         "特权存储代理 `IStorageProxy`**：shell/root 服务进程提供的受限文件接口（列目录 / 开文件 / tar 打包 / 安全解压 / 复制 / 删除 / 建目录 / 存在性），四层访问降级（直连 → shell 管道 → run-as（仅 debuggable）→ content://），所有路径先过白名单与注入校验；第三方应用需在「第三方调用」页单独授权，每次调用写审计"
       ],
-      "pushed_at": "2026-12-01T21:15:03Z",
+      "pushed_at": "2026-12-02T16:51:11Z",
       "license": "Apache-2.0",
-      "stars": 170,
+      "stars": 182,
       "archived": false,
       "fork": false
     },
@@ -246,7 +241,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2035,
+      "stars": 2050,
       "archived": false,
       "fork": false
     },
@@ -268,7 +263,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1599,
+      "stars": 1600,
       "archived": false,
       "fork": false
     },
@@ -290,7 +285,7 @@
       ],
       "pushed_at": "2026-10-21T08:40:43Z",
       "license": "Apache-2.0",
-      "stars": 25,
+      "stars": 26,
       "archived": false,
       "fork": false
     },
@@ -308,7 +303,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 141,
+      "stars": 148,
       "archived": false,
       "fork": false
     },
@@ -330,7 +325,7 @@
       ],
       "pushed_at": "2026-11-08T08:59:44Z",
       "license": "Apache-2.0",
-      "stars": 263,
+      "stars": 266,
       "archived": false,
       "fork": true
     },
@@ -350,7 +345,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7181,
+      "stars": 7194,
       "archived": false,
       "fork": true
     },
@@ -372,7 +367,7 @@
       ],
       "pushed_at": "2026-12-01T21:29:38Z",
       "license": "GPL-3.0",
-      "stars": 4494,
+      "stars": 4527,
       "archived": false,
       "fork": false
     },
@@ -438,7 +433,7 @@
       ],
       "pushed_at": "2026-11-30T23:45:50Z",
       "license": "Apache-2.0",
-      "stars": 22,
+      "stars": 23,
       "archived": false,
       "fork": true
     },
