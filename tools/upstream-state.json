@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35386,
+      "stars": 35469,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-01T21:41:50Z",
       "license": "Apache-2.0",
-      "stars": 369,
+      "stars": 372,
       "archived": false,
       "fork": false
     },
@@ -60,7 +60,7 @@
       ],
       "pushed_at": "2026-12-02T11:36:53Z",
       "license": "Apache-2.0",
-      "stars": 1832,
+      "stars": 1836,
       "archived": false,
       "fork": false
     },
@@ -82,7 +82,7 @@
       ],
       "pushed_at": "2026-12-01T12:28:17Z",
       "license": "Apache-2.0",
-      "stars": 1971,
+      "stars": 1977,
       "archived": false,
       "fork": false
     },
@@ -104,7 +104,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 254,
+      "stars": 259,
       "archived": false,
       "fork": false
     },
@@ -113,17 +113,20 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "565b84d8737fc82a9527c006b0b60c2ce7739d0a",
+      "head": "16c189816d0107bfef3b825c64f53b92ebd027b9",
       "head_changes": [
-        "fix(firewall): prune uninstalled apps so the firewall can be turned off",
-        "fix(firewall): guard partial enumeration, lookup failures, and concurrent prunes",
-        "Merge pull request #308 from sahuadarsh0/fix/307-firewall-uninstalled-app",
-        "fix(firewall): prune blocks from deleted profiles",
-        "feat(start)!: require opt-in for ADB fallback from root",
-        "fix(settings): let Start without Wi-Fi settings be overridden",
-        "fix(settings): keep unavailable Root visible in start method dialog"
+        "Merge pull request #315 from kasimeka/fix/hiding-unrecorded-putback",
+        "Merge pull request #318 from kasimeka/fix/adb-without-dev-options-transport",
+        "ci: add AI issue and pull request fixes",
+        "ci: lint before building an automated fix",
+        "ci: only fix PRs when a comment asks",
+        "ci: disable thinking so the fix gets a reply",
+        "ci: stop commenting when no fix is found",
+        "ci: run the fix from triage and report findings",
+        "ci: skip a fix when one is already open",
+        "ci: ignore fix branches from closed pull requests"
       ],
-      "commit_subject": "chore(i18n): new translations from Crowdin",
+      "commit_subject": "ci: ignore fix branches from closed pull requests",
       "release": "v14.0.42-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.42-next",
       "release_published": "2026-11-30T19:38:17Z",
@@ -131,9 +134,9 @@
         "Full Changelog**: https://github.com/rushiranpise/Shizuku-Next/compare/v14.0.41-next...v14.0.42-next",
         "[Scan report](https://www.virustotal.com/gui/file/593eba6e17923d5e45ba8ce6badc972cfcb6706db60b05e3a29b2d4f9a182005)"
       ],
-      "pushed_at": "2026-12-03T02:36:49Z",
+      "pushed_at": "2026-12-03T19:44:53Z",
       "license": "Apache-2.0",
-      "stars": 2761,
+      "stars": 2792,
       "archived": false,
       "fork": false
     },
@@ -155,7 +158,7 @@
       ],
       "pushed_at": "2026-12-02T17:15:32Z",
       "license": "Apache-2.0",
-      "stars": 379,
+      "stars": 380,
       "archived": false,
       "fork": false
     },
@@ -175,7 +178,7 @@
       ],
       "pushed_at": "2026-12-02T17:27:22Z",
       "license": "Apache-2.0",
-      "stars": 82,
+      "stars": 83,
       "archived": false,
       "fork": false
     },
@@ -197,7 +200,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 50,
+      "stars": 51,
       "archived": false,
       "fork": true
     },
@@ -206,7 +209,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "ed75df815f2f21624f42e73c944499e522428a38",
+      "head": "6747e9af81c2e4d9548094d368477567515b47b0",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4",
@@ -217,9 +220,9 @@
         "首页状态只探活一次**：单次 binder 探活失败不再把整页判成「服务未运行」，`onResume` 再校准，减少无效重载与状态闪烁",
         "特权存储代理 `IStorageProxy`**：shell/root 服务进程提供的受限文件接口（列目录 / 开文件 / tar 打包 / 安全解压 / 复制 / 删除 / 建目录 / 存在性），四层访问降级（直连 → shell 管道 → run-as（仅 debuggable）→ content://），所有路径先过白名单与注入校验；第三方应用需在「第三方调用」页单独授权，每次调用写审计"
       ],
-      "pushed_at": "2026-12-02T16:51:11Z",
+      "pushed_at": "2026-12-03T18:50:59Z",
       "license": "Apache-2.0",
-      "stars": 182,
+      "stars": 196,
       "archived": false,
       "fork": false
     },
@@ -241,7 +244,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2050,
+      "stars": 2059,
       "archived": false,
       "fork": false
     },
@@ -263,7 +266,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1600,
+      "stars": 1603,
       "archived": false,
       "fork": false
     },
@@ -303,7 +306,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 148,
+      "stars": 151,
       "archived": false,
       "fork": false
     },
@@ -345,7 +348,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7194,
+      "stars": 7207,
       "archived": false,
       "fork": true
     },
@@ -367,7 +370,7 @@
       ],
       "pushed_at": "2026-12-01T21:29:38Z",
       "license": "GPL-3.0",
-      "stars": 4527,
+      "stars": 4552,
       "archived": false,
       "fork": false
     },
@@ -473,7 +476,7 @@
       "release_notes": [],
       "pushed_at": "2026-09-05T13:41:25Z",
       "license": "Apache-2.0",
-      "stars": 47,
+      "stars": 48,
       "archived": false,
       "fork": false
     },
@@ -585,6 +588,24 @@
       "archived": false,
       "fork": false
     },
+    "retrom-project/cmvs-rs": {
+      "name": "retrom-project/cmvs-rs",
+      "origin": "GitHub search",
+      "url": "https://github.com/retrom-project/cmvs-rs",
+      "description": "Retrom browser integration fork of Shizuku-in/cmvs-rs",
+      "head": "7a8cb372f13da50b7d81454a9ceae599e43ca1f0",
+      "head_changes": [],
+      "commit_subject": "ci(retrom): remove upstream desktop workflows and branch-push CI trigger (#2)",
+      "release": "retrom-core-gdae2df5a4538-r1",
+      "release_url": "https://github.com/retrom-project/cmvs-rs/releases/tag/retrom-core-gdae2df5a4538-r1",
+      "release_published": "2026-12-03T12:39:22Z",
+      "release_notes": [],
+      "pushed_at": "2026-12-03T16:42:20Z",
+      "license": "Apache-2.0",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
     "seandyadryan/GPS-changer-Shizuku-Pro": {
       "name": "seandyadryan/GPS-changer-Shizuku-Pro",
       "origin": "GitHub search",
@@ -667,6 +688,24 @@
       "archived": false,
       "fork": false
     },
+    "567tyu/stellar": {
+      "name": "567tyu/stellar",
+      "origin": "GitHub search",
+      "url": "https://github.com/567tyu/stellar",
+      "description": "stellar — ADB-only Shizuku fork with Zayu-style Material 3 UI",
+      "head": "2dcbe0fa6b03df22ef8a72647a088bf35574f450",
+      "head_changes": [],
+      "commit_subject": "stellar: Zayu-style Material 3 interface, ADB dialog, new icon, repo link",
+      "release": "",
+      "release_url": "",
+      "release_published": "",
+      "release_notes": [],
+      "pushed_at": "2026-12-03T23:37:55Z",
+      "license": "Apache-2.0",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
     "yagribochek/shevery-info-via-prop": {
       "name": "yagribochek/shevery-info-via-prop",
       "origin": "GitHub search",
@@ -681,24 +720,6 @@
       "release_notes": [],
       "pushed_at": "2026-11-15T10:18:02Z",
       "license": "MIT",
-      "stars": 0,
-      "archived": false,
-      "fork": false
-    },
-    "Terminator7245/Kitsune-Shizuku": {
-      "name": "Terminator7245/Kitsune-Shizuku",
-      "origin": "GitHub search",
-      "url": "https://github.com/Terminator7245/Kitsune-Shizuku",
-      "description": "Just a everyday shizuku fork 🙃",
-      "head": "26aea4ad5743c59b5317d098827128157467747f",
-      "head_changes": [],
-      "commit_subject": "feat(binder): implement Shizuku privileged IPC service",
-      "release": "",
-      "release_url": "",
-      "release_published": "",
-      "release_notes": [],
-      "pushed_at": "2026-08-26T02:42:47Z",
-      "license": "UNKNOWN",
       "stars": 0,
       "archived": false,
       "fork": false
