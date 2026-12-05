@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35469,
+      "stars": 35547,
       "archived": false,
       "fork": false
     },
@@ -38,9 +38,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-12-01T21:41:50Z",
+      "pushed_at": "2026-12-04T14:56:53Z",
       "license": "Apache-2.0",
-      "stars": 372,
+      "stars": 378,
       "archived": false,
       "fork": false
     },
@@ -58,9 +58,9 @@
       "release_notes": [
         "fix(adb): include NUL terminator in SPAKE2 names to match AOSP/BoringSSL by @LandonMoran in https://github.com/HmnDev-Tech/shevery/pull/400"
       ],
-      "pushed_at": "2026-12-02T11:36:53Z",
+      "pushed_at": "2026-12-04T16:09:18Z",
       "license": "Apache-2.0",
-      "stars": 1836,
+      "stars": 1846,
       "archived": false,
       "fork": false
     },
@@ -69,20 +69,28 @@
       "origin": "curated",
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
-      "head": "9dfc606f27cf222432430e0c8b52f16db0c2e6c4",
-      "head_changes": [],
-      "commit_subject": "Update copyright notice in NOTICE file",
-      "release": "13.7.0.r3460",
-      "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3460",
-      "release_published": "2026-11-29T14:33:07Z",
+      "head": "cf2f466be5dfeb84b0aab1ae76fc6371d6711a94",
+      "head_changes": [
+        "Route ShizukuPlus security reports to the private advisory form",
+        "fix: list users on Android 17's one-argument getUsers - compat 4.4.0 answered [0] so profiles were skipped (#728)",
+        "docs: changelog entry for the Android 17 user-list fix (#728)",
+        "fix: start-up allows only trusted permission grants and an empty user list means user 0 - review of #728",
+        "fix(home): the update prompt's Restart stops the old server and starts one on this build (#729)",
+        "Merge pull request #732 from frdminc/fix/729-restart-stale-server",
+        "Merge #731: list users on Android 17's one-argument getUsers"
+      ],
+      "commit_subject": "Merge #731: list users on Android 17's one-argument getUsers",
+      "release": "13.7.0.r3470",
+      "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3470",
+      "release_published": "2026-12-05T01:17:34Z",
       "release_notes": [
         "🛠 Fixes & Improvements",
-        "Wireless ADB comes back after a reboot** — Wi-Fi debugging is turned back on when Wi-Fi reconnects, a leftover TCP port setting no longer makes Shizuku+ think Wi-Fi is required, and starting wirelessl",
-        "Auto-disable USB debugging works after a reboot** — the setting is applied again once the phone has started."
+        "Restart after an update now restarts** — the \"running service is on the old version\" prompt's Restart button stops the old service and starts one on the new build, once, with your usual start method. ",
+        "Android 17: apps in a work profile or second user get Shizuku+ again after a restart (#728)** — On Android 17 the system only offers the one-argument user list, so Shizuku+ saw user 0 alone and an app"
       ],
-      "pushed_at": "2026-12-01T12:28:17Z",
+      "pushed_at": "2026-12-05T01:17:35Z",
       "license": "Apache-2.0",
-      "stars": 1977,
+      "stars": 1986,
       "archived": false,
       "fork": false
     },
@@ -104,7 +112,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 259,
+      "stars": 264,
       "archived": false,
       "fork": false
     },
@@ -113,20 +121,13 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "16c189816d0107bfef3b825c64f53b92ebd027b9",
+      "head": "1bdf6d9a6666848fc352ad21c7997f13bc4ace3b",
       "head_changes": [
-        "Merge pull request #315 from kasimeka/fix/hiding-unrecorded-putback",
-        "Merge pull request #318 from kasimeka/fix/adb-without-dev-options-transport",
-        "ci: add AI issue and pull request fixes",
-        "ci: lint before building an automated fix",
-        "ci: only fix PRs when a comment asks",
-        "ci: disable thinking so the fix gets a reply",
-        "ci: stop commenting when no fix is found",
-        "ci: run the fix from triage and report findings",
-        "ci: skip a fix when one is already open",
-        "ci: ignore fix branches from closed pull requests"
+        "fix: open pairing when a fresh install finds no adb port",
+        "fix: stop asking to pair again after pairing succeeds",
+        "fix(pairing): stop hiding pairing after a pairing with no port"
       ],
-      "commit_subject": "ci: ignore fix branches from closed pull requests",
+      "commit_subject": "fix(pairing): stop hiding pairing after a pairing with no port",
       "release": "v14.0.42-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.42-next",
       "release_published": "2026-11-30T19:38:17Z",
@@ -134,9 +135,9 @@
         "Full Changelog**: https://github.com/rushiranpise/Shizuku-Next/compare/v14.0.41-next...v14.0.42-next",
         "[Scan report](https://www.virustotal.com/gui/file/593eba6e17923d5e45ba8ce6badc972cfcb6706db60b05e3a29b2d4f9a182005)"
       ],
-      "pushed_at": "2026-12-03T19:44:53Z",
+      "pushed_at": "2026-12-04T18:03:25Z",
       "license": "Apache-2.0",
-      "stars": 2792,
+      "stars": 2839,
       "archived": false,
       "fork": false
     },
@@ -156,9 +157,9 @@
         "Removed ADB Modules** (embedded runtime, WebUI asset server, JS bridge, module catalog, installer, and updater).",
         "Removed LPE Connectors** (`ShizukuConnectorProvider` and obsolete `test_activator.sh`)."
       ],
-      "pushed_at": "2026-12-02T17:15:32Z",
+      "pushed_at": "2026-12-05T02:19:17Z",
       "license": "Apache-2.0",
-      "stars": 380,
+      "stars": 383,
       "archived": false,
       "fork": false
     },
@@ -167,18 +168,29 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "cd2f93a05b8ec7129bc1f21043ba6c20417ca04c",
-      "head_changes": [],
-      "commit_subject": "Prevent signature diagnostics from blocking APK artifacts",
+      "head": "c2e009764d302989e9b15ee155c7600dcba298eb",
+      "head_changes": [
+        "Fix release.yml auto-tag on main push and remove duplicate tab_dolphy",
+        "Fix Icons.Filled.RocketLaunch in ShizukuApp.kt",
+        "Merge pull request #110 from krishna3163/codex/labs-ui-batch-controls-ci",
+        "Merge pull request #111 from krishna3163/codex/labs-ui-batch-controls-ci",
+        "Use Labs CatalogScreen for Shizuku Store in Modules tab",
+        "Remove duplicate tab_dolphy entry in ShizukuApp.kt",
+        "Fix CatalogScreen parameters in ModulesScreen.kt",
+        "Merge pull request #112 from krishna3163/codex/labs-ui-batch-controls-ci",
+        "chore(release): prepare v2.0.0 4-APK release (arm64-v8a, armeabi-v7a, universal, debug), allow unauthenticated Module Catalog, and fix instrumentation KVM",
+        "Remove bundleRelease from release.yml to fix ABI splits conflict"
+      ],
+      "commit_subject": "Let users add their own services to the Labs list",
       "release": "latest",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/latest",
       "release_published": "2026-11-08T04:08:07Z",
       "release_notes": [
-        "Automated build from commit da35f0c426e8d4ea8e2f14e9e0e2b9b0f6e569f4 (v1.0.0). Debug APK: [omnishizuku-latest-debug.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku"
+        "Automated signed build from commit fd6ecab4d0727e99a939ae4d5df0eefa76699aa5 (v2.0.0). APK: [omnishizuku-latest.apk](https://github.com/krishna3163/OmniShizuku/releases/download/latest/omnishizuku-late"
       ],
-      "pushed_at": "2026-12-02T17:27:22Z",
-      "license": "Apache-2.0",
-      "stars": 83,
+      "pushed_at": "2026-12-04T19:31:04Z",
+      "license": "NOASSERTION",
+      "stars": 87,
       "archived": false,
       "fork": false
     },
@@ -209,20 +221,20 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "6747e9af81c2e4d9548094d368477567515b47b0",
+      "head": "f3ff177c9c05c22ecabf772842142ecbc86d60d2",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
-      "release": "zako4",
-      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4",
-      "release_published": "2026-11-22T06:59:15Z",
+      "release": "zako4.01",
+      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.01",
+      "release_published": "2026-12-04T23:20:05Z",
       "release_notes": [
-        "列表不再随内容反复测量**：`RecyclerView.setHasFixedSize(true)` + 固定条目标高，过滤/刷新时少一轮 requestLayout",
-        "首页状态只探活一次**：单次 binder 探活失败不再把整页判成「服务未运行」，`onResume` 再校准，减少无效重载与状态闪烁",
-        "特权存储代理 `IStorageProxy`**：shell/root 服务进程提供的受限文件接口（列目录 / 开文件 / tar 打包 / 安全解压 / 复制 / 删除 / 建目录 / 存在性），四层访问降级（直连 → shell 管道 → run-as（仅 debuggable）→ content://），所有路径先过白名单与注入校验；第三方应用需在「第三方调用」页单独授权，每次调用写审计"
+        "这一版补齐 Dhizuku 与设备管理器的完整生命周期，修复 root 服务重启后的授权恢复，并改善玻璃材质授权弹窗的可读性。**",
+        "普通「设备管理员」状态现在会被单独识别：激活页与 Dhizuku 应用页都会提供关闭入口，确认后无需 ADB 即可撤销；Device Owner 仍使用独立的「取消设备所有者」流程。",
+        "修复设备尚未解锁时 Dhizuku Provider 访问凭据加密存储导致的进程崩溃，root 开机自启不再受影响；Dhizuku 特权会在解锁后恢复可用。"
       ],
-      "pushed_at": "2026-12-03T18:50:59Z",
+      "pushed_at": "2026-12-05T01:51:21Z",
       "license": "Apache-2.0",
-      "stars": 196,
+      "stars": 205,
       "archived": false,
       "fork": false
     },
@@ -244,7 +256,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2059,
+      "stars": 2073,
       "archived": false,
       "fork": false
     },
@@ -266,7 +278,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1603,
+      "stars": 1605,
       "archived": false,
       "fork": false
     },
@@ -306,7 +318,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 151,
+      "stars": 155,
       "archived": false,
       "fork": false
     },
@@ -328,7 +340,7 @@
       ],
       "pushed_at": "2026-11-08T08:59:44Z",
       "license": "Apache-2.0",
-      "stars": 266,
+      "stars": 267,
       "archived": false,
       "fork": true
     },
@@ -348,7 +360,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7207,
+      "stars": 7216,
       "archived": false,
       "fork": true
     },
@@ -370,7 +382,7 @@
       ],
       "pushed_at": "2026-12-01T21:29:38Z",
       "license": "GPL-3.0",
-      "stars": 4552,
+      "stars": 4581,
       "archived": false,
       "fork": false
     },
@@ -462,21 +474,21 @@
       "archived": false,
       "fork": false
     },
-    "niait/Cinnazuku": {
-      "name": "niait/Cinnazuku",
+    "567tyu/stellar-next": {
+      "name": "567tyu/stellar-next",
       "origin": "GitHub search",
-      "url": "https://github.com/niait/Cinnazuku",
-      "description": "A modern Shizuku fork rebuilt for Android 17 (API 37+), fixing package management.",
-      "head": "ed3206bc832c3f43801cc0f5ad8969c3fadfd5aa",
+      "url": "https://github.com/567tyu/stellar-next",
+      "description": "stellar-next 1.0 — personal build of stellar (ADB-only Shizuku fork, Zayu-style Material 3)",
+      "head": "20f6d74bbad2244683765e5c8717f519c62cb7c6",
       "head_changes": [],
-      "commit_subject": "docs: add centered logo to README",
-      "release": "Beta",
-      "release_url": "https://github.com/niait/Cinnazuku/releases/tag/Beta",
-      "release_published": "2026-09-05T13:40:13Z",
+      "commit_subject": "2.1: mask style follows the root manager's chrome (heading title, labelled tabs)",
+      "release": "v2.1-next",
+      "release_url": "https://github.com/567tyu/stellar-next/releases/tag/v2.1-next",
+      "release_published": "2026-12-04T13:54:44Z",
       "release_notes": [],
-      "pushed_at": "2026-09-05T13:41:25Z",
+      "pushed_at": "2026-12-04T13:54:43Z",
       "license": "Apache-2.0",
-      "stars": 48,
+      "stars": 0,
       "archived": false,
       "fork": false
     },
@@ -688,24 +700,6 @@
       "archived": false,
       "fork": false
     },
-    "567tyu/stellar": {
-      "name": "567tyu/stellar",
-      "origin": "GitHub search",
-      "url": "https://github.com/567tyu/stellar",
-      "description": "stellar — ADB-only Shizuku fork with Zayu-style Material 3 UI",
-      "head": "2dcbe0fa6b03df22ef8a72647a088bf35574f450",
-      "head_changes": [],
-      "commit_subject": "stellar: Zayu-style Material 3 interface, ADB dialog, new icon, repo link",
-      "release": "",
-      "release_url": "",
-      "release_published": "",
-      "release_notes": [],
-      "pushed_at": "2026-12-03T23:37:55Z",
-      "license": "Apache-2.0",
-      "stars": 0,
-      "archived": false,
-      "fork": false
-    },
     "yagribochek/shevery-info-via-prop": {
       "name": "yagribochek/shevery-info-via-prop",
       "origin": "GitHub search",
@@ -721,6 +715,24 @@
       "pushed_at": "2026-11-15T10:18:02Z",
       "license": "MIT",
       "stars": 0,
+      "archived": false,
+      "fork": false
+    },
+    "kasimeka/kirizuku-api": {
+      "name": "kasimeka/kirizuku-api",
+      "origin": "GitHub search",
+      "url": "https://github.com/kasimeka/kirizuku-api",
+      "description": "The API of kirizuku, a Shizuku manager: client, server and kish, a Kotlin rewrite of Shizuku-API (GPL-3.0)",
+      "head": "a72f52cde644a313f4d75fc7fe515b434877d033",
+      "head_changes": [],
+      "commit_subject": "kish: the interactive rc's escapes are the shell's, not raw control characters",
+      "release": "",
+      "release_url": "",
+      "release_published": "",
+      "release_notes": [],
+      "pushed_at": "2026-12-04T20:57:48Z",
+      "license": "GPL-3.0",
+      "stars": 1,
       "archived": false,
       "fork": false
     }
