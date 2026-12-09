@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35798,
+      "stars": 35882,
       "archived": false,
       "fork": false
     },
@@ -28,10 +28,7 @@
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
       "head": "a49d8e6e996881719ab7a9d9f4a42e9ec54c163e",
-      "head_changes": [
-        "fix(ci): fetch dependencies through the shared Maven Central mirror",
-        "fix(build): pin bcutil-jdk18on to the version its range resolves to"
-      ],
+      "head_changes": [],
       "commit_subject": "chore(ci): remove the temporary dependency report",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
@@ -43,7 +40,7 @@
       ],
       "pushed_at": "2026-12-07T14:37:03Z",
       "license": "Apache-2.0",
-      "stars": 396,
+      "stars": 399,
       "archived": false,
       "fork": false
     },
@@ -63,7 +60,7 @@
       ],
       "pushed_at": "2026-12-07T14:06:00Z",
       "license": "Apache-2.0",
-      "stars": 1877,
+      "stars": 1885,
       "archived": false,
       "fork": false
     },
@@ -73,12 +70,7 @@
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
       "head": "48c1001ec641801aee7c73ea4c164846943da2e2",
-      "head_changes": [
-        "Settings layout editor: fix drag-down, flings, hidden moved rows",
-        "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing",
-        "devlog: layout editor review fixes and where we left off",
-        "Fix preset layering test for preset-wins collapsed state"
-      ],
+      "head_changes": [],
       "commit_subject": "Fix preset layering test for preset-wins collapsed state",
       "release": "13.7.0.r3511",
       "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3511",
@@ -88,9 +80,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-07T19:49:27Z",
+      "pushed_at": "2026-12-08T04:26:24Z",
       "license": "Apache-2.0",
-      "stars": 2026,
+      "stars": 2044,
       "archived": false,
       "fork": false
     },
@@ -112,7 +104,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 268,
+      "stars": 272,
       "archived": false,
       "fork": false
     },
@@ -121,9 +113,20 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "503e71f4c686b09243e68eb55ab0ed48f46951ad",
-      "head_changes": [],
-      "commit_subject": "chore(i18n): new translations from Crowdin",
+      "head": "783a2ee8ab0907d73ad9d5ffb5df433af904117a",
+      "head_changes": [
+        "fix(home): wait for wireless debugging before pairing",
+        "fix(home): use the wireless advertisement as the toggle signal",
+        "fix(home): continue the pairing only from the settings trip",
+        "fix(home): open the pairing choice from pair",
+        "fix(adb): read the window in front while driving settings",
+        "fix(adb): tap the settings rows with a gesture",
+        "fix(adb): let the accessibility service read settings",
+        "fix(adb): guard the accessibility service restart",
+        "fix(apps): list work profile apps in every list",
+        "fix(apps): keep chip labels readable on the light theme"
+      ],
+      "commit_subject": "Merge pull request #346 from slzn/fix/wireless-hunt-no-wifi",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
       "release_published": "2026-12-05T15:00:57Z",
@@ -132,9 +135,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-07T16:07:19Z",
+      "pushed_at": "2026-12-09T01:59:09Z",
       "license": "Apache-2.0",
-      "stars": 3198,
+      "stars": 3407,
       "archived": false,
       "fork": false
     },
@@ -154,9 +157,9 @@
         "Fixed Wireless ADB pairing `NoSuchMethodError` by switching API 31+ (Android 12–17+) to the public `android.net.ssl.SSLSockets.exportKeyingMaterial` API (keeping `Conscrypt` as Android 11 fallback).",
         "Added missing R8 `-keep` rule for `org.lsposed.hiddenapibypass.HiddenApiBypass` so hidden-API exemption works in release builds."
       ],
-      "pushed_at": "2026-12-07T17:20:05Z",
+      "pushed_at": "2026-12-08T10:19:14Z",
       "license": "Apache-2.0",
-      "stars": 386,
+      "stars": 390,
       "archived": false,
       "fork": false
     },
@@ -166,11 +169,7 @@
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
       "head": "3ba9f9bbb7f480730faaf4c4224cd360ebf00e61",
-      "head_changes": [
-        "fix(home,nav,labs): gate & dismiss Home update card, restore Dolphy in nav bar, hide WallYou in Labs/Hub/Store",
-        "feat(stores): wire Labs, AxPlugin, and ADB-Magisk store repos with auto-fetch",
-        "Point Dolphy plugin store to krishna3163/Dolphy-app-Plugins and fix icon resources"
-      ],
+      "head_changes": [],
       "commit_subject": "Allow user proceed override on antivirus threats, add scroll-to-bottom agree arrow, and improve Labs open/uninstall UX",
       "release": "v2.0.46",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.46",
@@ -180,7 +179,7 @@
       ],
       "pushed_at": "2026-12-07T12:02:07Z",
       "license": "GPL-3.0",
-      "stars": 98,
+      "stars": 104,
       "archived": false,
       "fork": false
     },
@@ -202,7 +201,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 52,
+      "stars": 53,
       "archived": false,
       "fork": true
     },
@@ -211,7 +210,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "f0f731865aede37ab1800472d75a02a366a6d16d",
+      "head": "0deb3d8a47eddfe939da449e777fdf382a93404e",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.02",
@@ -222,9 +221,9 @@
         "精简外观设置，只保留实际生效的选项；API 日志入口统一由底部栏管理，不再重复出现两个互相覆盖的开关。",
         "This release moves the notification and background keep-alive requirements into the first-run preparation flow, simplifies appearance settings, and fixes false failures when removing a device administ"
       ],
-      "pushed_at": "2026-12-08T02:07:45Z",
+      "pushed_at": "2026-12-09T00:47:10Z",
       "license": "Apache-2.0",
-      "stars": 237,
+      "stars": 249,
       "archived": false,
       "fork": false
     },
@@ -246,7 +245,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2103,
+      "stars": 2115,
       "archived": false,
       "fork": false
     },
@@ -290,7 +289,7 @@
       ],
       "pushed_at": "2026-10-21T08:40:43Z",
       "license": "Apache-2.0",
-      "stars": 26,
+      "stars": 27,
       "archived": false,
       "fork": false
     },
@@ -308,7 +307,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 157,
+      "stars": 158,
       "archived": false,
       "fork": false
     },
@@ -330,7 +329,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 270,
+      "stars": 271,
       "archived": false,
       "fork": true
     },
@@ -350,7 +349,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7275,
+      "stars": 7291,
       "archived": false,
       "fork": true
     },
@@ -372,7 +371,7 @@
       ],
       "pushed_at": "2026-12-07T05:12:04Z",
       "license": "GPL-3.0",
-      "stars": 4636,
+      "stars": 4653,
       "archived": false,
       "fork": false
     },
@@ -551,28 +550,25 @@
       "origin": "GitHub search",
       "url": "https://github.com/kasimeka/kirizuku",
       "description": "ADB-only fork of Shizuku-Next focused on stealth, robust startup methods, and power efficiency. It's also 30K LOC smaller than Shizuku-Next.",
-      "head": "39bf7ea278b27d81b176c248c691b29c7ac119eb",
+      "head": "962a38ab5f3dd5eba81ef730a3f1bd59bb49eca2",
       "head_changes": [
-        "fix(loopback): request wireless debugging again within the attempt when adbd is lost",
-        "fix(watchdog): ten rounds of requesting wireless debugging, and the gave-up notice where it is seen",
-        "fix(warnings): one plain sentence per warning about stopping Shizuku",
-        "docs: losing Wi-Fi interrupts Shizuku, and Loopback recovers it",
-        "fix(warnings): the TCP port comes back with ADB, and the watchdog's answer is named",
-        "fix(warnings): the watchdog line names what it turns back on, and only when it does",
-        "refactor(ui): shared components and comments that say why"
+        "fix(start): leave USB debugging on after a start while it alone keeps ADB up",
+        "feat(boot): with the watchdog on, keep Shizuku up before the first unlock",
+        "feat(settings): defaults for a phone kept running, and the start method under the watchdog",
+        "fix(boot): the watch before the unlock waits on events, and leaves a deliberate stop alone"
       ],
-      "commit_subject": "refactor: shared notification and settings helpers, and comments that say why",
-      "release": "v1.4.3",
-      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.4.3",
-      "release_published": "2026-12-07T08:13:50Z",
+      "commit_subject": "chore: version 1.4.6",
+      "release": "v1.4.6",
+      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.4.6",
+      "release_published": "2026-12-08T05:35:08Z",
       "release_notes": [
-        "Turning off USB or wireless debugging from the home screen now asks in one sentence: Shizuku will stop, ADB will stop and disconnect anything on its TCP port, or both. The status line and the repeated",
-        "When the watchdog is on and its restart would switch the same thing back on, the warning ends by saying so: \"Watchdog is on, so it will turn wireless debugging back on.\" It names USB debugging, wirele",
-        "The Loopback descriptions say what happens when Wi-Fi goes: Shizuku is interrupted, and it recovers by itself within seconds, whether Wi-Fi disconnects or is switched off."
+        "This release tidies up how kirizuku keeps Shizuku running before you unlock the phone.",
+        "Before the first unlock, kirizuku now waits for Shizuku to stop or for you to unlock, instead of checking every second.",
+        "If an app stops Shizuku on purpose before the unlock, for example with a Tasker stop intent, kirizuku no longer starts it again. This matches the watchdog."
       ],
-      "pushed_at": "2026-12-07T12:53:28Z",
+      "pushed_at": "2026-12-08T05:33:18Z",
       "license": "GPL-3.0",
-      "stars": 6,
+      "stars": 7,
       "archived": false,
       "fork": false
     },
@@ -616,6 +612,27 @@
       "archived": false,
       "fork": false
     },
+    "secretoplatatito-wq/Mozuku": {
+      "name": "secretoplatatito-wq/Mozuku",
+      "origin": "GitHub search",
+      "url": "https://github.com/secretoplatatito-wq/Mozuku",
+      "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
+      "head": "2b255da03a5672495249feb48458a23439a318e9",
+      "head_changes": [],
+      "commit_subject": "chore: auto-sync creator social handles & profile avatars",
+      "release": "v1.0.7",
+      "release_url": "https://github.com/secretoplatatito-wq/Mozuku/releases/tag/v1.0.7",
+      "release_published": "2026-12-08T12:16:02Z",
+      "release_notes": [
+        "Signed non-debuggable Release APK targeting **Android 17** & **Honor MagicOS 11**",
+        "Material 3 Expressive UI, Orion Store-inspired motion, 14 palettes & 4 surface themes"
+      ],
+      "pushed_at": "2026-12-08T12:16:02Z",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
     "tanmaysoren/SU-Manager": {
       "name": "tanmaysoren/SU-Manager",
       "origin": "GitHub search",
@@ -634,7 +651,7 @@
       ],
       "pushed_at": "2026-10-31T16:09:25Z",
       "license": "NOASSERTION",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "fork": false
     },
