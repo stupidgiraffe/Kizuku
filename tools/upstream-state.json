@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35882,
+      "stars": 35971,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-07T14:37:03Z",
       "license": "Apache-2.0",
-      "stars": 399,
+      "stars": 406,
       "archived": false,
       "fork": false
     },
@@ -49,18 +49,31 @@
       "origin": "curated",
       "url": "https://github.com/HmnDev-Tech/shevery",
       "description": "Shevery - Modernized Android manager with Jetpack Compose, Material 3, and compatibility enhancements.",
-      "head": "b9a2a1f6535c716841f289e13737a6b6f4ba9b61",
-      "head_changes": [],
-      "commit_subject": "Merge pull request #410 from HmnDev-Tech/dev",
-      "release": "15.0.r1102",
-      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1102",
-      "release_published": "2026-11-27T09:36:01Z",
-      "release_notes": [
-        "fix(adb): include NUL terminator in SPAKE2 names to match AOSP/BoringSSL by @LandonMoran in https://github.com/HmnDev-Tech/shevery/pull/400"
+      "head": "0dbe6afacfcf10e321b989b82025ecaa619760eb",
+      "head_changes": [
+        "Require updated compatibility stubs for permission forwarding",
+        "Remove obsolete AI action from module console",
+        "Adapt module catalog tabs to the scaffold action scope",
+        "Restore settings row clicks and polish Device Owner actions",
+        "Enforce client capabilities and quote user service arguments",
+        "Update Rust pairing and JNI dependencies",
+        "Fix themed launcher icon and complete Traditional Chinese strings",
+        "Validate Dhizuku grants against the installed caller and owner",
+        "Harden ADB discovery and boot recovery and configure Rust release builds",
+        "Deliver server and user service binders to the manager user on HSUM"
       ],
-      "pushed_at": "2026-12-07T14:06:00Z",
+      "commit_subject": "Merge pull request #419 from HmnDev-Tech/dev",
+      "release": "15.0.r1151",
+      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1151",
+      "release_published": "2026-12-09T16:15:53Z",
+      "release_notes": [
+        "Fixed a root startup hang reported on ColorOS and KernelSU by writing the process ID and newline together ([#417](https://github.com/HmnDev-Tech/shevery/issues/417)).",
+        "Fixed custom launcher names in Stealth APKs ([#418](https://github.com/HmnDev-Tech/shevery/issues/418)) and corrected the themed launcher icon ([#413](https://github.com/HmnDev-Tech/shevery/issues/413",
+        "Improved ADB discovery and boot recovery, and added support for Headless System User Mode (HSUM) ([#416](https://github.com/HmnDev-Tech/shevery/pull/416))."
+      ],
+      "pushed_at": "2026-12-09T16:15:52Z",
       "license": "Apache-2.0",
-      "stars": 1885,
+      "stars": 1900,
       "archived": false,
       "fork": false
     },
@@ -82,7 +95,7 @@
       ],
       "pushed_at": "2026-12-08T04:26:24Z",
       "license": "Apache-2.0",
-      "stars": 2044,
+      "stars": 2059,
       "archived": false,
       "fork": false
     },
@@ -104,7 +117,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 272,
+      "stars": 275,
       "archived": false,
       "fork": false
     },
@@ -113,20 +126,16 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "783a2ee8ab0907d73ad9d5ffb5df433af904117a",
+      "head": "de4d6b5fe42969868c6d7af75cade7c5c2f273bb",
       "head_changes": [
-        "fix(home): wait for wireless debugging before pairing",
-        "fix(home): use the wireless advertisement as the toggle signal",
-        "fix(home): continue the pairing only from the settings trip",
-        "fix(home): open the pairing choice from pair",
-        "fix(adb): read the window in front while driving settings",
-        "fix(adb): tap the settings rows with a gesture",
-        "fix(adb): let the accessibility service read settings",
-        "fix(adb): guard the accessibility service restart",
-        "fix(apps): list work profile apps in every list",
-        "fix(apps): keep chip labels readable on the light theme"
+        "fix(manage): keep each bulk app op on its user",
+        "fix(apps): key app selection by uid",
+        "fix(apps): key grant filters by uid",
+        "fix(manage): keep app data and rotation on the app user",
+        "fix(rotation): list every user's apps in the rotation list",
+        "fix(apps): key the hidden filter by app user"
       ],
-      "commit_subject": "Merge pull request #346 from slzn/fix/wireless-hunt-no-wifi",
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
       "release_published": "2026-12-05T15:00:57Z",
@@ -135,9 +144,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-09T01:59:09Z",
+      "pushed_at": "2026-12-09T16:58:47Z",
       "license": "Apache-2.0",
-      "stars": 3407,
+      "stars": 3486,
       "archived": false,
       "fork": false
     },
@@ -146,20 +155,28 @@
       "origin": "curated",
       "url": "https://github.com/kerneldroid/Nightzuku",
       "description": "Shizuku fork with Material 3 Expressive and Android SDK 37 updates",
-      "head": "954ef42de82e51f24f7d30b1a5eee39b72049a69",
-      "head_changes": [],
-      "commit_subject": "fix(adb,r8): use public SSLSockets.exportKeyingMaterial on API 31+ and keep HiddenApiBypass in R8",
-      "release": "v13.7.1-r66-hotfix",
-      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r66-hotfix",
-      "release_published": "2026-12-05T11:24:04Z",
-      "release_notes": [
-        "Version 13.7.1 r66-hotfix. Signed default, stealth, and compatibility stub APKs plus Sigstore provenance bundle are attached.",
-        "Fixed Wireless ADB pairing `NoSuchMethodError` by switching API 31+ (Android 12–17+) to the public `android.net.ssl.SSLSockets.exportKeyingMaterial` API (keeping `Conscrypt` as Android 11 fallback).",
-        "Added missing R8 `-keep` rule for `org.lsposed.hiddenapibypass.HiddenApiBypass` so hidden-API exemption works in release builds."
+      "head": "6a91229304d99a78eefe0d38e9b171f02b35f124",
+      "head_changes": [
+        "fix(headless): fall back to full admin user when no main user is set",
+        "fix(android17,hsum,security): harden multi-user compat, permission ownership, proxy lifecycle, and local network grants",
+        "fix(admin): gate DeviceAdminReceiver opt-in and add safe revocation & ownership transfer (#23)",
+        "style(admin): pair Home active-admin card with StatusHero and move Security section to bottom",
+        "fix(manager): restore settings subscreen state without a Serializable enum (#25)",
+        "fix(security,server,manager,rust): harden provider IPC, grant dispatch, FGS fallback, async diagnostics, spool chown, and consent UI",
+        "chore(api): bump nightzuku-api submodule to v13.2.4"
       ],
-      "pushed_at": "2026-12-08T10:19:14Z",
+      "commit_subject": "chore(release): bump nightzuku.versionCounter to 67",
+      "release": "v13.7.1-r67-hotfix",
+      "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r67-hotfix",
+      "release_published": "2026-12-09T07:46:17Z",
+      "release_notes": [
+        "Bumped APK `versionCode` / `versionName` counter to `67` (`13.7.1.r67.*`), fixing the `r66` version metadata in the initial `v13.7.1-r67` build.",
+        "Hardened Android 17+ and multi-user (HSUM) compatibility, including fallback to the full admin user on headless systems when no main user is set, permission ownership checks, proxy refresh, and local ",
+        "Hardened manager provider IPC, permission grant dispatch, foreground service fallback, async diagnostics, and shell spool ownership in the Rust starter."
+      ],
+      "pushed_at": "2026-12-09T07:36:36Z",
       "license": "Apache-2.0",
-      "stars": 390,
+      "stars": 394,
       "archived": false,
       "fork": false
     },
@@ -179,7 +196,7 @@
       ],
       "pushed_at": "2026-12-07T12:02:07Z",
       "license": "GPL-3.0",
-      "stars": 104,
+      "stars": 121,
       "archived": false,
       "fork": false
     },
@@ -210,7 +227,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "0deb3d8a47eddfe939da449e777fdf382a93404e",
+      "head": "befa2d3164278fbb0b3261660f21d9422e7ff3e9",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.02",
@@ -221,9 +238,9 @@
         "精简外观设置，只保留实际生效的选项；API 日志入口统一由底部栏管理，不再重复出现两个互相覆盖的开关。",
         "This release moves the notification and background keep-alive requirements into the first-run preparation flow, simplifies appearance settings, and fixes false failures when removing a device administ"
       ],
-      "pushed_at": "2026-12-09T00:47:10Z",
+      "pushed_at": "2026-12-09T12:51:18Z",
       "license": "Apache-2.0",
-      "stars": 249,
+      "stars": 255,
       "archived": false,
       "fork": false
     },
@@ -245,7 +262,7 @@
       ],
       "pushed_at": "2026-10-18T11:38:12Z",
       "license": "MPL-2.0",
-      "stars": 2115,
+      "stars": 2127,
       "archived": false,
       "fork": false
     },
@@ -267,7 +284,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1610,
+      "stars": 1611,
       "archived": false,
       "fork": false
     },
@@ -307,7 +324,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 158,
+      "stars": 159,
       "archived": false,
       "fork": false
     },
@@ -349,7 +366,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7291,
+      "stars": 7314,
       "archived": false,
       "fork": true
     },
@@ -371,7 +388,7 @@
       ],
       "pushed_at": "2026-12-07T05:12:04Z",
       "license": "GPL-3.0",
-      "stars": 4653,
+      "stars": 4679,
       "archived": false,
       "fork": false
     },
@@ -521,7 +538,7 @@
       ],
       "pushed_at": "2026-12-07T16:12:42Z",
       "license": "Apache-2.0",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "fork": false
     },
@@ -550,14 +567,13 @@
       "origin": "GitHub search",
       "url": "https://github.com/kasimeka/kirizuku",
       "description": "ADB-only fork of Shizuku-Next focused on stealth, robust startup methods, and power efficiency. It's also 30K LOC smaller than Shizuku-Next.",
-      "head": "962a38ab5f3dd5eba81ef730a3f1bd59bb49eca2",
+      "head": "0326bbc4f07b63bccb3cb1231f732d1667b14b53",
       "head_changes": [
-        "fix(start): leave USB debugging on after a start while it alone keeps ADB up",
-        "feat(boot): with the watchdog on, keep Shizuku up before the first unlock",
-        "feat(settings): defaults for a phone kept running, and the start method under the watchdog",
-        "fix(boot): the watch before the unlock waits on events, and leaves a deliberate stop alone"
+        "fix(adb): harden the ADB client and pairing",
+        "feat(kish): kish natives in Rust, and the shared log crate in kirizuku-api",
+        "feat(pairing): pairing in Rust over BoringSSL"
       ],
-      "commit_subject": "chore: version 1.4.6",
+      "commit_subject": "refactor: kirizuku's Java rewritten in Kotlin",
       "release": "v1.4.6",
       "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.4.6",
       "release_published": "2026-12-08T05:35:08Z",
@@ -566,31 +582,9 @@
         "Before the first unlock, kirizuku now waits for Shizuku to stop or for you to unlock, instead of checking every second.",
         "If an app stops Shizuku on purpose before the unlock, for example with a Tasker stop intent, kirizuku no longer starts it again. This matches the watchdog."
       ],
-      "pushed_at": "2026-12-08T05:33:18Z",
+      "pushed_at": "2026-12-10T01:01:47Z",
       "license": "GPL-3.0",
-      "stars": 7,
-      "archived": false,
-      "fork": false
-    },
-    "Kohlrabenschwarz/Shizuku": {
-      "name": "Kohlrabenschwarz/Shizuku",
-      "origin": "GitHub search",
-      "url": "https://github.com/Kohlrabenschwarz/Shizuku",
-      "description": "Unofficial Shizuku 13.6.1 compatibility fork for Android 15 and HyperOS user-service startup issues.",
-      "head": "3b81af81cc72e29e93fb1b45cb9bd641f4d4767a",
-      "head_changes": [],
-      "commit_subject": "License fork modifications under Apache 2.0",
-      "release": "v13.6.1",
-      "release_url": "https://github.com/Kohlrabenschwarz/Shizuku/releases/tag/v13.6.1",
-      "release_published": "2026-09-19T22:50:59Z",
-      "release_notes": [
-        "Android 15 tabanlı Xiaomi/HyperOS ve MediaTek cihazlarda Shizuku UserService başlatılırken görülebilen LoadedApk.makeApplicationInner hatası için paket bağlamı geri dönüşünü içerir. Binder bekleme ve ",
-        "Hedef Android API: 36",
-        "Bu APK, resmi Shizuku veya farklı bir anahtarla imzalanmış başka bir derlemenin üzerine kurulamaz. İmza uyuşmazlığında önce mevcut uygulamanın kaldırılması gerekir."
-      ],
-      "pushed_at": "2026-09-19T22:50:36Z",
-      "license": "Apache-2.0",
-      "stars": 1,
+      "stars": 10,
       "archived": false,
       "fork": false
     },
@@ -608,7 +602,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-05T10:07:52Z",
       "license": "Apache-2.0",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "fork": false
     },
@@ -617,19 +611,22 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "2b255da03a5672495249feb48458a23439a318e9",
-      "head_changes": [],
-      "commit_subject": "chore: auto-sync creator social handles & profile avatars",
-      "release": "v1.0.7",
-      "release_url": "https://github.com/secretoplatatito-wq/Mozuku/releases/tag/v1.0.7",
-      "release_published": "2026-12-08T12:16:02Z",
+      "head": "eb2a6639c1e32ba5f5ecb9c304e7e8a7eebae649",
+      "head_changes": [
+        "chore: enhance CI workflows and fix Android 17 thread compatibility"
+      ],
+      "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
+      "release": "v1.0.10",
+      "release_url": "https://github.com/secretoplatatito-wq/Mozuku/releases/tag/v1.0.10",
+      "release_published": "2026-12-09T16:24:19Z",
       "release_notes": [
         "Signed non-debuggable Release APK targeting **Android 17** & **Honor MagicOS 11**",
-        "Material 3 Expressive UI, Orion Store-inspired motion, 14 palettes & 4 surface themes"
+        "Built-in UID-2000 Core Engine with Android 17 & support",
+        "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-08T12:16:02Z",
+      "pushed_at": "2026-12-10T02:05:45Z",
       "license": "NOASSERTION",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "fork": false
     },
