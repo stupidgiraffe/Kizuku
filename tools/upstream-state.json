@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 35971,
+      "stars": 36100,
       "archived": false,
       "fork": false
     },
@@ -38,9 +38,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-12-07T14:37:03Z",
+      "pushed_at": "2026-12-11T01:13:23Z",
       "license": "Apache-2.0",
-      "stars": 406,
+      "stars": 409,
       "archived": false,
       "fork": false
     },
@@ -50,30 +50,15 @@
       "url": "https://github.com/HmnDev-Tech/shevery",
       "description": "Shevery - Modernized Android manager with Jetpack Compose, Material 3, and compatibility enhancements.",
       "head": "0dbe6afacfcf10e321b989b82025ecaa619760eb",
-      "head_changes": [
-        "Require updated compatibility stubs for permission forwarding",
-        "Remove obsolete AI action from module console",
-        "Adapt module catalog tabs to the scaffold action scope",
-        "Restore settings row clicks and polish Device Owner actions",
-        "Enforce client capabilities and quote user service arguments",
-        "Update Rust pairing and JNI dependencies",
-        "Fix themed launcher icon and complete Traditional Chinese strings",
-        "Validate Dhizuku grants against the installed caller and owner",
-        "Harden ADB discovery and boot recovery and configure Rust release builds",
-        "Deliver server and user service binders to the manager user on HSUM"
-      ],
+      "head_changes": [],
       "commit_subject": "Merge pull request #419 from HmnDev-Tech/dev",
-      "release": "15.0.r1151",
-      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1151",
-      "release_published": "2026-12-09T16:15:53Z",
-      "release_notes": [
-        "Fixed a root startup hang reported on ColorOS and KernelSU by writing the process ID and newline together ([#417](https://github.com/HmnDev-Tech/shevery/issues/417)).",
-        "Fixed custom launcher names in Stealth APKs ([#418](https://github.com/HmnDev-Tech/shevery/issues/418)) and corrected the themed launcher icon ([#413](https://github.com/HmnDev-Tech/shevery/issues/413",
-        "Improved ADB discovery and boot recovery, and added support for Headless System User Mode (HSUM) ([#416](https://github.com/HmnDev-Tech/shevery/pull/416))."
-      ],
-      "pushed_at": "2026-12-09T16:15:52Z",
+      "release": "15.0.r1152",
+      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1152",
+      "release_published": "2026-12-10T06:12:20Z",
+      "release_notes": [],
+      "pushed_at": "2026-12-10T06:12:19Z",
       "license": "Apache-2.0",
-      "stars": 1900,
+      "stars": 1911,
       "archived": false,
       "fork": false
     },
@@ -93,9 +78,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-08T04:26:24Z",
+      "pushed_at": "2026-12-10T23:09:27Z",
       "license": "Apache-2.0",
-      "stars": 2059,
+      "stars": 2069,
       "archived": false,
       "fork": false
     },
@@ -117,7 +102,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 275,
+      "stars": 280,
       "archived": false,
       "fork": false
     },
@@ -126,15 +111,8 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "de4d6b5fe42969868c6d7af75cade7c5c2f273bb",
-      "head_changes": [
-        "fix(manage): keep each bulk app op on its user",
-        "fix(apps): key app selection by uid",
-        "fix(apps): key grant filters by uid",
-        "fix(manage): keep app data and rotation on the app user",
-        "fix(rotation): list every user's apps in the rotation list",
-        "fix(apps): key the hidden filter by app user"
-      ],
+      "head": "00980ba04054e9d8653e728f3708f95703974f53",
+      "head_changes": [],
       "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
@@ -144,9 +122,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-09T16:58:47Z",
+      "pushed_at": "2026-12-10T18:31:06Z",
       "license": "Apache-2.0",
-      "stars": 3486,
+      "stars": 3545,
       "archived": false,
       "fork": false
     },
@@ -156,15 +134,7 @@
       "url": "https://github.com/kerneldroid/Nightzuku",
       "description": "Shizuku fork with Material 3 Expressive and Android SDK 37 updates",
       "head": "6a91229304d99a78eefe0d38e9b171f02b35f124",
-      "head_changes": [
-        "fix(headless): fall back to full admin user when no main user is set",
-        "fix(android17,hsum,security): harden multi-user compat, permission ownership, proxy lifecycle, and local network grants",
-        "fix(admin): gate DeviceAdminReceiver opt-in and add safe revocation & ownership transfer (#23)",
-        "style(admin): pair Home active-admin card with StatusHero and move Security section to bottom",
-        "fix(manager): restore settings subscreen state without a Serializable enum (#25)",
-        "fix(security,server,manager,rust): harden provider IPC, grant dispatch, FGS fallback, async diagnostics, spool chown, and consent UI",
-        "chore(api): bump nightzuku-api submodule to v13.2.4"
-      ],
+      "head_changes": [],
       "commit_subject": "chore(release): bump nightzuku.versionCounter to 67",
       "release": "v13.7.1-r67-hotfix",
       "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r67-hotfix",
@@ -185,18 +155,27 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "3ba9f9bbb7f480730faaf4c4224cd360ebf00e61",
-      "head_changes": [],
-      "commit_subject": "Allow user proceed override on antivirus threats, add scroll-to-bottom agree arrow, and improve Labs open/uninstall UX",
-      "release": "v2.0.46",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.46",
-      "release_published": "2026-12-06T17:35:55Z",
-      "release_notes": [
-        "Full Changelog**: https://github.com/krishna3163/OmniShizuku/compare/v2.0.45...v2.0.46"
+      "head": "40fa810b71a5fa88168eab2ffc8b966608b71dc1",
+      "head_changes": [
+        "Fix first-party plugin installation flow",
+        "Fix Scorecard security and CI findings",
+        "Throttle parallel CI module tests",
+        "Optimize R8/ProGuard config + fix plugin install tracking",
+        "Fix resource configuration DSL",
+        "Phase 2.1: Plugin Dependency Resolution",
+        "Phase 2: Plugin Ecosystem Enhancements",
+        "Phase 3: Multi-Device Shizuku & Health Monitoring"
       ],
-      "pushed_at": "2026-12-07T12:02:07Z",
+      "commit_subject": "Phase 3: Multi-Device Shizuku & Health Monitoring",
+      "release": "v2.0.57",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.57",
+      "release_published": "2026-12-10T15:56:41Z",
+      "release_notes": [
+        "Full Changelog**: https://github.com/krishna3163/OmniShizuku/compare/v2.0.54...v2.0.57"
+      ],
+      "pushed_at": "2026-12-10T19:06:44Z",
       "license": "GPL-3.0",
-      "stars": 121,
+      "stars": 132,
       "archived": false,
       "fork": false
     },
@@ -218,7 +197,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 53,
+      "stars": 54,
       "archived": false,
       "fork": true
     },
@@ -227,7 +206,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "befa2d3164278fbb0b3261660f21d9422e7ff3e9",
+      "head": "3678ad1a5c767dab35f215aaee96f25bcbf312f6",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.02",
@@ -238,9 +217,9 @@
         "精简外观设置，只保留实际生效的选项；API 日志入口统一由底部栏管理，不再重复出现两个互相覆盖的开关。",
         "This release moves the notification and background keep-alive requirements into the first-run preparation flow, simplifies appearance settings, and fixes false failures when removing a device administ"
       ],
-      "pushed_at": "2026-12-09T12:51:18Z",
+      "pushed_at": "2026-12-10T19:49:17Z",
       "license": "Apache-2.0",
-      "stars": 255,
+      "stars": 257,
       "archived": false,
       "fork": false
     },
@@ -249,9 +228,12 @@
       "origin": "curated",
       "url": "https://github.com/roro2239/Stellar",
       "description": "Another Shizuku impl",
-      "head": "bc03f6a2d7c95167d1853e24d3e52587634e7c58",
-      "head_changes": [],
-      "commit_subject": "build: 升级 Gradle 9.3 与 Kotlin 依赖，优化构建配置",
+      "head": "bf1e06b7e97b7a4dbc939f0aae64b4db5a3220d5",
+      "head_changes": [
+        "fix: run collapseReleaseResourceNames through ExecOperations",
+        "Merge pull request #114 from costajohnt/fix/gradle9-exec-collapse-resources"
+      ],
+      "commit_subject": "Merge pull request #114 from costajohnt/fix/gradle9-exec-collapse-resources",
       "release": "v1.1(101000)",
       "release_url": "https://github.com/roro2239/Stellar/releases/tag/v1.1(101000)",
       "release_published": "2026-08-22T07:42:36Z",
@@ -260,9 +242,9 @@
         "修复在 Android 17 设备上重启 Stellar 可能需要重新为应用授权的问题",
         "修复其他更新 Android 17 的设备可能出现的部分问题"
       ],
-      "pushed_at": "2026-10-18T11:38:12Z",
+      "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2127,
+      "stars": 2138,
       "archived": false,
       "fork": false
     },
@@ -284,7 +266,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1611,
+      "stars": 1613,
       "archived": false,
       "fork": false
     },
@@ -324,7 +306,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 159,
+      "stars": 160,
       "archived": false,
       "fork": false
     },
@@ -366,7 +348,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7314,
+      "stars": 7327,
       "archived": false,
       "fork": true
     },
@@ -375,9 +357,9 @@
       "origin": "curated",
       "url": "https://github.com/iamr0s/Dhizuku",
       "description": "A tool that can share DeviceOwner permissions to other application.",
-      "head": "9aa183f55391b94dee23b97734d8ec4b5a53069c",
+      "head": "0d15cd14b9f422527d6dd8956693256e3a2e9785",
       "head_changes": [],
-      "commit_subject": "Synchronized the translation (#369)",
+      "commit_subject": "Bump the maven-dependencies group with 2 updates (#370)",
       "release": "v2.13.1",
       "release_url": "https://github.com/iamr0s/Dhizuku/releases/tag/v2.13.1",
       "release_published": "2026-11-27T00:00:48Z",
@@ -386,9 +368,9 @@
         "Report why a user service failed to start instead of waiting forever",
         "Full Changelog**: https://github.com/iamr0s/Dhizuku/compare/v2.13.0...v2.13.1"
       ],
-      "pushed_at": "2026-12-07T05:12:04Z",
+      "pushed_at": "2026-12-11T01:21:29Z",
       "license": "GPL-3.0",
-      "stars": 4679,
+      "stars": 4739,
       "archived": false,
       "fork": false
     },
@@ -536,7 +518,7 @@
         "Keeps an app's hidden debugging signals suppressed for a configurable grace period **after** it leaves the foreground — so it survives permission dialogs, floating windows and app hand-offs (e.g. a UP",
         "Live countdown notification** — a big countdown with *Start Shizuku now* and *+1 min* actions."
       ],
-      "pushed_at": "2026-12-07T16:12:42Z",
+      "pushed_at": "2026-12-10T17:41:01Z",
       "license": "Apache-2.0",
       "stars": 1,
       "archived": false,
@@ -567,24 +549,28 @@
       "origin": "GitHub search",
       "url": "https://github.com/kasimeka/kirizuku",
       "description": "ADB-only fork of Shizuku-Next focused on stealth, robust startup methods, and power efficiency. It's also 30K LOC smaller than Shizuku-Next.",
-      "head": "0326bbc4f07b63bccb3cb1231f732d1667b14b53",
+      "head": "b0ec940d426d5bf8c59574bbe2ec9d7e17351407",
       "head_changes": [
-        "fix(adb): harden the ADB client and pairing",
-        "feat(kish): kish natives in Rust, and the shared log crate in kirizuku-api",
-        "feat(pairing): pairing in Rust over BoringSSL"
+        "fix(hiding): settings on the Hiding page open their own page",
+        "fix(hiding): lists that make sense with their switch",
+        "chore: clean up the repo root",
+        "fix(server): read the client-process request only from the manager",
+        "docs: bring the differences from Shizuku-Next up to date",
+        "fix(update): self-update installs for kirizuku's own user only",
+        "fix(update): the home card names the version and opens what's new"
       ],
-      "commit_subject": "refactor: kirizuku's Java rewritten in Kotlin",
-      "release": "v1.4.6",
-      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.4.6",
-      "release_published": "2026-12-08T05:35:08Z",
+      "commit_subject": "chore: release 1.8.0",
+      "release": "v1.8.0",
+      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.8.0",
+      "release_published": "2026-12-10T13:30:18Z",
       "release_notes": [
-        "This release tidies up how kirizuku keeps Shizuku running before you unlock the phone.",
-        "Before the first unlock, kirizuku now waits for Shizuku to stop or for you to unlock, instead of checking every second.",
-        "If an app stops Shizuku on purpose before the unlock, for example with a Tasker stop intent, kirizuku no longer starts it again. This matches the watchdog."
+        "The **Background processes** row on the Permissions page and the **Process killer** line in the Home diagnostics are gone.",
+        "They turned off Android's phantom process monitor, a phone-wide cleanup of the background processes apps start. That monitor only looks at processes inside an app's own process group, and kirizuku's s",
+        "If you turned it off with that row, kirizuku can no longer turn it back on. To restore Android's default, run `adb shell settings delete global settings_enable_monitor_phantom_procs`."
       ],
-      "pushed_at": "2026-12-10T01:01:47Z",
+      "pushed_at": "2026-12-10T13:25:53Z",
       "license": "GPL-3.0",
-      "stars": 10,
+      "stars": 16,
       "archived": false,
       "fork": false
     },
@@ -612,9 +598,7 @@
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
       "head": "eb2a6639c1e32ba5f5ecb9c304e7e8a7eebae649",
-      "head_changes": [
-        "chore: enhance CI workflows and fix Android 17 thread compatibility"
-      ],
+      "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
       "release_url": "https://github.com/secretoplatatito-wq/Mozuku/releases/tag/v1.0.10",
@@ -649,26 +633,6 @@
       "pushed_at": "2026-10-31T16:09:25Z",
       "license": "NOASSERTION",
       "stars": 1,
-      "archived": false,
-      "fork": false
-    },
-    "Zoefiro/Shizuku-Stable-Debugg-Fix": {
-      "name": "Zoefiro/Shizuku-Stable-Debugg-Fix",
-      "origin": "GitHub search",
-      "url": "https://github.com/Zoefiro/Shizuku-Stable-Debugg-Fix",
-      "description": "This is a modified fork of the official Shizuku application designed specifically for devices where the operating system forcibly disables wireless debugging, hides the ADB status,",
-      "head": "30fc1863b4d1861664000c41b5d55235ce8cdbe1",
-      "head_changes": [],
-      "commit_subject": "First Release Ready",
-      "release": "13.7.0_DebuggFix",
-      "release_url": "https://github.com/Zoefiro/Shizuku-Stable-Debugg-Fix/releases/tag/13.7.0_DebuggFix",
-      "release_published": "2026-10-10T00:11:44Z",
-      "release_notes": [
-        "This is a modified fork of the official Shizuku application designed specifically for devices where the operating system forcibly disables wireless debugging, hides the ADB status, or restricts access"
-      ],
-      "pushed_at": "2026-10-10T00:23:10Z",
-      "license": "Apache-2.0",
-      "stars": 10,
       "archived": false,
       "fork": false
     },
