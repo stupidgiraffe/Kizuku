@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 36100,
+      "stars": 36221,
       "archived": false,
       "fork": false
     },
@@ -27,9 +27,20 @@
       "origin": "curated",
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
-      "head": "a49d8e6e996881719ab7a9d9f4a42e9ec54c163e",
-      "head_changes": [],
-      "commit_subject": "chore(ci): remove the temporary dependency report",
+      "head": "48b57a0ec5d7ee0da88b57145c2636c4e263a893",
+      "head_changes": [
+        "feat(manager): tell when a background start keeps ADB on wireless debugging for Shizuku",
+        "fix(manager): show the Shizuku notice once per boot, only when it can be seen, and clear it after a switch",
+        "fix(manager): keep a debug recording across reboots until it is stopped (#202)",
+        "Merge pull request #192 from d4rken-org/feat/adb-tcp-mode",
+        "docs: cover manufacturer settings, the watchdog and automation starts",
+        "docs: point background restarts without Wi-Fi at keeping ADB on TCP",
+        "docs: point security reports at private vulnerability reporting (#203)",
+        "docs: use Android's label for pairing with a code in de and pt-BR",
+        "feat(manager): explain startup settings in plain words, with details on demand",
+        "Merge pull request #206 from d4rken-org/docs/fix-tcp-dialog-titles"
+      ],
+      "commit_subject": "Merge pull request #206 from d4rken-org/docs/fix-tcp-dialog-titles",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
       "release_published": "2026-11-09T05:40:05Z",
@@ -38,9 +49,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-12-11T01:13:23Z",
+      "pushed_at": "2026-12-12T01:47:13Z",
       "license": "Apache-2.0",
-      "stars": 409,
+      "stars": 412,
       "archived": false,
       "fork": false
     },
@@ -58,7 +69,7 @@
       "release_notes": [],
       "pushed_at": "2026-12-10T06:12:19Z",
       "license": "Apache-2.0",
-      "stars": 1911,
+      "stars": 1918,
       "archived": false,
       "fork": false
     },
@@ -78,9 +89,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-10T23:09:27Z",
+      "pushed_at": "2026-12-11T23:43:06Z",
       "license": "Apache-2.0",
-      "stars": 2069,
+      "stars": 2085,
       "archived": false,
       "fork": false
     },
@@ -102,7 +113,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 280,
+      "stars": 284,
       "archived": false,
       "fork": false
     },
@@ -122,9 +133,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-10T18:31:06Z",
+      "pushed_at": "2026-12-11T23:03:56Z",
       "license": "Apache-2.0",
-      "stars": 3545,
+      "stars": 3586,
       "archived": false,
       "fork": false
     },
@@ -146,7 +157,7 @@
       ],
       "pushed_at": "2026-12-09T07:36:36Z",
       "license": "Apache-2.0",
-      "stars": 394,
+      "stars": 396,
       "archived": false,
       "fork": false
     },
@@ -155,27 +166,21 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "40fa810b71a5fa88168eab2ffc8b966608b71dc1",
+      "head": "3093c036842ace47b32e53a6db20d9e97f072135",
       "head_changes": [
-        "Fix first-party plugin installation flow",
-        "Fix Scorecard security and CI findings",
-        "Throttle parallel CI module tests",
-        "Optimize R8/ProGuard config + fix plugin install tracking",
-        "Fix resource configuration DSL",
-        "Phase 2.1: Plugin Dependency Resolution",
-        "Phase 2: Plugin Ecosystem Enhancements",
-        "Phase 3: Multi-Device Shizuku & Health Monitoring"
+        "ci: fix APK generation by adding shell/stub build dependencies",
+        "feat: Phase 4.3/4.4 - Adaptive navigation + Startup animation settings"
       ],
-      "commit_subject": "Phase 3: Multi-Device Shizuku & Health Monitoring",
+      "commit_subject": "feat: Phase 4.3/4.4 - Adaptive navigation + Startup animation settings",
       "release": "v2.0.57",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.57",
       "release_published": "2026-12-10T15:56:41Z",
       "release_notes": [
         "Full Changelog**: https://github.com/krishna3163/OmniShizuku/compare/v2.0.54...v2.0.57"
       ],
-      "pushed_at": "2026-12-10T19:06:44Z",
+      "pushed_at": "2026-12-11T09:14:37Z",
       "license": "GPL-3.0",
-      "stars": 132,
+      "stars": 135,
       "archived": false,
       "fork": false
     },
@@ -206,20 +211,20 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "3678ad1a5c767dab35f215aaee96f25bcbf312f6",
+      "head": "125ec7ccbbefd428f58e06221707793b717dd00a",
       "head_changes": [],
-      "commit_subject": "docs: 刷新徽章计数",
-      "release": "zako4.02",
-      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.02",
-      "release_published": "2026-12-05T15:44:10Z",
+      "commit_subject": "release: finalize zako4.03hp",
+      "release": "zako4.03hp",
+      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.03hp",
+      "release_published": "2026-12-11T18:24:01Z",
       "release_notes": [
-        "Profile Owner 现在会被单独识别并提供“取消配置文件所有者”入口，不再误走普通设备管理员撤销流程；Device Owner 继续使用独立退出路径。",
-        "精简外观设置，只保留实际生效的选项；API 日志入口统一由底部栏管理，不再重复出现两个互相覆盖的开关。",
-        "This release moves the notification and background keep-alive requirements into the first-run preparation flow, simplifies appearance settings, and fixes false failures when removing a device administ"
+        "﻿**这是一次 Dhizuku 集成热修复：现在可以直接接管设备上已经激活的兼容 Dhizuku Device Owner，并明确区分 Device Admin、Device Owner 与普通 Shizuku 兼容主服务。**",
+        "当设备已有其它兼容 Dhizuku 的 Device Owner 时，激活页、Dhizuku 应用页和首次引导会提供“接管设备所有者”入口。旧应用授权并允许所有权变更后，Android 9 及以上可直接把设备所有权转移给 Shizako，无需 ADB 或恢复出厂设置。",
+        "修复 F-Droid、README 和 App 内文案容易让人误以为普通设备管理员或 Dhizuku 模式可以启动 Shizuku 兼容主服务的问题。现在明确说明：主服务仍需要 Root、无线调试或电脑 ADB；Dhizuku 模式只向使用 Dhizuku API 的应用提供 Device Owner 特权。"
       ],
-      "pushed_at": "2026-12-10T19:49:17Z",
+      "pushed_at": "2026-12-11T18:24:48Z",
       "license": "Apache-2.0",
-      "stars": 257,
+      "stars": 268,
       "archived": false,
       "fork": false
     },
@@ -229,10 +234,7 @@
       "url": "https://github.com/roro2239/Stellar",
       "description": "Another Shizuku impl",
       "head": "bf1e06b7e97b7a4dbc939f0aae64b4db5a3220d5",
-      "head_changes": [
-        "fix: run collapseReleaseResourceNames through ExecOperations",
-        "Merge pull request #114 from costajohnt/fix/gradle9-exec-collapse-resources"
-      ],
+      "head_changes": [],
       "commit_subject": "Merge pull request #114 from costajohnt/fix/gradle9-exec-collapse-resources",
       "release": "v1.1(101000)",
       "release_url": "https://github.com/roro2239/Stellar/releases/tag/v1.1(101000)",
@@ -244,7 +246,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2138,
+      "stars": 2156,
       "archived": false,
       "fork": false
     },
@@ -266,7 +268,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1613,
+      "stars": 1615,
       "archived": false,
       "fork": false
     },
@@ -306,7 +308,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 160,
+      "stars": 161,
       "archived": false,
       "fork": false
     },
@@ -328,7 +330,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 271,
+      "stars": 272,
       "archived": false,
       "fork": true
     },
@@ -348,7 +350,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7327,
+      "stars": 7352,
       "archived": false,
       "fork": true
     },
@@ -357,9 +359,9 @@
       "origin": "curated",
       "url": "https://github.com/iamr0s/Dhizuku",
       "description": "A tool that can share DeviceOwner permissions to other application.",
-      "head": "0d15cd14b9f422527d6dd8956693256e3a2e9785",
+      "head": "efd5c0139d38364a112078f7beaee7bded08601c",
       "head_changes": [],
-      "commit_subject": "Bump the maven-dependencies group with 2 updates (#370)",
+      "commit_subject": "Translated using Weblate (Spanish)",
       "release": "v2.13.1",
       "release_url": "https://github.com/iamr0s/Dhizuku/releases/tag/v2.13.1",
       "release_published": "2026-11-27T00:00:48Z",
@@ -368,9 +370,9 @@
         "Report why a user service failed to start instead of waiting forever",
         "Full Changelog**: https://github.com/iamr0s/Dhizuku/compare/v2.13.0...v2.13.1"
       ],
-      "pushed_at": "2026-12-11T01:21:29Z",
+      "pushed_at": "2026-12-11T13:52:14Z",
       "license": "GPL-3.0",
-      "stars": 4739,
+      "stars": 4790,
       "archived": false,
       "fork": false
     },
@@ -436,9 +438,42 @@
       ],
       "pushed_at": "2026-11-30T23:45:50Z",
       "license": "Apache-2.0",
-      "stars": 23,
+      "stars": 25,
       "archived": false,
       "fork": true
+    },
+    "kasimeka/kirizuku": {
+      "name": "kasimeka/kirizuku",
+      "origin": "GitHub search",
+      "url": "https://github.com/kasimeka/kirizuku",
+      "description": "ADB-only fork of Shizuku-Next focused on stealth, robust startup methods, and power efficiency. It's also 30K LOC smaller than Shizuku-Next.",
+      "head": "50d519361e8e56896dbbfd2861619a9057394dbd",
+      "head_changes": [
+        "fix(apps): key multiselect and grant state by uid instead of packageName",
+        "feat(authorization): flatten permission prompt into one dialog (Always/Once/5m/Until…/Deny)",
+        "feat(server): add pure TimedGrants core with monotonic/boot-bound leases and unit tests",
+        "feat(server): enforce timed grants in ShizukuService and ShizukuConfigManager",
+        "refactor(server): report 13.6+timed-grants from server AccessState and drop binder probe",
+        "chore(server): version server API label as 13.6+kiri-1.1",
+        "docs(settings): say watchdog will try to turn TCP mode back on",
+        "fix(renovate): pin github-action wrapper to v48.0.2 SHA (dist/ not on main)",
+        "fix(renovate): enable git-submodules via config key and use ubuntu-24.04-arm runner",
+        "fix(deps): update gradle-minor-patch"
+      ],
+      "commit_subject": "chore(deps): remove four unused rikkax libraries from manager",
+      "release": "v1.11.1",
+      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.11.1",
+      "release_published": "2026-12-11T11:49:55Z",
+      "release_notes": [
+        "Hotfix on top of `v1.11.0` for `kish` on Android 14+:",
+        "`kish` now opts into `BroadcastOptions.setShareIdentityEnabled(true)` and `ActivityOptions.setShareIdentityEnabled(true)` on API 34+ so `BinderRequestReceiver` and `ShellRequestHandlerActivity` receiv",
+        "Kept strict fail-closed sender-UID verification on Android 14+ (legacy anonymous `REQUEST_BINDER` callers without shared identity are rejected)."
+      ],
+      "pushed_at": "2026-12-11T16:18:56Z",
+      "license": "GPL-3.0",
+      "stars": 22,
+      "archived": false,
+      "fork": false
     },
     "567tyu/stellar-next": {
       "name": "567tyu/stellar-next",
@@ -518,9 +553,9 @@
         "Keeps an app's hidden debugging signals suppressed for a configurable grace period **after** it leaves the foreground — so it survives permission dialogs, floating windows and app hand-offs (e.g. a UP",
         "Live countdown notification** — a big countdown with *Start Shizuku now* and *+1 min* actions."
       ],
-      "pushed_at": "2026-12-10T17:41:01Z",
+      "pushed_at": "2026-12-12T01:59:17Z",
       "license": "Apache-2.0",
-      "stars": 1,
+      "stars": 2,
       "archived": false,
       "fork": false
     },
@@ -541,36 +576,6 @@
       "pushed_at": "2026-11-12T08:54:31Z",
       "license": "Apache-2.0",
       "stars": 0,
-      "archived": false,
-      "fork": false
-    },
-    "kasimeka/kirizuku": {
-      "name": "kasimeka/kirizuku",
-      "origin": "GitHub search",
-      "url": "https://github.com/kasimeka/kirizuku",
-      "description": "ADB-only fork of Shizuku-Next focused on stealth, robust startup methods, and power efficiency. It's also 30K LOC smaller than Shizuku-Next.",
-      "head": "b0ec940d426d5bf8c59574bbe2ec9d7e17351407",
-      "head_changes": [
-        "fix(hiding): settings on the Hiding page open their own page",
-        "fix(hiding): lists that make sense with their switch",
-        "chore: clean up the repo root",
-        "fix(server): read the client-process request only from the manager",
-        "docs: bring the differences from Shizuku-Next up to date",
-        "fix(update): self-update installs for kirizuku's own user only",
-        "fix(update): the home card names the version and opens what's new"
-      ],
-      "commit_subject": "chore: release 1.8.0",
-      "release": "v1.8.0",
-      "release_url": "https://github.com/kasimeka/kirizuku/releases/tag/v1.8.0",
-      "release_published": "2026-12-10T13:30:18Z",
-      "release_notes": [
-        "The **Background processes** row on the Permissions page and the **Process killer** line in the Home diagnostics are gone.",
-        "They turned off Android's phantom process monitor, a phone-wide cleanup of the background processes apps start. That monitor only looks at processes inside an app's own process group, and kirizuku's s",
-        "If you turned it off with that row, kirizuku can no longer turn it back on. To restore Android's default, run `adb shell settings delete global settings_enable_monitor_phantom_procs`."
-      ],
-      "pushed_at": "2026-12-10T13:25:53Z",
-      "license": "GPL-3.0",
-      "stars": 16,
       "archived": false,
       "fork": false
     },
@@ -597,7 +602,7 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "eb2a6639c1e32ba5f5ecb9c304e7e8a7eebae649",
+      "head": "1b3c86cc7aaca742658ecb07b8a1b643ec3fba2e",
       "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
@@ -608,7 +613,7 @@
         "Built-in UID-2000 Core Engine with Android 17 & support",
         "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-10T02:05:45Z",
+      "pushed_at": "2026-12-11T05:05:52Z",
       "license": "NOASSERTION",
       "stars": 1,
       "archived": false,
@@ -650,6 +655,26 @@
       "release_notes": [],
       "pushed_at": "2026-11-15T10:18:02Z",
       "license": "MIT",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
+    "slipuzz/Kira": {
+      "name": "slipuzz/Kira",
+      "origin": "GitHub search",
+      "url": "https://github.com/slipuzz/Kira",
+      "description": "Kira: no-root Shizuku system manager, safe debloater, HyperOS tweaker, App Ops, file tools and acrylic Android Compose UI.",
+      "head": "9b713dc021bfd6fc4d60521a69879927b4c44d4e",
+      "head_changes": [],
+      "commit_subject": "fix: complete localization formatting checks",
+      "release": "kira-debug-9",
+      "release_url": "https://github.com/slipuzz/Kira/releases/tag/kira-debug-9",
+      "release_published": "2026-12-11T11:55:19Z",
+      "release_notes": [
+        "Kira is a no-root Shizuku system manager / debloater / HyperOS tweaker."
+      ],
+      "pushed_at": "2026-12-11T11:55:18Z",
+      "license": "UNKNOWN",
       "stars": 0,
       "archived": false,
       "fork": false
