@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 36389,
+      "stars": 36528,
       "archived": false,
       "fork": false
     },
@@ -28,14 +28,7 @@
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
       "head": "cfc85f51822ac6a1709ecafa223855ac0ca28a23",
-      "head_changes": [
-        "feat(manager): show how the last start after boot went",
-        "fix(manager): wait for a root boot start's server outside the boot receiver",
-        "fix(manager): keep wireless debugging discoverable after pairing on Android 12 and 13",
-        "feat(manager): stop Porter after a boot start that switched ADB to TCP",
-        "feat(manager): choose the port for keeping ADB on TCP",
-        "Merge pull request #210 from d4rken-org/fix/mdns-hold-after-pairing"
-      ],
+      "head_changes": [],
       "commit_subject": "Merge pull request #210 from d4rken-org/fix/mdns-hold-after-pairing",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
@@ -47,7 +40,7 @@
       ],
       "pushed_at": "2026-12-12T13:07:24Z",
       "license": "Apache-2.0",
-      "stars": 417,
+      "stars": 421,
       "archived": false,
       "fork": false
     },
@@ -65,7 +58,7 @@
       "release_notes": [],
       "pushed_at": "2026-12-12T04:10:25Z",
       "license": "Apache-2.0",
-      "stars": 1934,
+      "stars": 1942,
       "archived": false,
       "fork": false
     },
@@ -85,9 +78,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-12T14:57:00Z",
+      "pushed_at": "2026-12-14T02:22:33Z",
       "license": "Apache-2.0",
-      "stars": 2098,
+      "stars": 2110,
       "archived": false,
       "fork": false
     },
@@ -109,7 +102,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 284,
+      "stars": 288,
       "archived": false,
       "fork": false
     },
@@ -118,20 +111,9 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "6c32c7c99d5f7fdebdbb9b17c9ba10d782f6f52f",
-      "head_changes": [
-        "fix(api): clear the user service starting flag on bind",
-        "fix(adb): release failed sockets before retrying",
-        "fix(autostart): confirm restrictions before updating controls",
-        "fix(catalog): show GitHub release dates and compatible APKs",
-        "Merge branch 'master' of https://github.com/rushiranpise/Shizuku-Next",
-        "fix(build): pin the BouncyCastle modules bcpkix asks for by range",
-        "fix(stealth): keep the stock START and STOP actions after a rename",
-        "Merge pull request #359 from WilliamLuuu/codex/publish-bug-fixes",
-        "fix: fall back from Android 17 no-network starts",
-        "fix: show the real debugging switches on home"
-      ],
-      "commit_subject": "fix: show the real debugging switches on home",
+      "head": "029cd49981c17e899475494b9838eac798892fd3",
+      "head_changes": [],
+      "commit_subject": "feat: give the idle hiding watch its own notification channel",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
       "release_published": "2026-12-05T15:00:57Z",
@@ -140,9 +122,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-13T01:43:47Z",
+      "pushed_at": "2026-12-14T00:34:17Z",
       "license": "Apache-2.0",
-      "stars": 3627,
+      "stars": 3691,
       "archived": false,
       "fork": false
     },
@@ -164,7 +146,7 @@
       ],
       "pushed_at": "2026-12-09T07:36:36Z",
       "license": "Apache-2.0",
-      "stars": 396,
+      "stars": 397,
       "archived": false,
       "fork": false
     },
@@ -173,29 +155,29 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "ec267da68e7cd8132c22be2ee86a2fd8603645a6",
+      "head": "04451ceb9de4522aa42d34cec9ac827b3093453a",
       "head_changes": [
-        "feat(labs): add name, stars and recent plugin sorting",
-        "feat(labs): add undo snackbar to plugin swipe uninstall",
-        "feat(plugins): apply saved force-dark overrides through Shizuku or root",
-        "fix(plugins): validate force-dark package names safely",
-        "fix(plugins): use shared package-name validation for force dark",
-        "fix(plugins): reflect force-dark toggle state and show apply status",
-        "fix(plugins): restore saved force-dark overrides after boot",
-        "fix(labs): keep plugin sort controls inside filter column",
-        "fix(plugins): close force-dark package scope correctly",
-        "fix(labs): safely capture plugin for swipe undo"
+        "ci: stop publishing bundled feature modules as APKs",
+        "ci: stop publishing bundled feature modules as APKs",
+        "ci: stop publishing bundled feature modules as APKs",
+        "docs(test): align notices and checks with bundled modules",
+        "docs(test): align notices and checks with bundled modules",
+        "docs(test): align notices and checks with bundled modules",
+        "docs(test): align notices and checks with bundled modules",
+        "Merge pull request #213 from krishna3163/feature/shizuku-store-app-listing",
+        "Merge pull request #216 from krishna3163/feat/built-in-labs-modules-privacy-foundation",
+        "Merge pull request #232 from krishna3163/feat/bundle-first-party-feature-modules"
       ],
-      "commit_subject": "Merge pull request #176 from krishna3163/automation/fix-copilot-autofix-requeue",
+      "commit_subject": "refactor(dolphy): remove unused host Dolphy screens and keep external plugin support only",
       "release": "v2.0.57",
       "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.57",
       "release_published": "2026-12-10T15:56:41Z",
       "release_notes": [
         "Full Changelog**: https://github.com/krishna3163/OmniShizuku/compare/v2.0.54...v2.0.57"
       ],
-      "pushed_at": "2026-12-12T21:08:28Z",
+      "pushed_at": "2026-12-13T16:22:54Z",
       "license": "GPL-3.0",
-      "stars": 140,
+      "stars": 141,
       "archived": false,
       "fork": false
     },
@@ -226,7 +208,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "120b4cace46127b70df45938bd310bacb8cc0d43",
+      "head": "6168bdb929b45ccd6d99d96374ce07cf35610258",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.03hp",
@@ -237,9 +219,9 @@
         "当设备已有其它兼容 Dhizuku 的 Device Owner 时，激活页、Dhizuku 应用页和首次引导会提供“接管设备所有者”入口。旧应用授权并允许所有权变更后，Android 9 及以上可直接把设备所有权转移给 Shizako，无需 ADB 或恢复出厂设置。",
         "修复 F-Droid、README 和 App 内文案容易让人误以为普通设备管理员或 Dhizuku 模式可以启动 Shizuku 兼容主服务的问题。现在明确说明：主服务仍需要 Root、无线调试或电脑 ADB；Dhizuku 模式只向使用 Dhizuku API 的应用提供 Device Owner 特权。"
       ],
-      "pushed_at": "2026-12-12T19:50:07Z",
+      "pushed_at": "2026-12-14T01:00:24Z",
       "license": "Apache-2.0",
-      "stars": 277,
+      "stars": 292,
       "archived": false,
       "fork": false
     },
@@ -261,7 +243,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2180,
+      "stars": 2198,
       "archived": false,
       "fork": false
     },
@@ -283,7 +265,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1615,
+      "stars": 1617,
       "archived": false,
       "fork": false
     },
@@ -305,7 +287,7 @@
       ],
       "pushed_at": "2026-10-21T08:40:43Z",
       "license": "Apache-2.0",
-      "stars": 27,
+      "stars": 28,
       "archived": false,
       "fork": false
     },
@@ -345,7 +327,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 274,
+      "stars": 275,
       "archived": false,
       "fork": true
     },
@@ -365,7 +347,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7368,
+      "stars": 7390,
       "archived": false,
       "fork": true
     },
@@ -387,7 +369,7 @@
       ],
       "pushed_at": "2026-12-11T13:52:14Z",
       "license": "GPL-3.0",
-      "stars": 4859,
+      "stars": 4896,
       "archived": false,
       "fork": false
     },
@@ -431,7 +413,7 @@
       ],
       "pushed_at": "2026-11-17T06:16:05Z",
       "license": "Apache-2.0",
-      "stars": 5,
+      "stars": 6,
       "archived": false,
       "fork": false
     },
@@ -535,7 +517,7 @@
         "Keeps an app's hidden debugging signals suppressed for a configurable grace period **after** it leaves the foreground — so it survives permission dialogs, floating windows and app hand-offs (e.g. a UP",
         "Live countdown notification** — a big countdown with *Start Shizuku now* and *+1 min* actions."
       ],
-      "pushed_at": "2026-12-12T20:41:00Z",
+      "pushed_at": "2026-12-13T11:32:28Z",
       "license": "Apache-2.0",
       "stars": 2,
       "archived": false,
@@ -584,7 +566,7 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "b8f461ab0ca17cba6ed9c955395de24c1490689f",
+      "head": "01af4f8d42b054aa09430c2021223670767330fd",
       "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
@@ -595,7 +577,7 @@
         "Built-in UID-2000 Core Engine with Android 17 & support",
         "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-12T04:56:06Z",
+      "pushed_at": "2026-12-13T03:41:54Z",
       "license": "NOASSERTION",
       "stars": 1,
       "archived": false,
@@ -620,26 +602,6 @@
       "pushed_at": "2026-10-31T16:09:25Z",
       "license": "NOASSERTION",
       "stars": 1,
-      "archived": false,
-      "fork": false
-    },
-    "Zoefiro/Shizuku-Stable-Debugg-Fix": {
-      "name": "Zoefiro/Shizuku-Stable-Debugg-Fix",
-      "origin": "GitHub search",
-      "url": "https://github.com/Zoefiro/Shizuku-Stable-Debugg-Fix",
-      "description": "This is a modified fork of the official Shizuku application designed specifically for devices where the operating system forcibly disables wireless debugging, hides the ADB status,",
-      "head": "30fc1863b4d1861664000c41b5d55235ce8cdbe1",
-      "head_changes": [],
-      "commit_subject": "First Release Ready",
-      "release": "13.7.0_DebuggFix",
-      "release_url": "https://github.com/Zoefiro/Shizuku-Stable-Debugg-Fix/releases/tag/13.7.0_DebuggFix",
-      "release_published": "2026-10-10T00:11:44Z",
-      "release_notes": [
-        "This is a modified fork of the official Shizuku application designed specifically for devices where the operating system forcibly disables wireless debugging, hides the ADB status, or restricts access"
-      ],
-      "pushed_at": "2026-10-10T00:23:10Z",
-      "license": "Apache-2.0",
-      "stars": 12,
       "archived": false,
       "fork": false
     },
