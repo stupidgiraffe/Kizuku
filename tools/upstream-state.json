@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 36528,
+      "stars": 36659,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-12T13:07:24Z",
       "license": "Apache-2.0",
-      "stars": 421,
+      "stars": 422,
       "archived": false,
       "fork": false
     },
@@ -58,7 +58,7 @@
       "release_notes": [],
       "pushed_at": "2026-12-12T04:10:25Z",
       "license": "Apache-2.0",
-      "stars": 1942,
+      "stars": 1955,
       "archived": false,
       "fork": false
     },
@@ -78,9 +78,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-14T02:22:33Z",
+      "pushed_at": "2026-12-15T01:59:22Z",
       "license": "Apache-2.0",
-      "stars": 2110,
+      "stars": 2119,
       "archived": false,
       "fork": false
     },
@@ -102,7 +102,7 @@
       ],
       "pushed_at": "2026-11-30T04:19:57Z",
       "license": "Apache-2.0",
-      "stars": 288,
+      "stars": 290,
       "archived": false,
       "fork": false
     },
@@ -111,9 +111,9 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "029cd49981c17e899475494b9838eac798892fd3",
+      "head": "9ef95c86ee74e101bd44e688c7d606f6b64fc643",
       "head_changes": [],
-      "commit_subject": "feat: give the idle hiding watch its own notification channel",
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
       "release_published": "2026-12-05T15:00:57Z",
@@ -122,9 +122,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-14T00:34:17Z",
+      "pushed_at": "2026-12-14T21:29:42Z",
       "license": "Apache-2.0",
-      "stars": 3691,
+      "stars": 3733,
       "archived": false,
       "fork": false
     },
@@ -146,7 +146,7 @@
       ],
       "pushed_at": "2026-12-09T07:36:36Z",
       "license": "Apache-2.0",
-      "stars": 397,
+      "stars": 399,
       "archived": false,
       "fork": false
     },
@@ -155,29 +155,25 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "04451ceb9de4522aa42d34cec9ac827b3093453a",
+      "head": "4b0da7b458ded70b86589655e0892b7de7379426",
       "head_changes": [
-        "ci: stop publishing bundled feature modules as APKs",
-        "ci: stop publishing bundled feature modules as APKs",
-        "ci: stop publishing bundled feature modules as APKs",
-        "docs(test): align notices and checks with bundled modules",
-        "docs(test): align notices and checks with bundled modules",
-        "docs(test): align notices and checks with bundled modules",
-        "docs(test): align notices and checks with bundled modules",
-        "Merge pull request #213 from krishna3163/feature/shizuku-store-app-listing",
-        "Merge pull request #216 from krishna3163/feat/built-in-labs-modules-privacy-foundation",
-        "Merge pull request #232 from krishna3163/feat/bundle-first-party-feature-modules"
+        "feat: fix Priority 1 crashes/navbar, add Studio splash presets, on-device AI search, in-app Dolphy lab, APK Analyzer & Hidden API Explorer",
+        "fix(ui,search,hiding): move nav bar customizer to Settings, fix AI search progress, move hiding info to i-button, fix Labs TopAppBar insets & language picker, a",
+        "feat(ui,installer,labs): live usage graphs, InstallerX silent install, Labs hide/updates, Comput terminals, opt-in Bugsink",
+        "feat: complete Labs store HTTP 403 fix, unified M3 stores, modular APK installer, system tools, optimizer, private DNS & tests",
+        "fix(ci,build,i18n): restore GitHub Release APK publishing, prevent Maven Central 429 on libsu, and package all app locales",
+        "fix(ui,stores,dolphy,theme): fix nav order, Store details UI, AxManager tracking & WebUI bridge, Dolphy install NPE, Labs icons & hidden launch, Telegram links,"
       ],
-      "commit_subject": "refactor(dolphy): remove unused host Dolphy screens and keep external plugin support only",
-      "release": "v2.0.57",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v2.0.57",
-      "release_published": "2026-12-10T15:56:41Z",
+      "commit_subject": "ci(release): enforce ordered assets (universal, arm64, armeabi, debug, aab) and detailed changelog notes",
+      "release": "v3.0.0-main.688",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.688",
+      "release_published": "2026-12-14T16:29:30Z",
       "release_notes": [
-        "Full Changelog**: https://github.com/krishna3163/OmniShizuku/compare/v2.0.54...v2.0.57"
+        "Automated OmniShizuku build v3.0.0-main.688 from commit c6d9d8b8c1f641933639f71ce07937364565b617."
       ],
-      "pushed_at": "2026-12-13T16:22:54Z",
+      "pushed_at": "2026-12-14T17:36:23Z",
       "license": "GPL-3.0",
-      "stars": 141,
+      "stars": 143,
       "archived": false,
       "fork": false
     },
@@ -208,7 +204,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "6168bdb929b45ccd6d99d96374ce07cf35610258",
+      "head": "43157acad0bbdb07143144d93cac7202dfdeb383",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.03hp",
@@ -219,9 +215,9 @@
         "当设备已有其它兼容 Dhizuku 的 Device Owner 时，激活页、Dhizuku 应用页和首次引导会提供“接管设备所有者”入口。旧应用授权并允许所有权变更后，Android 9 及以上可直接把设备所有权转移给 Shizako，无需 ADB 或恢复出厂设置。",
         "修复 F-Droid、README 和 App 内文案容易让人误以为普通设备管理员或 Dhizuku 模式可以启动 Shizuku 兼容主服务的问题。现在明确说明：主服务仍需要 Root、无线调试或电脑 ADB；Dhizuku 模式只向使用 Dhizuku API 的应用提供 Device Owner 特权。"
       ],
-      "pushed_at": "2026-12-14T01:00:24Z",
+      "pushed_at": "2026-12-14T15:44:02Z",
       "license": "Apache-2.0",
-      "stars": 292,
+      "stars": 299,
       "archived": false,
       "fork": false
     },
@@ -243,7 +239,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2198,
+      "stars": 2212,
       "archived": false,
       "fork": false
     },
@@ -265,7 +261,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1617,
+      "stars": 1618,
       "archived": false,
       "fork": false
     },
@@ -305,7 +301,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 161,
+      "stars": 162,
       "archived": false,
       "fork": false
     },
@@ -327,7 +323,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 275,
+      "stars": 281,
       "archived": false,
       "fork": true
     },
@@ -347,7 +343,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7390,
+      "stars": 7410,
       "archived": false,
       "fork": true
     },
@@ -356,9 +352,11 @@
       "origin": "curated",
       "url": "https://github.com/iamr0s/Dhizuku",
       "description": "A tool that can share DeviceOwner permissions to other application.",
-      "head": "efd5c0139d38364a112078f7beaee7bded08601c",
-      "head_changes": [],
-      "commit_subject": "Translated using Weblate (Spanish)",
+      "head": "12e5f0dc5535fda9ebf3c409becdc7b92ff0c5fe",
+      "head_changes": [
+        "Fix deactivate process"
+      ],
+      "commit_subject": "Fix deactivate process",
       "release": "v2.13.1",
       "release_url": "https://github.com/iamr0s/Dhizuku/releases/tag/v2.13.1",
       "release_published": "2026-11-27T00:00:48Z",
@@ -367,9 +365,9 @@
         "Report why a user service failed to start instead of waiting forever",
         "Full Changelog**: https://github.com/iamr0s/Dhizuku/compare/v2.13.0...v2.13.1"
       ],
-      "pushed_at": "2026-12-11T13:52:14Z",
+      "pushed_at": "2026-12-14T10:52:48Z",
       "license": "GPL-3.0",
-      "stars": 4896,
+      "stars": 4946,
       "archived": false,
       "fork": false
     },
@@ -517,7 +515,7 @@
         "Keeps an app's hidden debugging signals suppressed for a configurable grace period **after** it leaves the foreground — so it survives permission dialogs, floating windows and app hand-offs (e.g. a UP",
         "Live countdown notification** — a big countdown with *Start Shizuku now* and *+1 min* actions."
       ],
-      "pushed_at": "2026-12-13T11:32:28Z",
+      "pushed_at": "2026-12-14T07:58:57Z",
       "license": "Apache-2.0",
       "stars": 2,
       "archived": false,
@@ -557,7 +555,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-05T10:07:52Z",
       "license": "Apache-2.0",
-      "stars": 1,
+      "stars": 2,
       "archived": false,
       "fork": false
     },
@@ -566,7 +564,7 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "01af4f8d42b054aa09430c2021223670767330fd",
+      "head": "7d79b4785fc5806749cc782396427f6728046a7d",
       "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
@@ -577,7 +575,7 @@
         "Built-in UID-2000 Core Engine with Android 17 & support",
         "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-13T03:41:54Z",
+      "pushed_at": "2026-12-14T03:02:21Z",
       "license": "NOASSERTION",
       "stars": 1,
       "archived": false,
@@ -605,6 +603,24 @@
       "archived": false,
       "fork": false
     },
+    "azg-dev/Shizuku-Next": {
+      "name": "azg-dev/Shizuku-Next",
+      "origin": "GitHub search",
+      "url": "https://github.com/azg-dev/Shizuku-Next",
+      "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
+      "head": "ac69ce8f0eafd327ae446c53b77988dd5ee97dc1",
+      "head_changes": [],
+      "commit_subject": "docs: add fork notice (upstream rushiranpise/Shizuku-Next, pinned v14.0.43-next)",
+      "release": "",
+      "release_url": "",
+      "release_published": "",
+      "release_notes": [],
+      "pushed_at": "2026-12-14T09:32:02Z",
+      "license": "Apache-2.0",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
     "yagribochek/shevery-info-via-prop": {
       "name": "yagribochek/shevery-info-via-prop",
       "origin": "GitHub search",
@@ -623,21 +639,23 @@
       "archived": false,
       "fork": false
     },
-    "slipuzz/Kira": {
-      "name": "slipuzz/Kira",
+    "Batestinha/scrcpy-manager-companion": {
+      "name": "Batestinha/scrcpy-manager-companion",
       "origin": "GitHub search",
-      "url": "https://github.com/slipuzz/Kira",
-      "description": "Kira: no-root Shizuku system manager, safe debloater, HyperOS tweaker, App Ops, file tools and acrylic Android Compose UI.",
-      "head": "9b713dc021bfd6fc4d60521a69879927b4c44d4e",
+      "url": "https://github.com/Batestinha/scrcpy-manager-companion",
+      "description": "Android Shizuku companion for scrcpy Manager cable-loss display recovery",
+      "head": "84631ab4d3d974e6e967e08013dfc9ef534c700e",
       "head_changes": [],
-      "commit_subject": "fix: complete localization formatting checks",
-      "release": "kira-debug-9",
-      "release_url": "https://github.com/slipuzz/Kira/releases/tag/kira-debug-9",
-      "release_published": "2026-12-11T11:55:19Z",
+      "commit_subject": "Recover docked Android ADB through Shizuku-Next",
+      "release": "v1.4.4",
+      "release_url": "https://github.com/Batestinha/scrcpy-manager-companion/releases/tag/v1.4.4",
+      "release_published": "2026-12-14T20:16:14Z",
       "release_notes": [
-        "Kira is a no-root Shizuku system manager / debloater / HyperOS tweaker."
+        "This signed Android APK adds opt-in **Dock ADB recovery** for Android 11 and later. After the first unlock following a reboot, the companion waits for Ethernet, checks port 5555, and sends an authenti",
+        "The setup uses paired Wireless debugging on trusted Wi-Fi, Shizuku-Next TCP mode on port 5555, and a Shizuku-Next Intents token. [Setup instructions](https://github.com/Batestinha/scrcpy-manager-compa",
+        "The APK is signed with the same certificate as the previous companion releases. The attached SHA-256 file verifies the download."
       ],
-      "pushed_at": "2026-12-11T11:55:18Z",
+      "pushed_at": "2026-12-14T20:16:11Z",
       "license": "UNKNOWN",
       "stars": 0,
       "archived": false,

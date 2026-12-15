@@ -1,25 +1,28 @@
 # Kizuku upstream radar
 
-Last changed: 2026-12-14 02:37 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
+Last changed: 2026-12-15 02:35 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
 
 Source discovery is best-effort and not exhaustive. No upstream code, APKs, or dependencies are copied or upgraded.
 
 ## Recent signals
 
-- **[rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** — New HEAD feat: give the idle hiding watch its own notification channel
+- **[krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.688)** — Release v2.0.57 → v3.0.0-main.688
+  - Automated OmniShizuku build v3.0.0-main.688 from commit c6d9d8b8c1f641933639f71ce07937364565b617.
+- **[azg-dev/Shizuku-Next](https://github.com/azg-dev/Shizuku-Next)** — New tracked source
+- **[Batestinha/scrcpy-manager-companion](https://github.com/Batestinha/scrcpy-manager-companion)** — New tracked source
+- **[rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** — New HEAD chore(i18n): new translations from Crowdin
 - **[secretoplatatito-wq/Mozuku](https://github.com/secretoplatatito-wq/Mozuku)** — New HEAD chore: update dynamic README, SVG stats & latest APK release links
 - **[cr1437/Shizako](https://github.com/cr1437/Shizako)** — New HEAD docs: 刷新徽章计数
-- **[krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku)** — New HEAD refactor(dolphy): remove unused host Dolphy screens and keep external plugin support only
-  - ci: stop publishing bundled feature modules as APKs
-  - ci: stop publishing bundled feature modules as APKs
-  - ci: stop publishing bundled feature modules as APKs
-- **[Zoefiro/Shizuku-Stable-Debugg-Fix](https://github.com/Zoefiro/Shizuku-Stable-Debugg-Fix)** — No longer in the active discovery shortlist
+- **[iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku)** — New HEAD Fix deactivate process
+  - Fix deactivate process
+- **[slipuzz/Kira](https://github.com/slipuzz/Kira)** — No longer in the active discovery shortlist
 
 ## Feature opportunities to evaluate
 
-- **ADB activation and service recovery** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): feat: give the idle hiding watch its own notification channel
-- **Axeron runtime, modules and WebUI** — [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku): ci: stop publishing bundled feature modules as APKs
+- **ADB activation and service recovery** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): chore(i18n): new translations from Crowdin
+- **Axeron runtime, modules and WebUI** — [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.688): Automated OmniShizuku build v3.0.0-main.688 from commit c6d9d8b8c1f641933639f71ce07937364565b617.
 - **Device Owner / Dhizuku interoperability** — [cr1437/Shizako](https://github.com/cr1437/Shizako): docs: 刷新徽章计数
+- **Device Owner / Dhizuku interoperability** — [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku): Fix deactivate process
 - **Android 16/17 and stock Shizuku compatibility** — [secretoplatatito-wq/Mozuku](https://github.com/secretoplatatito-wq/Mozuku): chore: update dynamic README, SVG stats & latest APK release links
 
 ## Tracked projects
@@ -33,9 +36,9 @@ Source discovery is best-effort and not exhaustive. No upstream code, APKs, or d
 | [fahrez182/AxManager](https://github.com/fahrez182/AxManager) | Axeron, plugins, WebUI and security | v3.0.0 | 2026-11-01 | Apache-2.0 |
 | [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery) | UX, permissions, Dhizuku, modules | 15.0.r1152 | 2026-12-12 | Apache-2.0 |
 | [HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku) | device and wireless fixes | v13.6.2 | 2026-12-06 | Apache-2.0 |
-| [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku) | Device Owner protocol reference | v2.13.1 | 2026-12-11 | GPL-3.0 |
+| [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku) | Device Owner protocol reference | v2.13.1 | 2026-12-14 | GPL-3.0 |
 | [kerneldroid/Nightzuku](https://github.com/kerneldroid/Nightzuku) | Android platform fixes; paused project | v13.7.1-r67-hotfix | 2026-12-09 | Apache-2.0 |
-| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | v2.0.57 | 2026-12-13 | GPL-3.0 |
+| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | v3.0.0-main.688 | 2026-12-14 | GPL-3.0 |
 | [qianyumeng0228/ShizukuX](https://github.com/qianyumeng0228/ShizukuX) | compatibility features | v13.7.0.k2019 | 2026-11-30 | Apache-2.0 |
 | [revBlackCore/RevCoreManager](https://github.com/revBlackCore/RevCoreManager) | Axora-derived plugin runtime compatibility and UI reference | v26.10.21.r1 | 2026-11-17 | Apache-2.0 |
 | [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku) | baseline protocol | v13.6.0 | 2025-06-18 | Apache-2.0 |
@@ -43,17 +46,18 @@ Source discovery is best-effort and not exhaustive. No upstream code, APKs, or d
 | [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) | ADB and diagnostics | v14.0.43-next | 2026-12-14 | Apache-2.0 |
 | [Sharif-bot-cmd/ShizuPosed](https://github.com/Sharif-bot-cmd/ShizuPosed) | optional Labs inspiration | 1.5.1 | 2026-11-22 | Apache-2.0 |
 | [thedjchi/Shizuku](https://github.com/thedjchi/Shizuku) | legacy startup and automation | v13.7.0-thedjchi | 2026-07-15 | Apache-2.0 |
-| [thejaustin/ShizukuPlus](https://github.com/thejaustin/ShizukuPlus) | extended compatibility and SU bridge | 13.7.0.r3511 | 2026-12-14 | Apache-2.0 |
+| [thejaustin/ShizukuPlus](https://github.com/thejaustin/ShizukuPlus) | extended compatibility and SU bridge | 13.7.0.r3511 | 2026-12-15 | Apache-2.0 |
 | [xeonleonreal/Xhizuku](https://github.com/xeonleonreal/Xhizuku) | module lifecycle and diagnostics | v4.0.0 | 2026-11-21 | Apache-2.0 |
 | [Youngupdatesource/fOxygen](https://github.com/Youngupdatesource/fOxygen) | AxManager-derived terminal PTY, axsh, WebUI, plugin lifecycle, low-power recovery and UI performance | v1.4 | 2026-11-30 | Apache-2.0 |
 | [567tyu/stellar-next](https://github.com/567tyu/stellar-next) | discovered — review before adoption | v2.1-next | 2026-12-04 | Apache-2.0 |
 | [anxkhn/QuietBridge](https://github.com/anxkhn/QuietBridge) | discovered — review before adoption | v0.1.0 | 2026-11-26 | Apache-2.0 |
+| [azg-dev/Shizuku-Next](https://github.com/azg-dev/Shizuku-Next) | discovered — review before adoption | — | 2026-12-14 | Apache-2.0 |
+| [Batestinha/scrcpy-manager-companion](https://github.com/Batestinha/scrcpy-manager-companion) | discovered — review before adoption | v1.4.4 | 2026-12-14 | UNKNOWN |
 | [bugragungoz/shizuqu](https://github.com/bugragungoz/shizuqu) | discovered — review before adoption | v13.7.0 | 2026-10-30 | Apache-2.0 |
-| [devprateekagrawal/shizuku-next-enhanced](https://github.com/devprateekagrawal/shizuku-next-enhanced) | discovered — review before adoption | v14.0.43-enhanced | 2026-12-13 | Apache-2.0 |
+| [devprateekagrawal/shizuku-next-enhanced](https://github.com/devprateekagrawal/shizuku-next-enhanced) | discovered — review before adoption | v14.0.43-enhanced | 2026-12-14 | Apache-2.0 |
 | [ivankwanpn/slate-fork](https://github.com/ivankwanpn/slate-fork) | discovered — review before adoption | slate-v0.3.7 | 2026-11-12 | Apache-2.0 |
 | [seandyadryan/GPS-changer-Shizuku-Pro](https://github.com/seandyadryan/GPS-changer-Shizuku-Pro) | discovered — review before adoption | v14.0.32.r1995-pro | 2026-11-05 | Apache-2.0 |
-| [secretoplatatito-wq/Mozuku](https://github.com/secretoplatatito-wq/Mozuku) | discovered — review before adoption | v1.0.10 | 2026-12-13 | NOASSERTION |
-| [slipuzz/Kira](https://github.com/slipuzz/Kira) | discovered — review before adoption | kira-debug-9 | 2026-12-11 | UNKNOWN |
+| [secretoplatatito-wq/Mozuku](https://github.com/secretoplatatito-wq/Mozuku) | discovered — review before adoption | v1.0.10 | 2026-12-14 | NOASSERTION |
 | [tanmaysoren/SU-Manager](https://github.com/tanmaysoren/SU-Manager) | discovered — review before adoption | v1.0 | 2026-10-31 | NOASSERTION |
 | [yagribochek/shevery-info-via-prop](https://github.com/yagribochek/shevery-info-via-prop) | discovered — review before adoption | — | 2026-11-15 | MIT |
 
