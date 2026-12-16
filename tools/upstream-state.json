@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 36659,
+      "stars": 36816,
       "archived": false,
       "fork": false
     },
@@ -38,9 +38,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-12-12T13:07:24Z",
+      "pushed_at": "2026-12-15T22:31:16Z",
       "license": "Apache-2.0",
-      "stars": 422,
+      "stars": 428,
       "archived": false,
       "fork": false
     },
@@ -58,7 +58,7 @@
       "release_notes": [],
       "pushed_at": "2026-12-12T04:10:25Z",
       "license": "Apache-2.0",
-      "stars": 1955,
+      "stars": 1961,
       "archived": false,
       "fork": false
     },
@@ -67,9 +67,20 @@
       "origin": "curated",
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
-      "head": "48c1001ec641801aee7c73ea4c164846943da2e2",
-      "head_changes": [],
-      "commit_subject": "Fix preset layering test for preset-wins collapsed state",
+      "head": "9c94db8c4a5a07d23f62ed6bf5baa1885931f9b8",
+      "head_changes": [
+        "Palette styles: Shizuku palette default for new installs, onboarding colour choice, swatches follow the style",
+        "Home: status-card icons, stop button placement, fluid card moves, widget and pairing glyphs",
+        "Settings polish: Service Doctor rows use the card icon pill, M3E feature sheets, layout editor and collapsible fixes",
+        "docs: module marketplace design",
+        "fix(nav): size labeled bars from the system font's real line height (#700)",
+        "docs(changelog): security entries for the server fixes in #739 #740 #742 #744 #745",
+        "security: per-app personal_data scope; gate ContinuityBridge behind personal-data consent",
+        "scopes: say plainly that personal_data covers Shizuku+ APIs only, not shell",
+        "Merge #741 (vetted tar restore) and #743 (sub-binder rechecks) into release/13.7.0-p2-prep",
+        "fix(server): firewall looks up power-action codes by name; bump test org.json"
+      ],
+      "commit_subject": "Merge pull request #758 from thejaustin/release/13.7.0-p2-prep",
       "release": "13.7.0.r3511",
       "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3511",
       "release_published": "2026-12-07T15:44:33Z",
@@ -78,9 +89,9 @@
         "devlog: layout editor review fixes and where we left off (834c8a5c)",
         "Fix layout editor taps and drag on wrapped adapter; no help long-press while editing (1f9979f5)"
       ],
-      "pushed_at": "2026-12-15T01:59:22Z",
+      "pushed_at": "2026-12-15T10:16:11Z",
       "license": "Apache-2.0",
-      "stars": 2119,
+      "stars": 2132,
       "archived": false,
       "fork": false
     },
@@ -100,9 +111,9 @@
         "本版完成液态玻璃界面的最后一轮统一与外观项精简，修复模块 WebUI 在 SELinux Enforcing 设备上执行脚本报 `exit 127` 的问题，并把模块/应用商店镜像从腾讯云 COS 迁到 Cloudflare R2。商店同步现在会清理过期对象并逐个校验 catalog 下载地址；旧 COS 商店与更新包链路继续保留。",
         "商店镜像从腾讯云 COS 切换到 Cloudflare R2，`cdn.shizukux.xyz/store` 继续作为统一入口，客户端无需改地址"
       ],
-      "pushed_at": "2026-11-30T04:19:57Z",
+      "pushed_at": "2026-12-15T11:46:43Z",
       "license": "Apache-2.0",
-      "stars": 290,
+      "stars": 293,
       "archived": false,
       "fork": false
     },
@@ -111,9 +122,13 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "9ef95c86ee74e101bd44e688c7d606f6b64fc643",
-      "head_changes": [],
-      "commit_subject": "chore(i18n): new translations from Crowdin",
+      "head": "5bac1d5eeae570dcfab619e2d11678b11c05cf4f",
+      "head_changes": [
+        "Add permission history screen",
+        "Merge pull request #373 from ShelledDawn/feature/permission-history",
+        "fix: keep permission history reloads and clears safe"
+      ],
+      "commit_subject": "chore: bump version to 14.0.44 [skip ci]",
       "release": "v14.0.43-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.43-next",
       "release_published": "2026-12-05T15:00:57Z",
@@ -122,9 +137,9 @@
         "ADB fallback is off by default. A Root start on a",
         "pairing:** stop hiding pairing after a pairing with no port"
       ],
-      "pushed_at": "2026-12-14T21:29:42Z",
+      "pushed_at": "2026-12-16T00:12:43Z",
       "license": "Apache-2.0",
-      "stars": 3733,
+      "stars": 3773,
       "archived": false,
       "fork": false
     },
@@ -146,7 +161,7 @@
       ],
       "pushed_at": "2026-12-09T07:36:36Z",
       "license": "Apache-2.0",
-      "stars": 399,
+      "stars": 400,
       "archived": false,
       "fork": false
     },
@@ -155,25 +170,31 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "4b0da7b458ded70b86589655e0892b7de7379426",
+      "head": "2d916ded5a15e795b443e990fd9e674fd82413ca",
       "head_changes": [
-        "feat: fix Priority 1 crashes/navbar, add Studio splash presets, on-device AI search, in-app Dolphy lab, APK Analyzer & Hidden API Explorer",
-        "fix(ui,search,hiding): move nav bar customizer to Settings, fix AI search progress, move hiding info to i-button, fix Labs TopAppBar insets & language picker, a",
-        "feat(ui,installer,labs): live usage graphs, InstallerX silent install, Labs hide/updates, Comput terminals, opt-in Bugsink",
-        "feat: complete Labs store HTTP 403 fix, unified M3 stores, modular APK installer, system tools, optimizer, private DNS & tests",
-        "fix(ci,build,i18n): restore GitHub Release APK publishing, prevent Maven Central 429 on libsu, and package all app locales",
-        "fix(ui,stores,dolphy,theme): fix nav order, Store details UI, AxManager tracking & WebUI bridge, Dolphy install NPE, Labs icons & hidden launch, Telegram links,"
+        "test: allow first-party ADB module sources",
+        "Fix Modules tabs, ShizukuAuthorizedAppsView empty state, and CatalogScreen layout",
+        "fix(anr): move package label and icon loading off main thread (OMNISHIZUKU-1)",
+        "feat: complete built-in UAD Debloater UI and catalog download progress bars",
+        "fix(ci): allow built-in moe.shizuku.manager.debloater import in repo checks",
+        "Merge pull request #290 from krishna3163/fix/ui-modules-catalog-polish",
+        "feat(wallpaper): add API registry, auto worker, global bounce components, tests, and docs",
+        "feat(ui): update AndroidManifest and ExpressiveFloatingNavigationBar with bounce physics",
+        "Merge pull request #289 from krishna3163/fix/allow-first-party-adb-module-sources",
+        "Merge pull request #286 from krishna3163/codex/quick-settings-tiles-functional-webui"
       ],
-      "commit_subject": "ci(release): enforce ordered assets (universal, arm64, armeabi, debug, aab) and detailed changelog notes",
-      "release": "v3.0.0-main.688",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.688",
-      "release_published": "2026-12-14T16:29:30Z",
+      "commit_subject": "Fix LabsSuiteOverviewCard squished status pill and oversized vertical spacing",
+      "release": "v3.0.0-main.872",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.872",
+      "release_published": "2026-12-15T19:58:50Z",
       "release_notes": [
-        "Automated OmniShizuku build v3.0.0-main.688 from commit c6d9d8b8c1f641933639f71ce07937364565b617."
+        "OmniShizuku v3.0.0-main.872",
+        "Changes Since:** `v3.0.0-main.871` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-main.871...37b84fac9c812cea9a73768c377c6032ec488145))",
+        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.872-universal-release.apk`"
       ],
-      "pushed_at": "2026-12-14T17:36:23Z",
+      "pushed_at": "2026-12-15T20:16:47Z",
       "license": "GPL-3.0",
-      "stars": 143,
+      "stars": 150,
       "archived": false,
       "fork": false
     },
@@ -204,7 +225,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "43157acad0bbdb07143144d93cac7202dfdeb383",
+      "head": "718d9cb1257e7435d93b9d6998abcd1178ad841e",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.03hp",
@@ -215,9 +236,9 @@
         "当设备已有其它兼容 Dhizuku 的 Device Owner 时，激活页、Dhizuku 应用页和首次引导会提供“接管设备所有者”入口。旧应用授权并允许所有权变更后，Android 9 及以上可直接把设备所有权转移给 Shizako，无需 ADB 或恢复出厂设置。",
         "修复 F-Droid、README 和 App 内文案容易让人误以为普通设备管理员或 Dhizuku 模式可以启动 Shizuku 兼容主服务的问题。现在明确说明：主服务仍需要 Root、无线调试或电脑 ADB；Dhizuku 模式只向使用 Dhizuku API 的应用提供 Device Owner 特权。"
       ],
-      "pushed_at": "2026-12-14T15:44:02Z",
+      "pushed_at": "2026-12-15T12:43:33Z",
       "license": "Apache-2.0",
-      "stars": 299,
+      "stars": 304,
       "archived": false,
       "fork": false
     },
@@ -239,7 +260,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2212,
+      "stars": 2224,
       "archived": false,
       "fork": false
     },
@@ -261,7 +282,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1618,
+      "stars": 1621,
       "archived": false,
       "fork": false
     },
@@ -323,7 +344,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 281,
+      "stars": 282,
       "archived": false,
       "fork": true
     },
@@ -343,7 +364,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7410,
+      "stars": 7433,
       "archived": false,
       "fork": true
     },
@@ -352,11 +373,9 @@
       "origin": "curated",
       "url": "https://github.com/iamr0s/Dhizuku",
       "description": "A tool that can share DeviceOwner permissions to other application.",
-      "head": "12e5f0dc5535fda9ebf3c409becdc7b92ff0c5fe",
-      "head_changes": [
-        "Fix deactivate process"
-      ],
-      "commit_subject": "Fix deactivate process",
+      "head": "5c258ae747a828b31ce5d6bb59a39e7f6dd4efc7",
+      "head_changes": [],
+      "commit_subject": "Translated using Weblate (Arabic)",
       "release": "v2.13.1",
       "release_url": "https://github.com/iamr0s/Dhizuku/releases/tag/v2.13.1",
       "release_published": "2026-11-27T00:00:48Z",
@@ -365,9 +384,9 @@
         "Report why a user service failed to start instead of waiting forever",
         "Full Changelog**: https://github.com/iamr0s/Dhizuku/compare/v2.13.0...v2.13.1"
       ],
-      "pushed_at": "2026-12-14T10:52:48Z",
+      "pushed_at": "2026-12-16T00:51:29Z",
       "license": "GPL-3.0",
-      "stars": 4946,
+      "stars": 5033,
       "archived": false,
       "fork": false
     },
@@ -564,7 +583,7 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "7d79b4785fc5806749cc782396427f6728046a7d",
+      "head": "838e57622c4682b7b6f0e69024852bbde4f74a94",
       "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
@@ -575,7 +594,7 @@
         "Built-in UID-2000 Core Engine with Android 17 & support",
         "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-14T03:02:21Z",
+      "pushed_at": "2026-12-15T09:18:21Z",
       "license": "NOASSERTION",
       "stars": 1,
       "archived": false,
