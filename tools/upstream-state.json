@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 37017,
+      "stars": 37130,
       "archived": false,
       "fork": false
     },
@@ -27,11 +27,9 @@
       "origin": "curated",
       "url": "https://github.com/d4rken-org/porter",
       "description": "ADB access for your apps. A minimal, maintained Shizuku fork.",
-      "head": "cef7efee3de131c1ffb2d3179d3bb525c1053f7e",
-      "head_changes": [
-        "feat(manager): close the ADB command dialog once Porter runs"
-      ],
-      "commit_subject": "feat(manager): close the ADB command dialog once Porter runs",
+      "head": "48c4d8cb5e39f64803a9cfad7c7f2637dd02b7e8",
+      "head_changes": [],
+      "commit_subject": "test(ci): stop the secondary user's probe before switching back to user 0 (#215)",
       "release": "v0.8.2-rc0",
       "release_url": "https://github.com/d4rken-org/porter/releases/tag/v0.8.2-rc0",
       "release_published": "2026-11-09T05:40:05Z",
@@ -40,9 +38,9 @@
         "fix(manager): ask before the Play build turns on TV pairing by @d4rken in https://github.com/d4rken-org/porter/pull/164",
         "fix(manager): open Android's battery list from the Play build by @d4rken in https://github.com/d4rken-org/porter/pull/165"
       ],
-      "pushed_at": "2026-12-17T13:05:52Z",
+      "pushed_at": "2026-12-18T23:12:50Z",
       "license": "Apache-2.0",
-      "stars": 442,
+      "stars": 447,
       "archived": false,
       "fork": false
     },
@@ -58,9 +56,9 @@
       "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1152",
       "release_published": "2026-12-10T06:12:20Z",
       "release_notes": [],
-      "pushed_at": "2026-12-16T05:49:28Z",
+      "pushed_at": "2026-12-18T18:37:41Z",
       "license": "Apache-2.0",
-      "stars": 1980,
+      "stars": 1990,
       "archived": false,
       "fork": false
     },
@@ -82,7 +80,7 @@
       ],
       "pushed_at": "2026-12-15T10:16:11Z",
       "license": "Apache-2.0",
-      "stars": 2172,
+      "stars": 2190,
       "archived": false,
       "fork": false
     },
@@ -104,7 +102,7 @@
       ],
       "pushed_at": "2026-12-16T05:55:05Z",
       "license": "Apache-2.0",
-      "stars": 297,
+      "stars": 301,
       "archived": false,
       "fork": false
     },
@@ -113,13 +111,11 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "207ca8440458cb6d567c91d8ebf51ba40a279583",
+      "head": "e450d40e02bb70c10143f471720d75bea2844b0b",
       "head_changes": [
-        "fix(settings): hide persistent ADB port without privileged access",
-        "fix(adb): keep wireless debugging on after a TCP start",
-        "fix(server): skip non-running apps when sending binders"
+        "fix(intents): handle start and stop sent to MainActivity"
       ],
-      "commit_subject": "fix(server): skip non-running apps when sending binders",
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.46-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.46-next",
       "release_published": "2026-12-16T19:31:45Z",
@@ -128,9 +124,9 @@
         "apps:** keep hidden compat binder names in release",
         "settings:** make persistent ADB port dialog scrollable on phones"
       ],
-      "pushed_at": "2026-12-17T19:55:55Z",
+      "pushed_at": "2026-12-18T03:24:44Z",
       "license": "Apache-2.0",
-      "stars": 3883,
+      "stars": 3941,
       "archived": false,
       "fork": false
     },
@@ -150,9 +146,9 @@
         "Hardened Android 17+ and multi-user (HSUM) compatibility, including fallback to the full admin user on headless systems when no main user is set, permission ownership checks, proxy refresh, and local ",
         "Hardened manager provider IPC, permission grant dispatch, foreground service fallback, async diagnostics, and shell spool ownership in the Rust starter."
       ],
-      "pushed_at": "2026-12-09T07:36:36Z",
+      "pushed_at": "2026-12-18T18:49:20Z",
       "license": "Apache-2.0",
-      "stars": 404,
+      "stars": 406,
       "archived": false,
       "fork": false
     },
@@ -161,31 +157,31 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "e7e63434fd3cbd624d05ce01055319d81cc951dd",
+      "head": "7875c1e4cc42bc721e2a89dd176efcda1980bdf1",
       "head_changes": [
-        "fix(labs): harden Call Recorder storage, permissions, IO dispatch, and unit tests",
-        "feat(labs): integrate Call Recorder manifest, LabsScreen entry, and UI fixes",
-        "fix(i18n): prevent Device Owner tab overflow and shorten verbose pt-rBR Labs labels (#547)",
-        "fix(ui): add maxLines and ellipsis overflow handling in TvSettingsScreen (#547)",
-        "feat(ui): redesign ThemeSettingsScreen with Material 3 Expressive cards and live preview",
-        "fix(home): fix flat CPU, RAM, and Thermal live telemetry graphs",
-        "fix(home): fix flat telemetry graphs and add battery/temp history",
-        "fix(labs): remove filter chips and Labs Suite overview card",
-        "fix(freezer): collapse header on scroll and move details to info dialog",
-        "fix(ui): modernize Display controls with sliders/buttons and collapse Wi-Fi header on scroll"
+        "fix(security): clamp maxTokens to math.MaxInt32 before int32 conversion (CodeQL #547)",
+        "Merge pull request #752 from krishna3163/fix/codeql-547-gemini-int32",
+        "Merge pull request #746 from krishna3163/fix/glitchtip-unresolved-bugs",
+        "perf(startup): offload Application init to IO and fix PipStarterActivity thread/timer/FD leaks",
+        "fix(review): address CodeRabbit review findings on startup, PiP runner, and search keys",
+        "perf(compose): migrate module CatalogScreen to collectAsStateWithLifecycle",
+        "perf(modules): migrate flow collection to collectAsStateWithLifecycle",
+        "fix(home): restore R.string.home_automation_shell_command_label reference",
+        "chore(lint): remove duplicate collectAsState import in module CatalogScreen.kt",
+        "chore(lint): remove duplicate clip import in ui CatalogScreen.kt"
       ],
-      "commit_subject": "Merge pull request #682 from krishna3163/dev",
-      "release": "v3.0.0-main.984",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.984",
-      "release_published": "2026-12-17T08:05:58Z",
+      "commit_subject": "Merge pull request #854 from krishna3163/dev",
+      "release": "v3.0.0-main.1191",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1191",
+      "release_published": "2026-12-18T17:54:39Z",
       "release_notes": [
-        "OmniShizuku v3.0.0-main.984",
-        "Changes Since:** `v3.0.0-main.980` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-main.980...ee6133cee5c857c178c67777115614f8cbf9bd42))",
-        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.984-universal-release.apk`"
+        "OmniShizuku v3.0.0-main.1191",
+        "Changes Since:** `v3.0.0-main.1111` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-main.1111...7875c1e4cc42bc721e2a89dd176efcda1980bdf1))",
+        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1191-universal-release.apk`"
       ],
-      "pushed_at": "2026-12-17T22:45:03Z",
+      "pushed_at": "2026-12-18T17:54:38Z",
       "license": "GPL-3.0",
-      "stars": 157,
+      "stars": 163,
       "archived": false,
       "fork": false
     },
@@ -207,7 +203,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 55,
+      "stars": 57,
       "archived": false,
       "fork": true
     },
@@ -216,8 +212,10 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "8ec567f27d938c4ef4145e161ee515265bec8759",
-      "head_changes": [],
+      "head": "2d4d3c9caa12377fcaf95373ffbbe61a0e9fa04a",
+      "head_changes": [
+        "docs: clarify MIUI Device Owner authorization limits"
+      ],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.03hp",
       "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.03hp",
@@ -227,9 +225,9 @@
         "当设备已有其它兼容 Dhizuku 的 Device Owner 时，激活页、Dhizuku 应用页和首次引导会提供“接管设备所有者”入口。旧应用授权并允许所有权变更后，Android 9 及以上可直接把设备所有权转移给 Shizako，无需 ADB 或恢复出厂设置。",
         "修复 F-Droid、README 和 App 内文案容易让人误以为普通设备管理员或 Dhizuku 模式可以启动 Shizuku 兼容主服务的问题。现在明确说明：主服务仍需要 Root、无线调试或电脑 ADB；Dhizuku 模式只向使用 Dhizuku API 的应用提供 Device Owner 特权。"
       ],
-      "pushed_at": "2026-12-18T02:23:37Z",
+      "pushed_at": "2026-12-19T00:34:11Z",
       "license": "Apache-2.0",
-      "stars": 316,
+      "stars": 326,
       "archived": false,
       "fork": false
     },
@@ -251,7 +249,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2245,
+      "stars": 2259,
       "archived": false,
       "fork": false
     },
@@ -273,7 +271,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1628,
+      "stars": 1631,
       "archived": false,
       "fork": false
     },
@@ -335,7 +333,7 @@
       ],
       "pushed_at": "2026-12-06T14:24:31Z",
       "license": "Apache-2.0",
-      "stars": 288,
+      "stars": 291,
       "archived": false,
       "fork": true
     },
@@ -355,7 +353,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7463,
+      "stars": 7480,
       "archived": false,
       "fork": true
     },
@@ -377,7 +375,7 @@
       ],
       "pushed_at": "2026-12-16T04:51:34Z",
       "license": "GPL-3.0",
-      "stars": 5124,
+      "stars": 5155,
       "archived": false,
       "fork": false
     },
@@ -487,28 +485,6 @@
       "archived": false,
       "fork": false
     },
-    "bugragungoz/shizuqu": {
-      "name": "bugragungoz/shizuqu",
-      "origin": "GitHub search",
-      "url": "https://github.com/bugragungoz/shizuqu",
-      "description": "Shizuku fork for Android 17",
-      "head": "75dbf769c3ac77622b2f1267a90efdba7727eb52",
-      "head_changes": [],
-      "commit_subject": "Sign debug builds with the debug key",
-      "release": "v13.7.0",
-      "release_url": "https://github.com/bugragungoz/shizuqu/releases/tag/v13.7.0",
-      "release_published": "2026-10-30T09:17:48Z",
-      "release_notes": [
-        "First release. It is based on Shizuku 13.6.0 (upstream `b844bc49`).",
-        "The authorized apps list works again (`getInstalledPackages` returns",
-        "Device-id aware permission APIs are supported, and HiddenApiBypass is"
-      ],
-      "pushed_at": "2026-10-30T11:42:28Z",
-      "license": "Apache-2.0",
-      "stars": 2,
-      "archived": false,
-      "fork": false
-    },
     "devprateekagrawal/shizuku-next-enhanced": {
       "name": "devprateekagrawal/shizuku-next-enhanced",
       "origin": "GitHub search",
@@ -574,7 +550,7 @@
       "origin": "GitHub search",
       "url": "https://github.com/secretoplatatito-wq/Mozuku",
       "description": "Shizuku fork for Android 17 & Honor MagicOS 11 with guided Wireless Debugging setup, one-tap crash/log diagnostics, and a Material 3 Expressive UI. Native Kotlin + Jetpack Compose,",
-      "head": "4a7736a4226581527525474b6577605596ed4b25",
+      "head": "430403183cf01e67c2257b56d5561947303c1dbf",
       "head_changes": [],
       "commit_subject": "chore: update dynamic README, SVG stats & latest APK release links",
       "release": "v1.0.10",
@@ -585,7 +561,7 @@
         "Built-in UID-2000 Core Engine with Android 17 & support",
         "Persistent foreground pairing watcher () + filtered Error-Only log export"
       ],
-      "pushed_at": "2026-12-17T17:30:20Z",
+      "pushed_at": "2026-12-18T17:14:24Z",
       "license": "NOASSERTION",
       "stars": 1,
       "archived": false,
@@ -610,6 +586,28 @@
       "pushed_at": "2026-10-31T16:09:25Z",
       "license": "NOASSERTION",
       "stars": 1,
+      "archived": false,
+      "fork": false
+    },
+    "xilin883/shizuku-ultra": {
+      "name": "xilin883/shizuku-ultra",
+      "origin": "GitHub search",
+      "url": "https://github.com/xilin883/shizuku-ultra",
+      "description": "A modernized Shizuku fork with Miuix UI, UID 2000 module system, WebUI support, and multi-UID compatibility.",
+      "head": "7319a1521807375f75bc2cc10e571596616832b6",
+      "head_changes": [],
+      "commit_subject": "Restore original README with disclaimer note",
+      "release": "v0.1.1",
+      "release_url": "https://github.com/xilin883/shizuku-ultra/releases/tag/v0.1.1",
+      "release_published": "2026-12-18T17:14:50Z",
+      "release_notes": [
+        "Shizuku Ultra 首个公开测试版 (Pre-release)。",
+        "全新 UI**：基于 Miuix + KernelSU 风格悬浮底栏的四标签页设计（主页 / 超级用户 / 模块 / 设置）",
+        "UID 2000 模块系统**：支持导入/管理 Shizuku 与 KSU 兼容 zip 模块，支持 \\ ction.sh\\ 与 KSU 兼容 WebUI（\\ksu.exec\\）"
+      ],
+      "pushed_at": "2026-12-18T17:23:39Z",
+      "license": "Apache-2.0",
+      "stars": 0,
       "archived": false,
       "fork": false
     },
@@ -645,28 +643,6 @@
       "release_notes": [],
       "pushed_at": "2026-11-15T10:18:02Z",
       "license": "MIT",
-      "stars": 0,
-      "archived": false,
-      "fork": false
-    },
-    "Batestinha/scrcpy-manager-companion": {
-      "name": "Batestinha/scrcpy-manager-companion",
-      "origin": "GitHub search",
-      "url": "https://github.com/Batestinha/scrcpy-manager-companion",
-      "description": "Android Shizuku companion for scrcpy Manager cable-loss display recovery",
-      "head": "84631ab4d3d974e6e967e08013dfc9ef534c700e",
-      "head_changes": [],
-      "commit_subject": "Recover docked Android ADB through Shizuku-Next",
-      "release": "v1.4.4",
-      "release_url": "https://github.com/Batestinha/scrcpy-manager-companion/releases/tag/v1.4.4",
-      "release_published": "2026-12-14T20:16:14Z",
-      "release_notes": [
-        "This signed Android APK adds opt-in **Dock ADB recovery** for Android 11 and later. After the first unlock following a reboot, the companion waits for Ethernet, checks port 5555, and sends an authenti",
-        "The setup uses paired Wireless debugging on trusted Wi-Fi, Shizuku-Next TCP mode on port 5555, and a Shizuku-Next Intents token. [Setup instructions](https://github.com/Batestinha/scrcpy-manager-compa",
-        "The APK is signed with the same certificate as the previous companion releases. The attached SHA-256 file verifies the download."
-      ],
-      "pushed_at": "2026-12-14T20:16:11Z",
-      "license": "UNKNOWN",
       "stars": 0,
       "archived": false,
       "fork": false
