@@ -1,33 +1,31 @@
 # Kizuku upstream radar
 
-Last changed: 2026-12-22 02:29 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
+Last changed: 2026-12-23 02:28 UTC. Automated metadata check; **not** a source-code, security, or compatibility audit.
 
 Source discovery is best-effort and not exhaustive. No upstream code, APKs, or dependencies are copied or upgraded.
 
 ## Recent signals
 
-- **[xilin883/shizuku-ultra](https://github.com/xilin883/shizuku-ultra/releases/tag/v0.2.6.c2d9811)** — Release v0.2.5.167f114 → v0.2.6.c2d9811
-  - Add security, backup/restore, status notification, legacy rish, logging & CLI developer mode (`c2d9811`)
-  - Full Changelog**: https://github.com/xilin883/shizuku-ultra/compare/v0.2.5.167f114...v0.2.6.c2d9811
-- **[krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1537)** — Release v3.0.0-main.1438 → v3.0.0-main.1537
-  - OmniShizuku v3.0.0-main.1537
-  - Changes Since:** `v3.0.0-dev.23` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.23...dbc0092529714910b76d7acca4948fc5e1093eb0))
-  - 1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1537-universal-release.apk`
-- **[rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** — New HEAD fix(start): stop late ADB server after cancel
-  - fix(home): keep the USB debugging label on one line
-  - feat(home): share the start-on-boot preference and battery prompt
-  - feat(start): move no-Wi-Fi startup into wireless debugging
+- **[krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1658)** — Release v3.0.0-main.1537 → v3.0.0-main.1658
+  - OmniShizuku v3.0.0-main.1658
+  - Changes Since:** `v3.0.0-dev.30` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.30...ebb4b176cc7f43579a3ab8a56b583a9ea62a4bfe))
+  - 1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1658-universal-release.apk`
+- **[HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1190)** — Release 15.0.r1168 → 15.0.r1190
+  - Comput returns with an embedded Termux terminal, ADB commands, persistent terminal sessions and integrated rish.
+  - Improved application startup, backup, credentials and update reliability; added APK export and device installer options.
+  - Fixed Android TV TCP startup, ADB module file access and module session handling.
+- **[rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** — New HEAD Merge pull request #411 from clsddy/fix/update-release-page-action
+  - fix(start): let background requests join a pending Root probe
+  - Merge pull request #409 from WilliamLuuu/codex/fix-background-root-start
+  - fix(update): keep failures at app scope and tie them to the attempted release
 - **[cr1437/Shizako](https://github.com/cr1437/Shizako)** — New HEAD docs: 刷新徽章计数
-- **[iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku)** — New HEAD Translated using Weblate (French)
-- **[seandyadryan/GPS-changer-Shizuku-Pro](https://github.com/seandyadryan/GPS-changer-Shizuku-Pro)** — No longer in the active discovery shortlist
 
 ## Feature opportunities to evaluate
 
-- **Android 16/17 and stock Shizuku compatibility** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): fix(home): keep the USB debugging label on one line
-- **Review change against Kizuku feature gaps** — [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1537): OmniShizuku v3.0.0-main.1537
+- **Axeron runtime, modules and WebUI** — [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1190): Comput returns with an embedded Termux terminal, ADB commands, persistent terminal sessions and integrated rish.
+- **Android 16/17 and stock Shizuku compatibility** — [rushiranpise/Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next): fix(start): let background requests join a pending Root probe
+- **Axeron runtime, modules and WebUI** — [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1658): OmniShizuku v3.0.0-main.1658
 - **Device Owner / Dhizuku interoperability** — [cr1437/Shizako](https://github.com/cr1437/Shizako): docs: 刷新徽章计数
-- **Device Owner / Dhizuku interoperability** — [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku): Translated using Weblate (French)
-- **Capability security and grants** — [xilin883/shizuku-ultra](https://github.com/xilin883/shizuku-ultra/releases/tag/v0.2.6.c2d9811): Add security, backup/restore, status notification, legacy rish, logging & CLI developer mode (`c2d9811`)
 
 ## Tracked projects
 
@@ -35,14 +33,14 @@ Source discovery is best-effort and not exhaustive. No upstream code, APKs, or d
 |---|---|---|---|---|
 | [AMINODa/aMiNo-App](https://github.com/AMINODa/aMiNo-App) | ADB workflows and client compatibility | v1.4.2 | 2026-11-10 | Apache-2.0 |
 | [corvexis/Axora](https://github.com/corvexis/Axora) | Axeron family alternative | 26.10.21 | 2026-10-21 | Apache-2.0 |
-| [cr1437/Shizako](https://github.com/cr1437/Shizako) | compatibility and manager UX | zako4.20 | 2026-12-22 | Apache-2.0 |
+| [cr1437/Shizako](https://github.com/cr1437/Shizako) | compatibility and manager UX | zako4.20 | 2026-12-23 | Apache-2.0 |
 | [d4rken-org/porter](https://github.com/d4rken-org/porter) | compatibility, companion, authorization | v0.8.2-rc0 | 2026-12-20 | Apache-2.0 |
 | [fahrez182/AxManager](https://github.com/fahrez182/AxManager) | Axeron, plugins, WebUI and security | v3.0.0 | 2026-11-01 | Apache-2.0 |
-| [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery) | UX, permissions, Dhizuku, modules | 15.0.r1168 | 2026-12-20 | Apache-2.0 |
+| [HmnDev-Tech/shevery](https://github.com/HmnDev-Tech/shevery) | UX, permissions, Dhizuku, modules | 15.0.r1190 | 2026-12-22 | Apache-2.0 |
 | [HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku) | device and wireless fixes | v13.6.2 | 2026-12-06 | Apache-2.0 |
-| [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku) | Device Owner protocol reference | v2.13.1 | 2026-12-21 | GPL-3.0 |
-| [kerneldroid/Nightzuku](https://github.com/kerneldroid/Nightzuku) | Android platform fixes; paused project | v13.7.1-r67-hotfix | 2026-12-21 | Apache-2.0 |
-| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | v3.0.0-main.1537 | 2026-12-21 | GPL-3.0 |
+| [iamr0s/Dhizuku](https://github.com/iamr0s/Dhizuku) | Device Owner protocol reference | v2.13.1 | 2026-12-22 | GPL-3.0 |
+| [kerneldroid/Nightzuku](https://github.com/kerneldroid/Nightzuku) | Android platform fixes; paused project | v13.7.1-r67-hotfix | 2026-12-22 | Apache-2.0 |
+| [krishna3163/OmniShizuku](https://github.com/krishna3163/OmniShizuku) | app management and utilities | v3.0.0-main.1658 | 2026-12-22 | GPL-3.0 |
 | [qianyumeng0228/ShizukuX](https://github.com/qianyumeng0228/ShizukuX) | compatibility features | v13.7.0.k2019 | 2026-12-16 | Apache-2.0 |
 | [revBlackCore/RevCoreManager](https://github.com/revBlackCore/RevCoreManager) | Axora-derived plugin runtime compatibility and UI reference | v26.10.21.r1 | 2026-11-17 | Apache-2.0 |
 | [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku) | baseline protocol | v13.6.0 | 2025-06-18 | Apache-2.0 |
@@ -56,7 +54,7 @@ Source discovery is best-effort and not exhaustive. No upstream code, APKs, or d
 | [567tyu/stellar-next](https://github.com/567tyu/stellar-next) | discovered — review before adoption | v2.1-next | 2026-12-04 | Apache-2.0 |
 | [anxkhn/QuietBridge](https://github.com/anxkhn/QuietBridge) | discovered — review before adoption | v0.1.0 | 2026-11-26 | Apache-2.0 |
 | [azg-dev/Shizuku-Next](https://github.com/azg-dev/Shizuku-Next) | discovered — review before adoption | — | 2026-12-14 | Apache-2.0 |
-| [devprateekagrawal/shizuku-next-enhanced](https://github.com/devprateekagrawal/shizuku-next-enhanced) | discovered — review before adoption | v14.0.43-next-enhanced | 2026-12-20 | Apache-2.0 |
+| [devprateekagrawal/shizuku-next-enhanced](https://github.com/devprateekagrawal/shizuku-next-enhanced) | discovered — review before adoption | v14.0.43-next-enhanced | 2026-12-22 | Apache-2.0 |
 | [ivankwanpn/slate-fork](https://github.com/ivankwanpn/slate-fork) | discovered — review before adoption | slate-v0.3.7 | 2026-11-12 | Apache-2.0 |
 | [XbibzOfficial777/Shizaki](https://github.com/XbibzOfficial777/Shizaki) | discovered — review before adoption | v14.0.47-shizaki.12 | 2026-12-21 | Apache-2.0 |
 | [xilin883/shizuku-ultra](https://github.com/xilin883/shizuku-ultra) | discovered — review before adoption | v0.2.6.c2d9811 | 2026-12-21 | Apache-2.0 |

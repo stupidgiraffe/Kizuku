@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 37468,
+      "stars": 37559,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-20T11:19:17Z",
       "license": "Apache-2.0",
-      "stars": 458,
+      "stars": 463,
       "archived": false,
       "fork": false
     },
@@ -49,19 +49,20 @@
       "origin": "curated",
       "url": "https://github.com/HmnDev-Tech/shevery",
       "description": "Shevery - Modernized Android manager with Jetpack Compose, Material 3, and compatibility enhancements.",
-      "head": "721069f3a5e60eb4e126b0547cc2cb89df4d5b47",
+      "head": "b828865f67efc5e2c269fccc855ac24bdf8f720c",
       "head_changes": [],
-      "commit_subject": "Merge pull request #434 from HmnDev-Tech/dev",
-      "release": "15.0.r1168",
-      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1168",
-      "release_published": "2026-12-19T11:32:57Z",
+      "commit_subject": "Merge pull request #436: Dependabot and main-to-dev sync",
+      "release": "15.0.r1190",
+      "release_url": "https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1190",
+      "release_published": "2026-12-22T17:32:21Z",
       "release_notes": [
-        "fix(adb): don't enable Wireless debugging for TV boot start over TCP by @vivekiist in https://github.com/HmnDev-Tech/shevery/pull/430",
-        "fix(modules): make bundled files readable in ADB mode by @zgat in https://github.com/HmnDev-Tech/shevery/pull/432"
+        "Comput returns with an embedded Termux terminal, ADB commands, persistent terminal sessions and integrated rish.",
+        "Improved application startup, backup, credentials and update reliability; added APK export and device installer options.",
+        "Fixed Android TV TCP startup, ADB module file access and module session handling."
       ],
-      "pushed_at": "2026-12-20T18:44:01Z",
+      "pushed_at": "2026-12-22T17:32:20Z",
       "license": "Apache-2.0",
-      "stars": 2013,
+      "stars": 2020,
       "archived": false,
       "fork": false
     },
@@ -83,7 +84,7 @@
       ],
       "pushed_at": "2026-12-21T15:38:46Z",
       "license": "Apache-2.0",
-      "stars": 2237,
+      "stars": 2250,
       "archived": false,
       "fork": false
     },
@@ -105,7 +106,7 @@
       ],
       "pushed_at": "2026-12-16T05:55:05Z",
       "license": "Apache-2.0",
-      "stars": 312,
+      "stars": 315,
       "archived": false,
       "fork": false
     },
@@ -114,17 +115,20 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "76bb63b987a9bb9cb1d6c718800f8b3c4eeabc53",
+      "head": "d77ead761285459150c211d375d4422517a01118",
       "head_changes": [
-        "fix(home): keep the USB debugging label on one line",
-        "feat(home): share the start-on-boot preference and battery prompt",
-        "feat(start): move no-Wi-Fi startup into wireless debugging",
-        "Merge pull request #406 from WilliamLuuu/codex/upstream-startup-management",
-        "fix(start): clear stale root stops on a new request",
-        "fix(installer): drop cached split archive when space is low",
-        "fix(start): stop late ADB server after cancel"
+        "fix(start): let background requests join a pending Root probe",
+        "Merge pull request #409 from WilliamLuuu/codex/fix-background-root-start",
+        "fix(update): keep failures at app scope and tie them to the attempted release",
+        "fix(update): let the release page action wrap and dismiss consistently",
+        "fix(update): keep the headless Toast fallback for update failures",
+        "fix(update): clear only the failure that was dismissed",
+        "fix(update): keep the update dialog actions reachable on watches",
+        "fix(update): avoid nested scrolling in the watch update dialog",
+        "fix(update): give each stored failure a unique identity",
+        "Merge pull request #411 from clsddy/fix/update-release-page-action"
       ],
-      "commit_subject": "fix(start): stop late ADB server after cancel",
+      "commit_subject": "Merge pull request #411 from clsddy/fix/update-release-page-action",
       "release": "v14.0.47-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next",
       "release_published": "2026-12-20T01:29:40Z",
@@ -133,9 +137,9 @@
         "adb:** keep wireless debugging on after a TCP start",
         "settings:** hide persistent ADB port without privileged access"
       ],
-      "pushed_at": "2026-12-22T02:16:37Z",
+      "pushed_at": "2026-12-22T18:14:00Z",
       "license": "Apache-2.0",
-      "stars": 4121,
+      "stars": 4171,
       "archived": false,
       "fork": false
     },
@@ -155,9 +159,9 @@
         "Hardened Android 17+ and multi-user (HSUM) compatibility, including fallback to the full admin user on headless systems when no main user is set, permission ownership checks, proxy refresh, and local ",
         "Hardened manager provider IPC, permission grant dispatch, foreground service fallback, async diagnostics, and shell spool ownership in the Rust starter."
       ],
-      "pushed_at": "2026-12-21T18:10:11Z",
+      "pushed_at": "2026-12-22T18:27:43Z",
       "license": "Apache-2.0",
-      "stars": 415,
+      "stars": 417,
       "archived": false,
       "fork": false
     },
@@ -166,22 +170,31 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "dbc0092529714910b76d7acca4948fc5e1093eb0",
+      "head": "ebb4b176cc7f43579a3ab8a56b583a9ea62a4bfe",
       "head_changes": [
-        "ci(apk-build): use nullglob for shizukuCompat release APK lookup (#1005) (#1007)"
+        "feat(ui): Phase 3 M3 Expressive core screen migration (Home Dashboard & AxManager Store) (#1050)",
+        "feat(plugins): migrate AxPluginDetailsScreen & AxPluginDownloadsScreen to M3 Expressive (Wave 4A)",
+        "feat(plugins): Wave 4A — migrate ModularPluginHostScreen & plugin dialogs to M3 Expressive",
+        "feat(plugins): migrate AxPluginDetailsScreen & AxPluginDownloadsScreen to M3 Expressive (Wave 4A) (#1053)",
+        "feat(plugins): Wave 4A — migrate ModularPluginHostScreen & plugin dialogs to M3 Expressive (#1056)",
+        "Merge branch 'feat/m3e-axplugin-downloads' into main (#1054)",
+        "Merge remote-tracking branch 'origin/feat/m3e-plugin-host-dialogs'",
+        "fix(ui): align store, catalog, and update screens with M3 semantic co… (#1058)",
+        "Feat/m3e wave4b shizuku adb dev (#1061)",
+        "feat(ui): Wave 4B — migrate Shizuku and ADB management screens to M3 Expressive (#1060) (#1062)"
       ],
-      "commit_subject": "Dev (#1040)",
-      "release": "v3.0.0-main.1537",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1537",
-      "release_published": "2026-12-21T21:57:06Z",
+      "commit_subject": "Feat/soundmaster dsp suite upgrade (#1079)",
+      "release": "v3.0.0-main.1658",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1658",
+      "release_published": "2026-12-22T20:48:47Z",
       "release_notes": [
-        "OmniShizuku v3.0.0-main.1537",
-        "Changes Since:** `v3.0.0-dev.23` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.23...dbc0092529714910b76d7acca4948fc5e1093eb0))",
-        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1537-universal-release.apk`"
+        "OmniShizuku v3.0.0-main.1658",
+        "Changes Since:** `v3.0.0-dev.30` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.30...ebb4b176cc7f43579a3ab8a56b583a9ea62a4bfe))",
+        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1658-universal-release.apk`"
       ],
-      "pushed_at": "2026-12-21T21:57:05Z",
+      "pushed_at": "2026-12-22T20:48:46Z",
       "license": "GPL-3.0",
-      "stars": 194,
+      "stars": 201,
       "archived": false,
       "fork": false
     },
@@ -212,7 +225,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "08cbe064a204bb9dc2a95d4caa3d2e5a3c50995e",
+      "head": "215946f008ae911ae3543ae31afc8c4632358dfe",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.20",
@@ -223,9 +236,9 @@
         "Dhizuku 授权弹窗现会核对系统记录的真实启动方 UID，并拒绝在锁屏未解锁状态下处理授权请求；Android 16 上对未共享启动方身份的旧版客户端保留仅弹窗确认的兼容路径，不再静默回传既有授权状态或自动放行。",
         "旧版 Tasker/MacroDroid 广播现仅允许 adb shell 或 root 发送，普通第三方应用直接发送会被系统拒绝，需改由 root/shell 环境调用；`DOWNLOAD_UPDATE` 更新下载只接受 HTTPS 地址，F-Droid 版禁用该入口。"
       ],
-      "pushed_at": "2026-12-22T01:29:51Z",
+      "pushed_at": "2026-12-23T02:27:24Z",
       "license": "Apache-2.0",
-      "stars": 346,
+      "stars": 347,
       "archived": false,
       "fork": false
     },
@@ -247,7 +260,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2296,
+      "stars": 2301,
       "archived": false,
       "fork": false
     },
@@ -269,7 +282,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1635,
+      "stars": 1638,
       "archived": false,
       "fork": false
     },
@@ -309,7 +322,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 162,
+      "stars": 164,
       "archived": false,
       "fork": false
     },
@@ -351,7 +364,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7524,
+      "stars": 7544,
       "archived": false,
       "fork": true
     },
@@ -371,9 +384,9 @@
         "Report why a user service failed to start instead of waiting forever",
         "Full Changelog**: https://github.com/iamr0s/Dhizuku/compare/v2.13.0...v2.13.1"
       ],
-      "pushed_at": "2026-12-21T11:52:07Z",
+      "pushed_at": "2026-12-22T05:08:41Z",
       "license": "GPL-3.0",
-      "stars": 5240,
+      "stars": 5273,
       "archived": false,
       "fork": false
     },
@@ -439,7 +452,7 @@
       ],
       "pushed_at": "2026-11-30T23:45:50Z",
       "license": "Apache-2.0",
-      "stars": 25,
+      "stars": 27,
       "archived": false,
       "fork": true
     },
@@ -499,7 +512,7 @@
         "This is the first full release of the Enhanced fork reflecting the current state: the One UI redesign plus the fork's own in-app updater and privacy features.",
         "One UI theme** across Home, Shell and settings."
       ],
-      "pushed_at": "2026-12-20T11:32:21Z",
+      "pushed_at": "2026-12-22T18:51:31Z",
       "license": "Apache-2.0",
       "stars": 2,
       "archived": false,
@@ -553,9 +566,7 @@
       "url": "https://github.com/xilin883/shizuku-ultra",
       "description": "A modernized Shizuku fork with Miuix UI, UID 2000 module system, WebUI support, and multi-UID compatibility.",
       "head": "c2d9811f9f432f7158b53990a8b7dbf68ee6dd76",
-      "head_changes": [
-        "Add security, backup/restore, status notification, legacy rish, logging & CLI developer mode"
-      ],
+      "head_changes": [],
       "commit_subject": "Add security, backup/restore, status notification, legacy rish, logging & CLI developer mode",
       "release": "v0.2.6.c2d9811",
       "release_url": "https://github.com/xilin883/shizuku-ultra/releases/tag/v0.2.6.c2d9811",
