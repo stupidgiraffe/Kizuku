@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 37653,
+      "stars": 37733,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-20T11:19:17Z",
       "license": "Apache-2.0",
-      "stars": 464,
+      "stars": 466,
       "archived": false,
       "fork": false
     },
@@ -60,9 +60,9 @@
         "Improved application startup, backup, credentials and update reliability; added APK export and device installer options.",
         "Fixed Android TV TCP startup, ADB module file access and module session handling."
       ],
-      "pushed_at": "2026-12-23T19:49:07Z",
+      "pushed_at": "2026-12-24T06:02:50Z",
       "license": "Apache-2.0",
-      "stars": 2030,
+      "stars": 2039,
       "archived": false,
       "fork": false
     },
@@ -84,7 +84,7 @@
       ],
       "pushed_at": "2026-12-23T22:16:08Z",
       "license": "Apache-2.0",
-      "stars": 2270,
+      "stars": 2282,
       "archived": false,
       "fork": false
     },
@@ -106,7 +106,7 @@
       ],
       "pushed_at": "2026-12-16T05:55:05Z",
       "license": "Apache-2.0",
-      "stars": 317,
+      "stars": 321,
       "archived": false,
       "fork": false
     },
@@ -115,12 +115,9 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "ab0052e147c4327d1b384cfc25b68d51867e031f",
-      "head_changes": [
-        "fix(tiles): separate the hide private dns tile from private dns",
-        "fix(tiles): show private dns and network mode tiles in the picker"
-      ],
-      "commit_subject": "fix(tiles): show private dns and network mode tiles in the picker",
+      "head": "4f0998c91f8686474fa960a7174fcd28ec432b50",
+      "head_changes": [],
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.47-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next",
       "release_published": "2026-12-20T01:29:40Z",
@@ -129,9 +126,9 @@
         "adb:** keep wireless debugging on after a TCP start",
         "settings:** hide persistent ADB port without privileged access"
       ],
-      "pushed_at": "2026-12-23T05:16:12Z",
+      "pushed_at": "2026-12-24T03:25:50Z",
       "license": "Apache-2.0",
-      "stars": 4209,
+      "stars": 4250,
       "archived": false,
       "fork": false
     },
@@ -141,18 +138,7 @@
       "url": "https://github.com/kerneldroid/Nightzuku",
       "description": "Shizuku fork with Material 3 Expressive and Android SDK 37 updates",
       "head": "6d2c556638b1b1249ff3b01a9f3b0603d9228cb8",
-      "head_changes": [
-        "fix(ui): keep top app bar color unchanged on scroll",
-        "fix(home): replace duplicate menu items with app info shortcut",
-        "feat(ui): streamline TV and watch home, app access and startup screens",
-        "fix(ui): trim TV and watch actions and remove the Wear OS terminal guide",
-        "chore(api): bump submodule to v13.2.5",
-        "fix(ci): update Wear OS screenshot selectors for refactored UI",
-        "fix(ci): match Wear OS running label and capture failure diagnostics",
-        "fix(ci): dismiss TV dialogs via D-pad and handle Wear OS charging overlay",
-        "fix(ci): scroll clipped Wear OS rows into view before tapping",
-        "fix(settings): theme translation dialog across form factors"
-      ],
+      "head_changes": [],
       "commit_subject": "fix(settings): theme translation dialog across form factors",
       "release": "v13.7.1-r68",
       "release_url": "https://github.com/kerneldroid/Nightzuku/releases/tag/v13.7.1-r68",
@@ -164,7 +150,7 @@
       ],
       "pushed_at": "2026-12-23T17:18:57Z",
       "license": "Apache-2.0",
-      "stars": 418,
+      "stars": 422,
       "archived": false,
       "fork": false
     },
@@ -173,31 +159,31 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "5e8c08137d466a22fefc27a204f476503d553831",
+      "head": "2133cfe09f959b414f75d71eeef3b1c798584af4",
       "head_changes": [
-        "Merge pull request #1090 from krishna3163/fix/hide-dev-options-android17-redaction",
-        "Merge pull request #1078 from krishna3163/feat/systemui-tuner-suite-upgrade",
-        "Merge pull request #1077 from krishna3163/feat/systemui-tuner-suite-upgrade",
-        "perf(manager): offload main-thread I/O and IPC in slow ui.load activities",
-        "fix(manager): remove duplicate produceState declarations in RequestPermissionActivity",
-        "fix(manager): resolve HidingWatchService foreground, WorkManager direct-boot, and BatteryCenter Shizuku race crashes",
-        "fix(server,hiding): grant manager self-permission and add Hiding shell fallback",
-        "Merge fix/axmanager-shizuku-perm-and-hiding into main",
-        "Merge pull request #1106 from krishna3163/copilot/fix-96763880-1432261568-5072b0ef-e4ab-4822-a070-acbe472619d1",
-        "fix(update,install,security): background app/feed downloads, manager self-permission, and audit P1/P2/P4/S1"
+        "fix(ai,optimizer,telemetry): add Cloudflare AI fallback + chat history, fix thermal/memory telemetry, and wire compatibility checker",
+        "feat(ghost,installer,uad,telemetry,security,ui): apply all 5 feature/fix packs and audit report remediations",
+        "fix(ai,modules,store,tuner): add Cloudflare AI retry+offline fallback, delete/uninstall wavy progress, AutoEQ preset store regex+pagination, and VoLTE hide slot",
+        "fix(home,tuner,telemetry): hide top live telemetry, add VoLTE/VoNR OEM aliases, and fix telemetry thread-safety crash",
+        "feat(labs,optimizer,plus,ui): integrate SignalLock, Axeron RyTuneX, OmniPlus suite, fix shell/AI bugs, and upgrade Battery/Freezer/DNS UIs",
+        "ui(labs): match Intents, Stealth, LocalShell, MultiDevice, QuickTiles, Terminal, and Optimizer UIs to LabsUI mockups",
+        "ui(labs): match AudioStreamMaster, AutoDND, Tether, Doze, MixedAudio, Power, DFRoot, Security, ShutUp, and UniversalPiP to LabsUI(2) mockups",
+        "fix(manager): resolve symlink confinement, tile API guard, deep tweaks state, Plus Suite wiring, SignalLock, and MultiDevice UI gaps",
+        "fix(callrecorder): avoid silent VOICE_COMMUNICATION during cellular calls and add zero-amplitude source failover",
+        "fix(ghostnetwork): clear stale auto-off timer on start, request Shizuku permission, and surface command errors"
       ],
-      "commit_subject": "fix(antivirus,ai,module): allow module ELF binaries, add UTF-8 replacement decoding, and add AI provider fallback",
-      "release": "v3.0.0-main.1714",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1714",
-      "release_published": "2026-12-23T20:56:51Z",
+      "commit_subject": "fix(ghostnetwork): clear stale auto-off timer on start, request Shizuku permission, and surface command errors",
+      "release": "v3.0.0-main.1736",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.1736",
+      "release_published": "2026-12-24T19:47:19Z",
       "release_notes": [
-        "OmniShizuku v3.0.0-main.1714",
-        "Changes Since:** `v3.0.0-dev.38` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.38...7fe6604ea252d7fb8aa2c8b3bf2dd7b4a596a689))",
-        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1714-universal-release.apk`"
+        "OmniShizuku v3.0.0-main.1736",
+        "Changes Since:** `v3.0.0-main.1735` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-main.1735...2133cfe09f959b414f75d71eeef3b1c798584af4))",
+        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.1736-universal-release.apk`"
       ],
-      "pushed_at": "2026-12-23T20:56:51Z",
+      "pushed_at": "2026-12-24T19:47:18Z",
       "license": "GPL-3.0",
-      "stars": 203,
+      "stars": 217,
       "archived": false,
       "fork": false
     },
@@ -219,7 +205,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 59,
+      "stars": 60,
       "archived": false,
       "fork": true
     },
@@ -228,7 +214,7 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "e9920f4764a459269bbda946776272dd5d68adda",
+      "head": "97d93997c818ba3bf29500df91ea71f844b11e0a",
       "head_changes": [],
       "commit_subject": "docs: 刷新徽章计数",
       "release": "zako4.20",
@@ -239,9 +225,9 @@
         "Dhizuku 授权弹窗现会核对系统记录的真实启动方 UID，并拒绝在锁屏未解锁状态下处理授权请求；Android 16 上对未共享启动方身份的旧版客户端保留仅弹窗确认的兼容路径，不再静默回传既有授权状态或自动放行。",
         "旧版 Tasker/MacroDroid 广播现仅允许 adb shell 或 root 发送，普通第三方应用直接发送会被系统拒绝，需改由 root/shell 环境调用；`DOWNLOAD_UPDATE` 更新下载只接受 HTTPS 地址，F-Droid 版禁用该入口。"
       ],
-      "pushed_at": "2026-12-23T23:03:07Z",
+      "pushed_at": "2026-12-24T23:29:46Z",
       "license": "Apache-2.0",
-      "stars": 355,
+      "stars": 360,
       "archived": false,
       "fork": false
     },
@@ -263,7 +249,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2302,
+      "stars": 2313,
       "archived": false,
       "fork": false
     },
@@ -285,7 +271,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1641,
+      "stars": 1642,
       "archived": false,
       "fork": false
     },
@@ -367,7 +353,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7561,
+      "stars": 7577,
       "archived": false,
       "fork": true
     },
@@ -389,7 +375,7 @@
       ],
       "pushed_at": "2026-12-22T05:08:41Z",
       "license": "GPL-3.0",
-      "stars": 5303,
+      "stars": 5328,
       "archived": false,
       "fork": false
     },
@@ -477,7 +463,7 @@
       ],
       "pushed_at": "2026-12-23T08:17:43Z",
       "license": "Apache-2.0",
-      "stars": 70,
+      "stars": 69,
       "archived": false,
       "fork": false
     },
@@ -527,18 +513,7 @@
       "url": "https://github.com/devprateekagrawal/shizuku-next-enhanced",
       "description": "Enhanced fork of Shizuku-Next: adds a per-app recovery grace period so apps that block debugging can run while Shizuku auto-recovers. Credit: RikkaApps/Shizuku, thedjchi, rushiranp",
       "head": "cd41cb3dfc42be5505726c2d1f2fe627a8def407",
-      "head_changes": [
-        "fix(accessibility): match short accessibility service names",
-        "fix(starter): start the server on Android 17",
-        "fix(starter): limit the jdwp opt-out to android 9 and newer",
-        "fix(adb): read the window in front while driving settings",
-        "fix(adb): tap the settings rows with a gesture",
-        "fix(adb): let the accessibility service read settings",
-        "fix(adb): guard the accessibility service restart",
-        "fix(apps): keep chip labels readable on the light theme",
-        "fix(adb): don't wait for wireless debugging authorization without Wi-Fi",
-        "fix(shell): check the caller before handing out the binder"
-      ],
+      "head_changes": [],
       "commit_subject": "README: list the Shizuku-Next features in 14.1.21",
       "release": "v14.1.21-next-enhanced",
       "release_url": "https://github.com/devprateekagrawal/shizuku-next-enhanced/releases/tag/v14.1.21-next-enhanced",
@@ -650,28 +625,6 @@
       "pushed_at": "2026-11-15T10:18:02Z",
       "license": "MIT",
       "stars": 0,
-      "archived": false,
-      "fork": false
-    },
-    "udmodz0/adb-cloner": {
-      "name": "udmodz0/adb-cloner",
-      "origin": "GitHub search",
-      "url": "https://github.com/udmodz0/adb-cloner",
-      "description": "Rootless Android app cloner & isolated multi-user workspace powered by Shizuku IPC and native package manager virtualization. Zero-APK duplication, no root or PC required.",
-      "head": "7b989391eaf9f72c8f63350a49d0504230d0c000",
-      "head_changes": [],
-      "commit_subject": "adding small notice",
-      "release": "v2.0.0",
-      "release_url": "https://github.com/udmodz0/adb-cloner/releases/tag/v2.0.0",
-      "release_published": "2026-12-23T06:47:19Z",
-      "release_notes": [
-        "img width=\"900\" height=\"1940\" alt=\"Screenshot_20261223_122017\" src=\"https://github.com/user-attachments/assets/4f572adb-b8ad-4623-8585-3429c435028c\" /",
-        "1. **UDModz UI Redesign**:",
-        "Play Store Installer Signature Spoofing (--installer com.android.vending) so apps believe they were installed directly from Google Play."
-      ],
-      "pushed_at": "2026-12-23T06:47:52Z",
-      "license": "UNKNOWN",
-      "stars": 46,
       "archived": false,
       "fork": false
     }
