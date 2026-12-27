@@ -10,7 +10,11 @@ add persistent System, Light and Dark modes and optional Android 12+ wallpaper
 colors. The shared Compose theme covers the manager and standalone Compose
 permission dialogs. Terminal keeps its dedicated dark palette; third-party
 WebUI content retains its own styling. Appearance instrumentation is added to
-the smoke suite; build and emulator verification are pending.
+the smoke suite. Debug build, lint and full Android 16 smoke passed in run
+[52106680707](https://github.com/stupidgiraffe/Kizuku/actions/runs/52106680707).
+The Android 17 runner timed out at emulator framework startup before app
+installation. Signed acceptance on both Android versions remains mandatory
+for publication.
 
 ## Development branch · Home and modules
 
