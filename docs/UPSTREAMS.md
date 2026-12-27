@@ -283,3 +283,24 @@ blocked, commands require a current module token, and closing a page terminates
 its streamed processes. Terminal OSC 52 clipboard writes are disabled. Physical
 phone/OEM behavior and hostile-module containment are not established by emulator
 tests: a user-approved shell-capable module has the host's actual authority.
+
+## December 27, 2026 · release comparison
+
+The eight project APK manifests were rechecked with AAPT2. This comparison uses
+published release notes for newer versions. The pinned versions in
+`upstream-releases.json` remain the reviewed baselines. A new tag alone does
+not establish support. No donor code or artwork was imported.
+
+| Reference | Evidence | Kizuku decision |
+| --- | --- | --- |
+| [Stock Shizuku 13.6.0](https://github.com/RikkaApps/Shizuku/releases/tag/v13.6.0) | The legacy package name is also used by the supplied Plus Drop-In, Plus Compat Hub and Next APKs. | Keep one optional, same-signer compatibility companion. Keep reporting a conflict if a different app owns that package. Exercise a real stock SDK client after reconnect. |
+| [AxManager 3.0.0](https://github.com/fahrez182/AxManager/releases/tag/v3.0.0) | Supplied manager r509, version code 30000. The demo APK's v2 label is its app version. The manager release changes the client contract to axsh 3. | Keep the existing host and separate Axeron grants. Open local WebUIs with a per-session choice. Test custom ZIP extraction and post-install discovery separately from BusyBox or boot compatibility. |
+| [Shizuku+ r3601](https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3601) | The supplied three r3331 variants predate the independent wireless-debugging control and updated scope handling. | Test any opt-in shutdown of wireless debugging only after a verified Binder connection. Leave debugging available after a failed connection or cancellation. Never infer scope enforcement for arbitrary legacy clients. |
+| [Shevery 15.0.r1190](https://github.com/HmnDev-Tech/shevery/releases/tag/15.0.r1190) | The supplied manager is 14.6.1. Current work includes persistent terminal sessions, external rish setup and module session fixes. | Prioritize reconnect and clear session lifetime over adding another terminal. Test rotation, process death, uninstall and restart with a live session under each role. |
+| [Shizuku-Next 14.0.47](https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next) | The supplied APK is 14.0.36-next. Recent TCP changes separate wireless debugging from a TCP start. | Preserve explicit TCP choice. Kizuku's startTcp clears the managed transport. Add recovery only after validating stale ports, offline behavior, role changes and intentional stop. |
+| [Axora](https://github.com/corvexis/Axora) and [ShizuPosed](https://github.com/Sharif-bot-cmd/ShizuPosed) | Supplied Axora 1.5.1.r377 and ShizuPosed 1.0.5. | Focus on module management, logs and session controls. No hooking dependency in the activation path. |
+
+For the next preview, exercise an upgrade from the **actual published Preview 5**
+and verify that the UID, ADB identity and independent role grants survive.
+Require launcher checks on circular and rounded-square masks and a real Android
+17 root-manager prompt before claiming physical-device coverage.

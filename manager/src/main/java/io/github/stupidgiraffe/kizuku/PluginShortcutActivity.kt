@@ -28,21 +28,24 @@ class PluginShortcutActivity : ComponentActivity() {
         if (!id.matches(Regex("[A-Za-z][A-Za-z0-9._-]{1,79}"))) { finish(); return }
         lifecycleScope.launch {
             var message: String? = null
+            var uid = -1
             val plugin = try {
                 withContext(Dispatchers.IO) {
-                    checkNotNull(CoreConnection.service) { "Start Kizuku and open this shortcut again." }
-                        .runtimePlugins().firstOrNull { it.getString("id") == id && it.getBoolean("enabled") && it.getBoolean("webui") }
+                    val host = checkNotNull(CoreConnection.service) { "Start Kizuku and open this shortcut again." }
+                    uid = host.status().getInt("uid", -1)
+                    check(uid == 0 || uid == 2000) { "Unknown host privileges." }
+                    host.runtimePlugins().firstOrNull { it.getString("id") == id && it.getBoolean("enabled") && it.getBoolean("webui") }
                 }
             } catch (failure: Exception) { message = failure.message; null }
             setContent {
                 MaterialTheme {
                     var shell by remember { mutableStateOf(false) }
                     AlertDialog(onDismissRequest = { finish() },
-                        title = { Text(plugin?.getString("name") ?: "Plugin unavailable") },
+                        title = { ProtectPermissionDialog(); Text(plugin?.getString("name") ?: "Plugin unavailable") },
                         text = {
                             Column {
                                 Text(message ?: if (plugin == null) "Enable this plugin in Runtime first."
-                                    else "Open this plugin using Kizuku’s current host.")
+                                    else "Open $id with the ${if (uid == 0) "Root" else "ADB"} host.")
                                 if (plugin != null && (plugin.getString("format") != "shevery" || plugin.getBoolean("declares_shell"))) {
                                     Checkbox(checked = shell, onCheckedChange = { shell = it })
                                     Text("Allow commands for this session")
@@ -52,7 +55,7 @@ class PluginShortcutActivity : ComponentActivity() {
                         confirmButton = {
                             if (plugin != null) TextButton(onClick = {
                                 startActivity(Intent(this@PluginShortcutActivity, PluginWebActivity::class.java)
-                                    .putExtra("plugin", id).putExtra("shell", shell))
+                                    .putExtra("plugin", id).putExtra("shell", shell).putExtra("expectedUid", uid))
                                 finish()
                             }) { Text("Open WebUI") }
                             else TextButton(onClick = { finish() }) { Text("Close") }

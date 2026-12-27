@@ -8,6 +8,20 @@ import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -28,27 +42,42 @@ import java.io.ByteArrayOutputStream
 private fun runtime(): IKizukuService = checkNotNull(CoreConnection.service) { "Start Kizuku first." }
 
 @Composable
-internal fun RuntimeScreen(state: CoreState) {
-    var page by rememberSaveable { mutableStateOf("Shell") }
-    val ready = state.status?.getBoolean("axeron_runtime") == true
-    Text(when {
-        ready -> "Running as ${state.status?.getString("transport")}. Commands and plugins use this privilege."
-        state.safeMode -> "Safe Mode has suspended runtime commands and plugins."
-        state.status == null -> "Start Kizuku to run commands or manage plugins."
-        else -> state.status.getString("runtime_error") ?: "The host cannot start the runtime."
-    })
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (choice in listOf("Shell", "Plugins")) {
-            FilterChip(selected = choice == page, onClick = { page = choice }, label = { Text(choice) })
+internal fun RuntimeScreen(state: CoreState, modules: Boolean, selectModules: (Boolean) -> Unit) {
+    val status = state.status
+    val host = CoreConnection.service
+    val ready = host != null && status?.getBoolean("axeron_runtime") == true && !state.safeMode
+    val role = status?.getString("transport").orEmpty()
+    val context = LocalContext.current
+    val header: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                FilterChip(selected = !modules, onClick = { selectModules(false) }, label = { Text("Shell") })
+                FilterChip(selected = modules, onClick = { selectModules(true) }, label = { Text("Modules") })
+                if (ready) Text(role, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.End)
+            }
+            Text(when {
+                ready -> "Commands and modules run with $role privileges."
+                state.safeMode -> "Safe Mode has suspended commands and modules."
+                status == null || host == null -> "Start Kizuku on Home to use the runtime."
+                else -> status.getString("runtime_error") ?: "The host cannot start the runtime."
+            }, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         }
     }
-    if (page == "Shell") {
-        val context = LocalContext.current
-        Button(enabled = ready, onClick = { context.startActivity(Intent(context, TerminalActivity::class.java)) }) {
-            Text("Open interactive terminal")
+    if (!modules) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            header()
+            Button(enabled = ready, onClick = { context.startActivity(Intent(context, TerminalActivity::class.java)) }) {
+                Text("Open interactive terminal")
+            }
+            ShellPanel(ready)
         }
-        ShellPanel(ready)
-    } else PluginsPanel(ready)
+    } else if (ready) {
+        key(host.asBinder(), status.getInt("uid"), status.getInt("pid")) {
+            PluginsPanel(host, status.getInt("uid"), role, header)
+        }
+    } else header()
 }
 
 @Composable
@@ -120,135 +149,179 @@ private fun ShellPanel(ready: Boolean) {
 }
 
 @Composable
-private fun PluginsPanel(ready: Boolean) {
+private fun PluginsPanel(host: IKizukuService, uid: Int, role: String, header: @Composable () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var plugins by remember { mutableStateOf(emptyList<Bundle>()) }
     var busy by remember { mutableStateOf(false) }
     var loaded by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
-    var output by remember { mutableStateOf<Bundle?>(null) }
+    var result by remember { mutableStateOf<Bundle?>(null) }
     var archive by remember { mutableStateOf<Uri?>(null) }
     var remove by remember { mutableStateOf<String?>(null) }
     var webShell by remember { mutableStateOf<String?>(null) }
     var background by remember { mutableStateOf<String?>(null) }
     var log by remember { mutableStateOf<String?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf("All") }
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { archive = it }
+
     fun openWeb(id: String, shell: Boolean) {
-        context.startActivity(Intent(context, PluginWebActivity::class.java).putExtra("plugin", id).putExtra("shell", shell))
+        context.startActivity(Intent(context, PluginWebActivity::class.java)
+            .putExtra("plugin", id).putExtra("shell", shell).putExtra("expectedUid", uid))
     }
     fun operate(work: () -> Bundle? = { null }) {
+        if (busy) return
         busy = true
         message = null
         scope.launch {
             try {
-                val (result, rows) = withContext(Dispatchers.IO) { work() to runtime().runtimePlugins().toList() }
-                plugins = rows; loaded = true
-                if (result?.containsKey("exit") == true) output = result
-                result?.getString("module_log")?.let { log = it }
-                result?.getString("startup_error")?.let { message = "Installed and disabled after startup failed. $it" }
-                result?.getString("warning")?.let { message = it }
+                val response = withContext(Dispatchers.IO) {
+                    check(CoreConnection.service === host && host.status().getInt("uid", -1) == uid) {
+                        "Host changed. Review the module again."
+                    }
+                    work()
+                }
+                if (response?.containsKey("exit") == true) result = response
+                response?.getString("module_log")?.let { log = it }
+                response?.getString("startup_error")?.let { message = "Installed but disabled after startup failed. $it" }
+                response?.getString("warning")?.let { message = it }
+                if (response?.containsKey("updated") == true) {
+                    filter = "All"
+                    query = ""
+                }
             } catch (failure: Exception) {
                 if (failure is CancellationException) throw failure
-                message = failure.message ?: "Plugin operation failed."
-                runCatching { withContext(Dispatchers.IO) { runtime().runtimePlugins().toList() } }.getOrNull()?.let { plugins = it }
+                message = failure.message ?: "Module operation failed."
+            }
+            try {
+                plugins = withContext(Dispatchers.IO) {
+                    host.runtimePlugins().sortedBy { it.getString("name").orEmpty().lowercase() }
+                }
+                loaded = true
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                plugins = emptyList()
+                loaded = false
+                message = listOfNotNull(message, "Cannot refresh modules. Try again.").joinToString("\n")
             } finally { busy = false }
         }
     }
-    LaunchedEffect(ready) {
-        if (ready) operate()
-        else { plugins = emptyList(); loaded = false }
+    fun control(id: String, action: String) = operate { host.controlRuntimePlugin(id, action) }
+    LaunchedEffect(host) { operate() }
+
+    val visible = remember(plugins, query, filter) {
+        val needle = query.trim()
+        plugins.filter { row ->
+            val matches = when (filter) {
+                "Enabled" -> row.getBoolean("enabled")
+                "Disabled" -> !row.getBoolean("enabled") && !row.containsKey("error")
+                "Has WebUI" -> row.getBoolean("webui")
+                else -> true
+            }
+            matches && (needle.isEmpty() || listOf("name", "id", "author", "description", "format").any {
+                row.getString(it).orEmpty().contains(needle, ignoreCase = true)
+            })
+        }
     }
-    Button(onClick = { choose.launch(arrayOf("application/zip", "application/octet-stream")) }, enabled = ready && !busy) { Text("Install module ZIP") }
-    Text("Supports Axeron plugins and Shevery ADB modules.", style = MaterialTheme.typography.bodySmall)
-    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-    if (ready && loaded && plugins.isEmpty()) Text("No plugins installed for this privilege level.")
-    message?.let { Text(it) }
-    output?.let { RuntimeOutput(it) }
-    for (plugin in plugins) {
-        val id = plugin.getString("id").orEmpty()
-        val enabled = plugin.getBoolean("enabled")
-        val shevery = plugin.getString("format") == "shevery"
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(plugin.getString("name").orEmpty(), style = MaterialTheme.typography.titleMedium)
-                Text("${if (shevery) "Shevery" else "Axeron"} · ${plugin.getString("version").orEmpty()} · ${if (enabled) "Enabled" else "Disabled"}")
-                plugin.getString("description")?.takeIf(String::isNotBlank)?.let { Text(it) }
-                if (plugin.getBoolean("service_running")) Text("Service running", style = MaterialTheme.typography.bodySmall)
-                plugin.getString("error")?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                Row {
-                    TextButton(enabled = !busy && !plugin.containsKey("error"), onClick = {
-                        operate { runtime().controlRuntimePlugin(id, if (enabled) "disable" else "enable") }
-                    }) { Text(if (enabled) "Disable" else "Enable") }
-                    if (enabled && plugin.getBoolean("action")) TextButton(enabled = !busy,
-                        onClick = { operate { runtime().controlRuntimePlugin(id, "action") } }) { Text("Run action") }
-                    if (enabled && plugin.getBoolean("webui")) TextButton(enabled = !busy, onClick = {
-                        if (shevery && plugin.getBoolean("declares_shell")) webShell = id
-                        else openWeb(id, shell = !shevery)
-                    }) { Text("WebUI") }
+    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { header() }
+        item {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { choose.launch(arrayOf("application/zip", "application/octet-stream")) },
+                    enabled = !busy, modifier = Modifier.weight(1f)) {
+                    Icon(Icons.Outlined.Add, null)
+                    Spacer(Modifier.width(6.dp))
+                    Text("Install module ZIP")
                 }
-                if (shevery && plugin.getBoolean("service")) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Column(Modifier.weight(1f)) {
-                            Text("Start service automatically")
-                            Text("Runs once when this host connects.", style = MaterialTheme.typography.bodySmall)
-                        }
-                        Switch(
-                            checked = plugin.getBoolean("background"),
-                            enabled = enabled && !busy,
-                            onCheckedChange = {
-                                if (it) background = id
-                                else operate { runtime().controlRuntimePlugin(id, "background-off") }
-                            },
-                        )
-                    }
-                    Row {
-                        TextButton(enabled = enabled && !busy, onClick = { operate { runtime().controlRuntimePlugin(id, "run-service") } }) { Text("Run service") }
-                        TextButton(enabled = !busy, onClick = { operate { runtime().controlRuntimePlugin(id, "service-log") } }) { Text("Service log") }
-                    }
-                }
-                Row {
-                    if (enabled && plugin.getBoolean("webui")) TextButton(enabled = !busy, onClick = {
-                        runCatching { pinPluginShortcut(context, plugin) }
-                            .onFailure { message = it.message ?: "Could not create the shortcut." }
-                    }) { Text("Add shortcut") }
-                    if (enabled && !shevery) TextButton(enabled = !busy, onClick = { operate { runtime().controlRuntimePlugin(id, "restart") } }) { Text("Restart") }
-                    if (!shevery && plugin.getBoolean("service")) TextButton(enabled = !busy, onClick = {
-                        operate { runtime().controlRuntimePlugin(id, "service-log") }
-                    }) { Text("Service log") }
-                    if (plugin.getBoolean("action")) TextButton(enabled = !busy, onClick = {
-                        operate { runtime().controlRuntimePlugin(id, "action-log") }
-                    }) { Text("Action log") }
-                    TextButton(enabled = !busy, onClick = { remove = id }) { Text("Uninstall") }
+                OutlinedIconButton(onClick = { operate() }, enabled = !busy) {
+                    Icon(Icons.Outlined.Refresh, "Refresh module status")
                 }
             }
         }
+        if (busy) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        message?.let { notice -> item { Text(notice, color = MaterialTheme.colorScheme.error) } }
+        if (loaded && plugins.isEmpty()) item {
+            Text("No $role modules yet", style = MaterialTheme.typography.titleMedium)
+            Text("Choose an Axeron or Shevery ZIP. Root and ADB keep separate libraries.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (plugins.isNotEmpty()) {
+            item {
+                OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
+                    label = { Text("Search modules") },
+                    leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    trailingIcon = {
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Outlined.Close, "Clear search")
+                        }
+                    }, modifier = Modifier.fillMaxWidth())
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (option in listOf("All", "Enabled", "Disabled", "Has WebUI")) {
+                        FilterChip(selected = filter == option, onClick = { filter = option }, label = { Text(option) })
+                    }
+                }
+            }
+            if (visible.isEmpty()) item {
+                Text("No matching modules.")
+                TextButton(onClick = { query = ""; filter = "All" }) { Text("Clear filters") }
+            }
+        }
+        items(visible, key = { it.getString("id").orEmpty() }) { plugin ->
+            val id = plugin.getString("id").orEmpty()
+            val shevery = plugin.getString("format") == "shevery"
+            ModuleCard(plugin, busy, control = { control(id, it) },
+                open = {
+                    if (!shevery || plugin.getBoolean("declares_shell")) webShell = id
+                    else openWeb(id, false)
+                },
+                shortcut = {
+                    runCatching { pinPluginShortcut(context, plugin) }
+                        .onFailure { message = it.message ?: "Could not create the shortcut." }
+                },
+                requestBackground = { background = id }, uninstall = { remove = id })
+        }
+    }
+
+    result?.let { output ->
+        AlertDialog(onDismissRequest = { result = null }, title = { Text("Module output") },
+            text = { RuntimeOutput(output) },
+            confirmButton = { TextButton(onClick = { result = null }) { Text("Close") } })
     }
     archive?.let { uri ->
-        ConfirmRuntime("Install module?", "Only install ZIPs you trust. Axeron installers and scripts can execute with the active shell or root privileges.", {
+        ConfirmRuntime("Install module?", "Only install ZIPs you trust. The installer and scripts can run with $role privileges.", {
             archive = null
-            operate { requireNotNull(context.contentResolver.openFileDescriptor(uri, "r")).use { runtime().installRuntimePlugin(it) } }
+            operate { requireNotNull(context.contentResolver.openFileDescriptor(uri, "r")).use { host.installRuntimePlugin(it) } }
         }) { archive = null }
     }
     remove?.let { id ->
         ConfirmRuntime("Uninstall $id?", "Stops the module and removes its files. Axeron plugins may also run an uninstall script.", {
             remove = null
-            operate { runtime().controlRuntimePlugin(id, "remove") }
+            control(id, "remove")
         }) { remove = null }
     }
     webShell?.let { id ->
+        val name = plugins.firstOrNull { it.getString("id") == id }?.getString("name").orEmpty().ifBlank { id }
         AlertDialog(
             onDismissRequest = { webShell = null },
-            title = { Text("Give this WebUI shell access?") },
-            text = { Text("This session can run commands with Kizuku’s current shell or root privileges. Open read-only to view the module without allowing commands.") },
-            confirmButton = { TextButton(onClick = { webShell = null; openWeb(id, true) }) { Text("Allow this session") } },
-            dismissButton = { TextButton(onClick = { webShell = null; openWeb(id, false) }) { Text("Open read-only") } },
+            title = { ProtectPermissionDialog(); Text("Open WebUI") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (name != id) Text(id, style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Allow this module to run commands with $role privileges? Some controls may be unavailable in read-only mode.")
+                }
+            },
+            confirmButton = { TextButton(onClick = { webShell = null; openWeb(id, false) }) { Text("Open read-only") } },
+            dismissButton = { TextButton(onClick = { webShell = null; openWeb(id, true) }) { Text("Allow this session") } },
         )
     }
     background?.let { id ->
         ConfirmRuntime("Start $id in the background?", "Its service script runs now and once when this host connects. Updating the module clears this permission.", {
             background = null
-            operate { runtime().controlRuntimePlugin(id, "background-on") }
+            control(id, "background-on")
         }) { background = null }
     }
     log?.let { lines ->
@@ -260,6 +333,80 @@ private fun PluginsPanel(ready: Boolean) {
             },
             confirmButton = { TextButton(onClick = { log = null }) { Text("Close") } },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ModuleCard(
+    plugin: Bundle, busy: Boolean, control: (String) -> Unit, open: () -> Unit,
+    shortcut: () -> Unit, requestBackground: () -> Unit, uninstall: () -> Unit,
+) {
+    val id = plugin.getString("id").orEmpty()
+    val enabled = plugin.getBoolean("enabled")
+    val valid = !plugin.containsKey("error")
+    val shevery = plugin.getString("format") == "shevery"
+    val hasService = plugin.getBoolean("service")
+    val hasWeb = plugin.getBoolean("webui")
+    val name = plugin.getString("name").orEmpty().ifBlank { id }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium)
+                    if (valid) Text(listOf(if (shevery) "Shevery" else "Axeron",
+                        plugin.getString("version").orEmpty().ifBlank { "Build ${plugin.getLong("versionCode")}" },
+                        if (enabled) "Enabled" else "Disabled").joinToString(" · "),
+                        color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                }
+                if (valid) Switch(checked = enabled, enabled = !busy,
+                    modifier = Modifier.semantics { contentDescription = "Enable $name" },
+                    onCheckedChange = { control(if (it) "enable" else "disable") })
+            }
+            plugin.getString("description")?.takeIf(String::isNotBlank)?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = if (expanded) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
+            }
+            if (plugin.getBoolean("service_running")) Text("Service running", style = MaterialTheme.typography.labelLarge)
+            if (!valid) Text(plugin.getString("error") ?: "Invalid module metadata", color = MaterialTheme.colorScheme.error)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (enabled && hasWeb) FilledTonalButton(onClick = open, enabled = !busy) { Text("WebUI") }
+                if (enabled && plugin.getBoolean("action")) OutlinedButton(enabled = !busy,
+                    onClick = { control("action") }) { Text("Run action") }
+                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Less" else "Details") }
+            }
+            if (expanded) {
+                HorizontalDivider()
+                Text(id, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                plugin.getString("author")?.takeIf(String::isNotBlank)?.let { Text(it) }
+                if (shevery && hasService) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Start service automatically")
+                            Text("Runs once when this host connects.", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Switch(checked = plugin.getBoolean("background"), enabled = enabled && !busy,
+                            modifier = Modifier.semantics { contentDescription = "Start $name automatically" },
+                            onCheckedChange = { if (it) requestBackground() else control("background-off") })
+                    }
+                }
+                FlowRow {
+                    if (enabled && hasWeb) TextButton(enabled = !busy, onClick = shortcut) { Text("Add shortcut") }
+                    if (enabled && !shevery) TextButton(enabled = !busy, onClick = { control("restart") }) { Text("Restart") }
+                    if (enabled && shevery && hasService) TextButton(enabled = !busy,
+                        onClick = { control("run-service") }) { Text("Run service") }
+                    if (hasService) TextButton(enabled = !busy, onClick = { control("service-log") }) { Text("Service log") }
+                    if (plugin.getBoolean("action")) TextButton(enabled = !busy,
+                        onClick = { control("action-log") }) { Text("Action log") }
+                    TextButton(enabled = !busy, onClick = uninstall,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
+                        Text("Uninstall")
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -366,7 +513,7 @@ internal fun InstalledAppControls(ready: Boolean) {
 
 @Composable
 private fun ConfirmRuntime(title: String, detail: String, confirm: () -> Unit, dismiss: () -> Unit) {
-    AlertDialog(onDismissRequest = dismiss, title = { Text(title) }, text = { Text(detail) },
+    AlertDialog(onDismissRequest = dismiss, title = { ProtectPermissionDialog(); Text(title) }, text = { Text(detail) },
         confirmButton = { TextButton(onClick = confirm) { Text("Confirm") } },
         dismissButton = { TextButton(onClick = dismiss) { Text("Cancel") } })
 }

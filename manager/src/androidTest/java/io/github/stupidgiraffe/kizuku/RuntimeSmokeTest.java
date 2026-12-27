@@ -73,12 +73,43 @@ public final class RuntimeSmokeTest {
             assertEquals(0, service.controlRuntimePlugin(id, "action").getInt("exit"));
             service.controlRuntimePlugin(id, "remove");
             for (Bundle plugin : service.runtimePlugins()) assertNotEquals(id, plugin.getString("id"));
+            exerciseSkipUnzip(service, file, id + "_skip");
             exerciseShevery(service, file, id + "_sv", status.getInt("uid"));
             exerciseAxManagerWebUi(service, status.getInt("uid"));
         } finally {
             for (Bundle plugin : service.runtimePlugins())
                 if (id.equals(plugin.getString("id"))) service.controlRuntimePlugin(id, "remove");
             Files.deleteIfExists(file.toPath());
+        }
+    }
+
+    /** Reproduces AxManager's SKIPUNZIP contract: customize.sh extracts its own ZIP. */
+    private static void exerciseSkipUnzip(IKizukuService host, File file, String id) throws Exception {
+        try (var zip = new ZipOutputStream(Files.newOutputStream(file.toPath()))) {
+            write(zip, "module.prop", "id=" + id + "\nname=Skip unzip fixture\nversionCode=1\naxeronPlugin=30000\n");
+            write(zip, "customize.sh",
+                "SKIPUNZIP=1\n" +
+                "[ ! -e \"$MODPATH/action.sh\" ] || abort 'Payload extracted before customize.sh'\n" +
+                "unzip -oq \"$ZIPFILE\" 'action.sh' 'webroot/*' -d \"$MODPATH\" || abort 'Extraction failed'\n");
+            write(zip, "action.sh", "printf '%s' skipped-zip-ok\n");
+            write(zip, "webroot/index.html", "<!doctype html><title>Skip Unzip fixture</title>");
+        }
+        boolean installed = false;
+        try {
+            Bundle module = install(host, file);
+            installed = true;
+            assertEquals(id, module.getString("id"));
+            assertEquals("axeron", module.getString("format"));
+            assertTrue("Installed WebUI must be discovered after customize.sh", module.getBoolean("webui"));
+            String readOnly = host.controlRuntimePlugin(id, "web-read").getString("web_session");
+            assertThrows(SecurityException.class, () -> host.runtimeWebSessionCommand(id, readOnly, "id -u", ""));
+            assertEquals("skipped-zip-ok", host.controlRuntimePlugin(id, "action").getString("stdout"));
+            assertTrue(findPlugin(host, id).getBoolean("webui"));
+            try (var in = new ParcelFileDescriptor.AutoCloseInputStream(host.openRuntimeWebAsset(id, "index.html"))) {
+                assertTrue(new String(in.readAllBytes(), StandardCharsets.UTF_8).contains("Skip Unzip fixture"));
+            }
+        } finally {
+            if (installed) host.controlRuntimePlugin(id, "remove");
         }
     }
 
@@ -191,13 +222,22 @@ public final class RuntimeSmokeTest {
             // Run the original plugin's own helper tests without rewriting its JavaScript.
             verifyWebView(plugin, """
                 (() => {
-                  if (typeof tests === 'undefined') return false;
+                  if (document.readyState !== 'complete' || typeof tests === 'undefined' ||
+                      typeof ksu === 'undefined' || typeof Axeron === 'undefined') return false;
                   if (!window.kizukuHelperStarted) {
                     window.kizukuHelperStarted = true;
                     window.kizukuHelperLogs = [];
-                    Promise.all(['kernelsu-module', 'axeron-module'].map(id =>
-                      tests.find(test => test.id === id).run(text => window.kizukuHelperLogs.push(text))))
-                      .then(results => { window.kizukuHelpersPassed = results.every(Boolean); })
+                    // Run each original helper like a separate tap in the fixture.
+                    // Record which import is pending without capturing shell output.
+                    (async () => {
+                      for (const id of ['kernelsu-module', 'axeron-module']) {
+                        window.kizukuHelperLogs.push(id + ': started');
+                        const passed = await tests.find(test => test.id === id).run(() => {});
+                        window.kizukuHelperLogs.push(id + ': ' + passed);
+                        if (!passed) return false;
+                      }
+                      return true;
+                    })().then(passed => { window.kizukuHelpersPassed = passed; })
                       .catch(error => { window.kizukuHelperLogs.push(String(error)); });
                   }
                   return window.kizukuHelpersPassed === true;
@@ -245,6 +285,7 @@ public final class RuntimeSmokeTest {
         var intent = new Intent(tests.getTargetContext(), PluginWebActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra("plugin", plugin)
+                .putExtra("expectedUid", CoreConnection.INSTANCE.getService().status().getInt("uid"))
                 .putExtra("shell", true);
         var activity = tests.startActivitySync(intent);
         try {

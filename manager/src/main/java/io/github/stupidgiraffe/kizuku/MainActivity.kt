@@ -9,6 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.painterResource
+import io.github.stupidgiraffe.kizuku.core.Capability
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -58,8 +63,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         handleUpdateNotification(intent)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT), navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT))
+        // Ordinary app navigation must not suppress user overlays (side panels, etc.).
+        // Permission approval activities/dialogs opt into overlay suppression separately.
         window.decorView.filterTouchesWhenObscured = true
-        if (Build.VERSION.SDK_INT >= 31) window.setHideOverlayWindows(true)
         setContent {
             val scheme = if (isSystemInDarkTheme()) darkColorScheme(
                 primary = Color(0xFFAEC5FF), primaryContainer = Color(0xFF233D77),
@@ -88,6 +94,7 @@ private enum class Destination(val title: String, val heading: String, val icon:
 
 @Composable private fun CommandCenter(updateNavigation: Int, controller: ActivationController = ActivationController.get(LocalContext.current)) {
     val state by controller.state.collectAsStateWithLifecycle()
+    var modules by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(Destination.Core) }
     LaunchedEffect(updateNavigation) {
         if (updateNavigation > 0) tab = Destination.Settings
@@ -115,18 +122,20 @@ private enum class Destination(val title: String, val heading: String, val icon:
                     LaunchedEffect(tab) { scroll.scrollTo(0) }
                     Column(
                         Modifier.widthIn(max = 780.dp).fillMaxWidth().then(
-                            if (tab == Destination.Apps) Modifier.fillMaxHeight() else Modifier.verticalScroll(scroll)
+                            if (tab == Destination.Apps || tab == Destination.Runtime) Modifier.fillMaxHeight() else Modifier.verticalScroll(scroll)
                         ).padding(horizontal = if (wide) 28.dp else 18.dp).padding(vertical = 14.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         Text(tab.heading, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
                         state.message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
                         when (tab) {
-                            Destination.Core -> CoreScreen(state, controller)
+                            Destination.Core -> CoreScreen(state, controller,
+                                navigate = { modules = false; tab = it },
+                                openModules = { modules = true; tab = Destination.Runtime })
                             Destination.Apps -> Box(Modifier.weight(1f)) {
                                 AppsManagementScreen(state, controller) { InstalledAppControls(state.status?.getBoolean("axeron_runtime") == true) }
                             }
-                            Destination.Runtime -> RuntimeScreen(state)
+                            Destination.Runtime -> RuntimeScreen(state, modules) { modules = it }
                             Destination.Labs -> LabsScreen(controller) {
                                 if (state.status?.getBoolean("axeron_runtime") == true) Glass { SystemSettingsTool() }
                                 NativeDiagnosticsPermissions(state, controller)
@@ -147,7 +156,10 @@ private enum class Destination(val title: String, val heading: String, val icon:
     }
 }
 
-@Composable private fun CoreScreen(state: CoreState, controller: ActivationController) {
+@Composable private fun CoreScreen(
+    state: CoreState, controller: ActivationController,
+    navigate: (Destination) -> Unit, openModules: () -> Unit,
+) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     val companionChanges by CompanionInstaller.changes.collectAsStateWithLifecycle()
@@ -155,34 +167,71 @@ private enum class Destination(val title: String, val heading: String, val icon:
     var showAdb by remember { mutableStateOf(false) }
     var showAdbControls by remember { mutableStateOf(false) }
     val status = state.status
-    Glass {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (status != null) Icons.Outlined.VerifiedUser else Icons.Outlined.PowerSettingsNew, null, tint = Cyan, modifier = Modifier.size(28.dp))
-            Text(
-                status?.getString("transport")?.let { "${state.phase} · $it" } ?: state.phase,
-                color = Cyan, style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 10.dp),
-            )
+    val live = status != null && !state.safeMode
+    val canRun = live && status?.getBoolean("axeron_runtime") == true
+    fun accessCount(scope: Long): String {
+        if (!state.appsLoaded || state.liveAppsUnavailable || state.unverifiedApps > 0) return "Review access"
+        val count = state.apps.count { it.getLong("granted") and scope != 0L }
+        return when (count) {
+            0 -> "No authorized apps"
+            1 -> "1 authorized app"
+            else -> "$count authorized apps"
         }
-        HorizontalDivider()
-        HomeStatus("Shizuku compatibility", when {
-            state.safeMode -> "Client access paused in Safe Mode."
-            status == null -> "Offline."
-            companion.installed -> "Ready for authorized apps."
-            else -> "Setup required in Settings."
-        })
-        HomeStatus("Axeron runtime", when {
-            state.safeMode -> "Suspended in Safe Mode."
-            status?.getBoolean("axeron_runtime") == true -> "Ready for commands and modules."
-            status != null -> status.getString("runtime_error") ?: "Unavailable on this host."
-            else -> "Offline."
-        })
-        if (status != null) OutlinedButton(onClick = controller::stop, modifier = Modifier.fillMaxWidth()) { Text("Stop service") }
     }
-    Glass {
+
+    // Keep the service state separate from the availability of each API.
+    Column(Modifier.fillMaxWidth().background(
+        Brush.linearGradient(listOf(Color(0xFF102451), Color(0xFF223F98), Color(0xFF493D9E))),
+        RoundedCornerShape(28.dp)
+    ).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(if (status == null) "Kizuku service" else
+                    "${status.getString("transport")}  ·  UID ${status.getInt("uid")}",
+                    style = MaterialTheme.typography.labelLarge, color = Color(0xFFBDE6FF))
+                Text(state.phase, color = Color.White, style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold)
+            }
+            Box(Modifier.size(68.dp)) {
+                Image(painterResource(R.drawable.ic_kizuku_art), null, Modifier.requiredSize(114.dp))
+            }
+        }
+        if (state.safeMode) Text("Safe Mode is on. Client access and modules are paused.",
+            color = Color.White, style = MaterialTheme.typography.bodyMedium)
+        if (status != null) {
+            HorizontalDivider(color = Color.White.copy(alpha = 0.22f))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Android ${Build.VERSION.RELEASE}  ·  API ${Build.VERSION.SDK_INT}",
+                    modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Color.White)
+                TextButton(onClick = controller::stop) { Text("Stop service", color = Color.White) }
+            }
+        }
+    }
+    if (status != null) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            HomeRoute(Icons.Outlined.Apps, "Shizuku", when {
+                companion.conflict -> "Package conflict · Open Settings"
+                !companion.installed -> "Set up the compatibility companion"
+                companion.updateAvailable -> "Update the companion in Settings"
+                !live -> "Access paused"
+                else -> accessCount(Capability.SHIZUKU)
+            }) {
+                navigate(if (!companion.installed || companion.updateAvailable) Destination.Settings else Destination.Apps)
+            }
+            HomeRoute(Icons.Outlined.Terminal, "Axeron", when {
+                !live -> "Runtime paused"
+                !canRun -> status.getString("runtime_error") ?: "Runtime unavailable"
+                else -> accessCount(Capability.AXERON) + " · Open shell"
+            }) { navigate(Destination.Runtime) }
+            if (canRun) HomeRoute(Icons.Outlined.Extension, "Modules", "Axeron and Shevery · Install or manage") {
+                openModules()
+            }
+        }
+    } else Glass {
         Text("Activate Kizuku", style = MaterialTheme.typography.titleMedium)
-        Button(onClick = { showAdbControls = true }, enabled = !state.busy && state.status == null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Wireless ADB / TCP") }
-        Button(onClick = { controller.startRoot() }, enabled = !state.busy && state.status == null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Button(onClick = { showAdbControls = true }, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Wireless ADB / TCP") }
+        Button(onClick = { controller.startRoot() }, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             if (state.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             else { Icon(Icons.Outlined.Bolt, null); Spacer(Modifier.width(8.dp)); Text("Start with root") }
         }
@@ -200,10 +249,17 @@ private enum class Destination(val title: String, val heading: String, val icon:
     }, confirmButton = { TextButton(onClick = { clipboard.setText(AnnotatedString(ActivationController.pcCommand)); showAdb = false }) { Text("Copy command") } })
 }
 
-@Composable private fun HomeStatus(title: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(title, style = MaterialTheme.typography.titleSmall)
-        Text(value, color = Muted, style = MaterialTheme.typography.bodyMedium)
+@Composable private fun HomeRoute(icon: ImageVector, title: String, detail: String, open: () -> Unit) {
+    Surface(onClick = open, shape = RoundedCornerShape(18.dp), color = Panel) {
+        Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(icon, null, tint = Cyan)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(detail, color = Muted, style = MaterialTheme.typography.bodyMedium)
+            }
+            Icon(Icons.Outlined.ChevronRight, null, tint = Muted)
+        }
     }
 }
 

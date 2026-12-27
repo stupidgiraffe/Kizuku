@@ -1,4 +1,8 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@android:color/black" />
-    <foreground android:drawable="@drawable/ic_kizuku_art" />
+    <background android:drawable="@drawable/kizuku_sky" />
+    <foreground>
+        <!-- Compensate for the transparent margin baked into the 216px art.
+             The face and bot stay centered while the glow reaches the mask. -->
+        <inset android:drawable="@drawable/ic_kizuku_art" android:inset="-5%" />
+    </foreground>
 </adaptive-icon>

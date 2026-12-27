@@ -1,7 +1,50 @@
 # Implementation state
 
-Updated 2026-11-25. Canonical Plane mainline #3:
+Updated 2026-12-27. Canonical Plane mainline #3:
 `68ff91b5-1e6c-4a37-b755-8d284b4fffb4`.
+
+## Development branch · Home and modules
+
+Based on main `6f888b5` with the overlay and installer changes from PR #7
+(`dbac74f`). Development candidate 0.2.0-preview.6 (9). No signing, companion identity or grant migrations.
+Preview 5 remains the published build. Signed-upgrade and physical-device acceptance are pending.
+
+- Home replaces inactive startup controls with routes to Apps, Runtime and
+  Modules while connected. Counts use live grants for the current role. Missing
+  or incomplete app inventories do not become zero counts.
+- Runtime uses a searchable, filtered, lazy module list. Review details for
+  service settings, logs, shortcuts and uninstall. Root and ADB stay separate.
+- WebUI commands require a session choice for Axeron and shell-capable Shevery
+  modules. The manager checks the selected host UID again before opening.
+  Read-only sessions have a server-side command-denial assertion.
+- The launcher retains the original art, with an inset adjustment and a blue
+  gradient under transparent edges. Check circle and squircle masks on device.
+- PR #7 adds a custom-extraction fixture. Verify action and WebUI discovery
+  after `SKIPUNZIP=1`, overlay coexistence, protected permission dialogs, and
+  runtime role changes. Full BusyBox and boot compatibility remain open.
+
+[Debug build and Android 16/17 emulator acceptance](https://github.com/stupidgiraffe/Kizuku/actions/runs/52068121825)
+passed on source `f0f9380`. All 22 core tests passed. The four lint reports
+totalled 0 errors and 57 warnings. The debug APK and bundled companions are
+version code 9. Its SHA-256 is
+`f274df6b4bb2413cf204cb9ba21249bfa0812c57e1b7ab9f24958e7de3a5321f`.
+Debug signing cannot update the published APK.
+
+Both shell and root passed Home → Modules navigation, disabled filtering,
+WebUI consent presentation, runtime and installer fixtures, terminal and
+original axsh checks on both emulators. The CI evidence contains Home,
+Modules and consent screenshots in each role. Both versions also passed
+notification and assisted pairing, reconnect and TCP. An earlier run on
+`8cee26c` hit a system Settings timeout on API 37 and an upstream helper
+timeout on API 36 root. The passing run used bounded bidirectional Settings
+navigation and individual helper invocations after WebUI readiness. Concurrent
+helper execution remains unverified.
+
+The signed upgrade script now requires a version above Preview 5 for
+publication. Its previous-release fixture matches the published APK. Run
+the signed suite before shipping. Check that the UID, keys and separate
+grants survive, then verify launcher masks, overlays and real root-manager
+prompts on an explicitly authorized device.
 
 ## Published 0.2.0 Preview 5
 

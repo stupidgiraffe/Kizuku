@@ -58,6 +58,10 @@ if [[ "${KIZUKU_TEST_THIRD_PARTY:-false}" == true ]]; then
   scripts/prepare-axeron-webui-test.sh
   scripts/axsh-client-acceptance.sh
 fi
+instrument "$manager" action navigation RuntimeNavigationTest || extra_status=1
+for page in home modules consent; do
+  adb pull "/sdcard/Android/data/$manager/files/runtime-$page.png" "$evidence/runtime-$page.png" || extra_status=1
+done
 instrument "$manager" action runtime RuntimeSmokeTest || extra_status=1
 instrument "$manager" action terminal RuntimeTerminalTest || extra_status=1
 instrument "$manager" action app-details AppDetailsTest || extra_status=1
