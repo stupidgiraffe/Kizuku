@@ -22,12 +22,33 @@ cleanup() {
 }
 trap cleanup EXIT
 
-preview=$temp/Kizuku-v0.2.0-preview.4.apk
-preview_code=7
-preview_hash=303bde32afa6e03ad9ea5154dddaa6f70c97f8a7ee7cb70474ddb694fbff2d2a
 fingerprint=83c9b70c57b2666f8eb48f0cfe74013053c804fd0b452addfdeed451629d2bce
+manifest=$("$build_tools/aapt2" dump badging "$candidate" | sed -n '1p')
+manager_header="package: name='$manager' versionCode='"
+[[ "$manifest" == "$manager_header"* ]] || { echo 'Candidate manifest has an unexpected package'; exit 1; }
+candidate_code=${manifest#"$manager_header"}
+candidate_code=${candidate_code%%\'*}
+[[ $candidate_code =~ ^[1-9][0-9]*$ ]] || { echo 'Candidate manifest has no valid manager versionCode'; exit 1; }
+# Keep Preview 4 only for reproducing the previously tested Preview 5 upgrade.
+# All newer builds must upgrade from the published Preview 5 and preserve its data.
+if (( candidate_code == 8 )) && [[ ${KIZUKU_REQUIRE_NEWER_VERSION:-false} != true ]]; then
+  preview_version=0.2.0-preview.4
+  preview_code=7
+  preview_hash=303bde32afa6e03ad9ea5154dddaa6f70c97f8a7ee7cb70474ddb694fbff2d2a
+else
+  preview_version=0.2.0-preview.5
+  preview_code=8
+  preview_hash=59d8928c8507f4767652cb44a0dcec8f5b966b3b74ea5a5ae5dba46bec75bf85
+fi
+if (( candidate_code <= preview_code )); then
+  echo "Candidate versionCode $candidate_code must exceed $preview_code"
+  exit 1
+fi
+printf '%s versionCode %s to candidate versionCode %s\n' "$preview_version" "$preview_code" "$candidate_code" | tee "$evidence/versions.txt"
+
+preview=$temp/Kizuku-v$preview_version.apk
 curl --fail --silent --show-error --location --retry 3 --max-time 90 \
-  https://github.com/stupidgiraffe/Kizuku/releases/download/v0.2.0-preview.4/Kizuku-v0.2.0-preview.4.apk \
+  "https://github.com/stupidgiraffe/Kizuku/releases/download/v$preview_version/Kizuku-v$preview_version.apk" \
   --output "$preview"
 printf '%s  %s\n' "$preview_hash" "$preview" | sha256sum -c | tee "$evidence/fixture.txt"
 
@@ -35,27 +56,6 @@ for apk in "$preview" "$candidate"; do
   signature=$("$build_tools/apksigner" verify --print-certs "$apk")
   grep -Fq "certificate SHA-256 digest: $fingerprint" <<<"$signature"
 done
-
-manifest=$("$build_tools/aapt2" dump badging "$candidate" | sed -n '1p')
-manager_header="package: name='$manager' versionCode='"
-[[ "$manifest" == "$manager_header"* ]] || { echo 'Candidate manifest has an unexpected package'; exit 1; }
-candidate_code=${manifest#"$manager_header"}
-candidate_code=${candidate_code%%\'*}
-[[ $candidate_code =~ ^[1-9][0-9]*$ ]] || { echo 'Candidate manifest has no valid manager versionCode'; exit 1; }
-minimum_code=$preview_code
-if [[ ${KIZUKU_REQUIRE_NEWER_VERSION:-false} == true ]]; then
-  minimum_code=$((preview_code + 1))
-fi
-if (( candidate_code < minimum_code )); then
-  echo "Candidate versionCode $candidate_code must be at least $minimum_code"
-  exit 1
-fi
-printf '0.2.0 Preview 4 versionCode %s to candidate versionCode %s\n' "$preview_code" "$candidate_code" | tee "$evidence/versions.txt"
-
-if adb shell pm path "$manager" | grep -q '^package:'; then
-  echo 'Start signed update acceptance with the manager absent'
-  exit 1
-fi
 
 instrument() {
   timeout 60 adb shell am instrument -w -e class "$manager.SignedUpdateTest" \

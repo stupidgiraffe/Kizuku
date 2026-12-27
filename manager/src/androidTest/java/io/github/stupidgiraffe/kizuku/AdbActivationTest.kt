@@ -198,6 +198,7 @@ class AdbActivationTest {
         app.startActivity(settings)
         var nextAction = 0L
         var leftSettings = false
+        var forward = true
         await("enabled Wireless debugging and pairing dialog", 35000, diagnostics = {
             // Exclude node text, since a Settings dialog can contain a pairing code.
             nodes(fresh = true).take(70).joinToString("\n") {
@@ -248,7 +249,22 @@ class AdbActivationTest {
                 developerEntry != null -> {
                     if (tryClick(developerEntry)) nextAction = now + 1000
                 }
-                settingsNodes.isNotEmpty() -> scroll(settingsNodes, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                settingsNodes.isNotEmpty() -> {
+                    // Android can highlight the preference while the initial list is
+                    // still settling. A second page-down can skip it entirely.
+                    val list = settingsNodes.firstOrNull {
+                        it.isVisibleToUser && it.isScrollable &&
+                            it.viewIdResourceName == "com.android.settings:id/recycler_view"
+                    }
+                    if (list != null) {
+                        val direction = if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                            else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                        if (list.actionList.none { it.id == direction } || !list.performAction(direction)) {
+                            forward = !forward
+                        }
+                        nextAction = now + 650
+                    }
+                }
                 !leftSettings && visible.any { it.packageName?.toString() == "com.google.android.apps.nexuslauncher" } -> {
                     leftSettings = true
                     app.startActivity(settings)

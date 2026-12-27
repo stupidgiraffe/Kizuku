@@ -6,7 +6,7 @@ Updated 2026-12-27. Canonical Plane mainline #3:
 ## Development branch · Home and modules
 
 Based on main `6f888b5` with the overlay and installer changes from PR #7
-(`dbac74f`). No version, signing, companion identity or grant migrations.
+(`dbac74f`). Development candidate 0.2.0-preview.6 (9). No signing, companion identity or grant migrations.
 Preview 5 remains the published build. This branch needs Android acceptance.
 
 - Home replaces inactive startup controls with routes to Apps, Runtime and

@@ -222,13 +222,22 @@ public final class RuntimeSmokeTest {
             // Run the original plugin's own helper tests without rewriting its JavaScript.
             verifyWebView(plugin, """
                 (() => {
-                  if (typeof tests === 'undefined') return false;
+                  if (document.readyState !== 'complete' || typeof tests === 'undefined' ||
+                      typeof ksu === 'undefined' || typeof Axeron === 'undefined') return false;
                   if (!window.kizukuHelperStarted) {
                     window.kizukuHelperStarted = true;
                     window.kizukuHelperLogs = [];
-                    Promise.all(['kernelsu-module', 'axeron-module'].map(id =>
-                      tests.find(test => test.id === id).run(text => window.kizukuHelperLogs.push(text))))
-                      .then(results => { window.kizukuHelpersPassed = results.every(Boolean); })
+                    // Run each original helper like a separate tap in the fixture.
+                    // Record which import is pending without capturing shell output.
+                    (async () => {
+                      for (const id of ['kernelsu-module', 'axeron-module']) {
+                        window.kizukuHelperLogs.push(id + ': started');
+                        const passed = await tests.find(test => test.id === id).run(() => {});
+                        window.kizukuHelperLogs.push(id + ': ' + passed);
+                        if (!passed) return false;
+                      }
+                      return true;
+                    })().then(passed => { window.kizukuHelpersPassed = passed; })
                       .catch(error => { window.kizukuHelperLogs.push(String(error)); });
                   }
                   return window.kizukuHelpersPassed === true;

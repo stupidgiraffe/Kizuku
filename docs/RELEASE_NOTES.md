@@ -1,11 +1,12 @@
-# Kizuku 0.2.0 Preview 5
+# Kizuku 0.2.0 Preview 6
 
-- Runtime has an interactive ANSI terminal with live input, resizing, control keys, search/copy, saved commands and real exit codes. It uses the existing host and PTY.
-- Axeron adds native axsh channels, file transfer, package information and plugin queries. Shizuku and Axeron approvals remain separate, as do ADB-shell and root approvals.
-- Plugins gain streamed WebUI processes, local KernelSU JavaScript compatibility, lifecycle logs and shortcuts with command consent. Runtime process groups improve cleanup of background children.
-- Each app's menu opens a secondary details screen for Android permissions, AppOps, force-stop and battery settings. Immediate individual and bulk Shizuku toggles remain available.
-- Update downloads show progress. Android continues to require approval before installation. The signing identity, companion package and existing user data are preserved.
+- Connected Home shows your current host, live access counts and direct routes to Shizuku apps, the Axeron shell and modules. Activation options return when the service stops.
+- The launcher icon uses the original art with a tighter crop and blue-violet edges.
+- Search installed modules by name, ID, author, description or format. Filter by enabled state or WebUI support. Expand Details for service controls, logs, shortcuts and uninstall.
+- Choose read-only or allow commands for one WebUI session. Kizuku checks the current privilege level before opening the page.
+- Axeron installers that use `SKIPUNZIP=1` can extract their own payload. Kizuku checks the archive before running the installer, then looks for actions, services and WebUI files again.
+- Ordinary navigation allows side panels and other user overlays. Sensitive approval dialogs retain overlay protection.
 
-This remains a preview. It does not promise every AxManager API or installer convention. Manager-control APIs, BusyBox-specific installers, network WebUIs, broader third-party/OEM coverage and physical-phone acceptance remain incomplete. See the compatibility matrix and signed acceptance evidence before treating a specific client as supported.
+Root and ADB have separate grants and module libraries. Install only trusted ZIPs. Installer scripts can run with the full privileges of the selected host. BusyBox-specific installers and network WebUIs remain outside the tested scope.
 
-Install in place, then start the host again to load the new runtime.
+When upgrading from a signed preview, use the signed manager APK and restart the service. Update the compatibility companion in Settings if prompted.

@@ -73,7 +73,7 @@ internal fun RuntimeScreen(state: CoreState, modules: Boolean, selectModules: (B
             }
             ShellPanel(ready)
         }
-    } else if (ready && host != null && status != null) {
+    } else if (ready) {
         key(host.asBinder(), status.getInt("uid"), status.getInt("pid")) {
             PluginsPanel(host, status.getInt("uid"), role, header)
         }
@@ -250,7 +250,7 @@ private fun PluginsPanel(host: IKizukuService, uid: Int, role: String, header: @
         if (plugins.isNotEmpty()) {
             item {
                 OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
-                    label = { Text("Search ${plugins.size} modules") },
+                    label = { Text("Search modules") },
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
@@ -302,10 +302,18 @@ private fun PluginsPanel(host: IKizukuService, uid: Int, role: String, header: @
         }) { remove = null }
     }
     webShell?.let { id ->
+        val name = plugins.firstOrNull { it.getString("id") == id }?.getString("name").orEmpty().ifBlank { id }
         AlertDialog(
             onDismissRequest = { webShell = null },
             title = { ProtectPermissionDialog(); Text("Open WebUI") },
-            text = { Text("$id can run commands with $role privileges if you allow access. Some controls may be unavailable in read-only mode.") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (name != id) Text(id, style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Allow this module to run commands with $role privileges? Some controls may be unavailable in read-only mode.")
+                }
+            },
             confirmButton = { TextButton(onClick = { webShell = null; openWeb(id, false) }) { Text("Open read-only") } },
             dismissButton = { TextButton(onClick = { webShell = null; openWeb(id, true) }) { Text("Allow this session") } },
         )

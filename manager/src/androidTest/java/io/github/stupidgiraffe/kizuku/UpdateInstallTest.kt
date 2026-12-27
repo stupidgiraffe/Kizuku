@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
 import javax.net.ssl.X509TrustManager
 
-/** Runs against installed Preview 4, downloading the candidate over emulator-local HTTPS. */
+/** Runs against the installed previous release, downloading the candidate over emulator-local HTTPS. */
 @RunWith(AndroidJUnit4::class)
 class UpdateInstallTest {
     @Test fun downloadVerifyAndApproveAndroidUpdate() {
