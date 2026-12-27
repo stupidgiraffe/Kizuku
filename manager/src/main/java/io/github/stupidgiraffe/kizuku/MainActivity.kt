@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import io.github.stupidgiraffe.kizuku.core.Capability
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -67,17 +66,7 @@ class MainActivity : ComponentActivity() {
         // Permission approval activities/dialogs opt into overlay suppression separately.
         window.decorView.filterTouchesWhenObscured = true
         setContent {
-            val scheme = if (isSystemInDarkTheme()) darkColorScheme(
-                primary = Color(0xFFAEC5FF), primaryContainer = Color(0xFF233D77),
-                background = Color(0xFF11131B), surface = Color(0xFF11131B),
-                surfaceContainer = Color(0xFF1E2230),
-            ) else lightColorScheme(
-                primary = Color(0xFF31569E), primaryContainer = Color(0xFFDCE6FF),
-                background = Color(0xFFF7F8FF), surface = Color(0xFFF7F8FF),
-                surfaceContainer = Color(0xFFEAEDF8),
-            )
-            MaterialExpressiveTheme(colorScheme = scheme, motionScheme = MotionScheme.expressive(),
-                shapes = Shapes(medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp))) {
+            KizukuTheme(window = window) {
                 CommandCenter(updateNavigation)
             }
         }
@@ -265,6 +254,7 @@ private enum class Destination(val title: String, val heading: String, val icon:
 
 @Composable private fun SettingsScreen(state: CoreState, controller: ActivationController) {
     var recover by remember { mutableStateOf(controller.recoveryDiagnostics().enabled) }
+    Glass { AppearanceSettings() }
     CompatibilityCompanionPanel(CompanionInstaller.Kind.SHIZUKU)
     Glass { RishExport() }
     DeviceProtectionSettings()

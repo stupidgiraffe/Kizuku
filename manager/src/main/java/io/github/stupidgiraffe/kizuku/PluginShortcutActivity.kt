@@ -38,7 +38,7 @@ class PluginShortcutActivity : ComponentActivity() {
                 }
             } catch (failure: Exception) { message = failure.message; null }
             setContent {
-                MaterialTheme {
+                KizukuTheme {
                     var shell by remember { mutableStateOf(false) }
                     AlertDialog(onDismissRequest = { finish() },
                         title = { ProtectPermissionDialog(); Text(plugin?.getString("name") ?: "Plugin unavailable") },

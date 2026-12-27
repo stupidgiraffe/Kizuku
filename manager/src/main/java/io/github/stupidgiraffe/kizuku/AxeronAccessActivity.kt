@@ -45,7 +45,7 @@ class AxeronAccessActivity : ComponentActivity() {
             putStringArray("shared_uid", identity.members().keys.toTypedArray())
         }
         setContent {
-            MaterialTheme {
+            KizukuTheme {
                 val scope = rememberCoroutineScope()
                 var hostUid by remember { mutableStateOf<Int?>(null) }
                 var busy by remember { mutableStateOf(true) }
