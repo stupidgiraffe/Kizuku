@@ -60,6 +60,10 @@ class PluginWebActivity : ComponentActivity() {
         lifecycleScope.launch {
             try {
                 info = withContext(Dispatchers.IO) {
+                    val expectedUid = intent.getIntExtra("expectedUid", -1)
+                    check((expectedUid == 0 || expectedUid == 2000) && host.status().getInt("uid", -1) == expectedUid) {
+                        "Host privileges changed. Open the module again."
+                    }
                     host.controlRuntimePlugin(plugin, if (shell) "web-shell" else "web-read")
                 }
                 session = checkNotNull(info.getString("web_session"))

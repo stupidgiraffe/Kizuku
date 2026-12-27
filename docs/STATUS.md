@@ -1,7 +1,31 @@
 # Implementation state
 
-Updated 2026-11-25. Canonical Plane mainline #3:
+Updated 2026-12-27. Canonical Plane mainline #3:
 `68ff91b5-1e6c-4a37-b755-8d284b4fffb4`.
+
+## Development branch · Home and modules
+
+Based on main `6f888b5` with the overlay and installer changes from PR #7
+(`dbac74f`). No version, signing, companion identity or grant migrations.
+Preview 5 remains the published build. This branch needs Android acceptance.
+
+- Home replaces inactive startup controls with routes to Apps, Runtime and
+  Modules while connected. Counts use live grants for the current role. Missing
+  or incomplete app inventories do not become zero counts.
+- Runtime uses a searchable, filtered, lazy module list. Review details for
+  service settings, logs, shortcuts and uninstall. Root and ADB stay separate.
+- WebUI commands require a session choice for Axeron and shell-capable Shevery
+  modules. The manager checks the selected host UID again before opening.
+  Read-only sessions have a server-side command-denial assertion.
+- The launcher retains the original art, with an inset adjustment and a blue
+  gradient under transparent edges. Check circle and squircle masks on device.
+- PR #7 adds a custom-extraction fixture. Verify action and WebUI discovery
+  after `SKIPUNZIP=1`, overlay coexistence, protected permission dialogs, and
+  runtime role changes. Full BusyBox and boot compatibility remain open.
+
+Local checks: 22 JUnit core tests (JDK 21, Java 17 source/target) and AAPT2
+resource compilation passed. See branch CI for Android build and lint results.
+No new signed upgrade or physical-device acceptance is implied.
 
 ## Published 0.2.0 Preview 5
 
