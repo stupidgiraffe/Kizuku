@@ -33,7 +33,7 @@ class AppDetailsActivity : ComponentActivity() {
         val pkg = snapshot.getString("package") ?: run { finish(); return }
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            KizukuTheme(window = window) {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)) {

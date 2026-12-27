@@ -36,7 +36,7 @@ class DhizukuPermissionActivity : ComponentActivity() {
         window.decorView.filterTouchesWhenObscured = true
         if (Build.VERSION.SDK_INT >= 31) window.setHideOverlayWindows(true)
         setContent {
-            MaterialTheme {
+            KizukuTheme {
                 var error by remember { mutableStateOf<String?>(null) }
                 val protect = rememberProtectedAction(DeviceProtection.AppPermissions) { error = it }
                 fun complete(allowed: Boolean) {

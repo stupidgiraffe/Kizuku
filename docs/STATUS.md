@@ -3,6 +3,15 @@
 Updated 2026-12-27. Canonical Plane mainline #3:
 `68ff91b5-1e6c-4a37-b755-8d284b4fffb4`.
 
+## Appearance follow-up
+
+Preview 6 runtime changes were squash-merged as PR #8. Appearance settings
+add persistent System, Light and Dark modes and optional Android 12+ wallpaper
+colors. The shared Compose theme covers the manager and standalone Compose
+permission dialogs. Terminal keeps its dedicated dark palette; third-party
+WebUI content retains its own styling. Appearance instrumentation is added to
+the smoke suite; build and emulator verification are pending.
+
 ## Development branch · Home and modules
 
 Based on main `6f888b5` with the overlay and installer changes from PR #7
