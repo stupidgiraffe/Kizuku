@@ -216,7 +216,7 @@ private fun PluginsPanel(host: IKizukuService, uid: Int, role: String, header: @
             val matches = when (filter) {
                 "Enabled" -> row.getBoolean("enabled")
                 "Disabled" -> !row.getBoolean("enabled") && !row.containsKey("error")
-                "WebUI" -> row.getBoolean("webui")
+                "Has WebUI" -> row.getBoolean("webui")
                 else -> true
             }
             matches && (needle.isEmpty() || listOf("name", "id", "author", "description", "format").any {
@@ -258,7 +258,7 @@ private fun PluginsPanel(host: IKizukuService, uid: Int, role: String, header: @
                         }
                     }, modifier = Modifier.fillMaxWidth())
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (option in listOf("All", "Enabled", "Disabled", "WebUI")) {
+                    for (option in listOf("All", "Enabled", "Disabled", "Has WebUI")) {
                         FilterChip(selected = filter == option, onClick = { filter = option }, label = { Text(option) })
                     }
                 }
