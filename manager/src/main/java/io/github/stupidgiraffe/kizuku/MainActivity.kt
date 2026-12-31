@@ -44,6 +44,7 @@ private val Muted: Color @Composable get() = MaterialTheme.colorScheme.onSurface
 
 class MainActivity : ComponentActivity() {
     private var updateNavigation by mutableIntStateOf(0)
+    private var guardNavigation by mutableIntStateOf(0)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -51,6 +52,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleUpdateNotification(intent: Intent) {
+        if (intent.action == AccessibilityGuardService.OPEN) guardNavigation++
         if (intent.action == AppUpdates.OPEN_SETTINGS) {
             updateNavigation++
             AppUpdates.openedFromNotification(this)
@@ -67,7 +69,7 @@ class MainActivity : ComponentActivity() {
         window.decorView.filterTouchesWhenObscured = true
         setContent {
             KizukuTheme(window = window) {
-                CommandCenter(updateNavigation)
+                CommandCenter(updateNavigation, guardNavigation)
             }
         }
     }
@@ -81,13 +83,14 @@ private enum class Destination(val title: String, val heading: String, val icon:
     Settings("Settings", "Settings", Icons.Outlined.Tune),
 }
 
-@Composable private fun CommandCenter(updateNavigation: Int, controller: ActivationController = ActivationController.get(LocalContext.current)) {
+@Composable private fun CommandCenter(updateNavigation: Int, guardNavigation: Int, controller: ActivationController = ActivationController.get(LocalContext.current)) {
     val state by controller.state.collectAsStateWithLifecycle()
     var modules by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(Destination.Core) }
     LaunchedEffect(updateNavigation) {
         if (updateNavigation > 0) tab = Destination.Settings
     }
+    LaunchedEffect(guardNavigation) { if (guardNavigation > 0) tab = Destination.Labs }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { CoreConnection.changed() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 760.dp

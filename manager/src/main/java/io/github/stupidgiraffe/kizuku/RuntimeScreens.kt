@@ -412,6 +412,7 @@ private fun ModuleCard(
 
 @Composable
 internal fun SystemSettingsTool() {
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var table by rememberSaveable { mutableStateOf("system") }
     var key by rememberSaveable { mutableStateOf("") }
@@ -427,7 +428,7 @@ internal fun SystemSettingsTool() {
         busy = true; error = null
         scope.launch {
             try {
-                val result = withContext(Dispatchers.IO) { runtime().systemSetting(requestedTable, requestedKey, requestedValue, operation) }
+                val result = editRuntimeSetting(context, requestedTable, requestedKey, requestedValue, operation)
                 output = result
                 if (operation == "get" && result.getInt("exit") == 0)
                     value = result.getString("stdout").orEmpty().trimEnd().takeUnless { it == "null" }.orEmpty()

@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import androidx.annotation.MainThread
 import io.github.stupidgiraffe.kizuku.adb.AdbDiscovery
+import io.github.stupidgiraffe.kizuku.api.IKizukuService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -108,7 +109,11 @@ internal fun isPrimarySystemUser(context: Context) =
     context.getSystemService(UserManager::class.java)?.isSystemUser == true
 
 /** System settings are written by the existing manager-only runtime RPC for user 0. */
-internal suspend fun setAccessibilityServiceEnabled(context: Context, component: String, enabled: Boolean) =
+internal suspend fun setAccessibilityServiceEnabled(
+    context: Context, component: String, enabled: Boolean,
+    expectedHost: IKizukuService? = null, expectedConfigured: Set<String>? = null,
+    authorize: () -> Unit = {},
+) =
     withContext(Dispatchers.IO) {
         accessibilityChanges.withLock {
             check(isPrimarySystemUser(context)) { "Accessibility changes require Android's system user." }
@@ -116,7 +121,9 @@ internal suspend fun setAccessibilityServiceEnabled(context: Context, component:
             check(readAccessibilityInventory(context).any { it.component == target.flattenToShortString() }) {
                 "This accessibility service is no longer installed."
             }
+            if (!enabled) GuardStore.unpin(context, target.flattenToShortString())
             val host = checkNotNull(CoreConnection.service) { "Start Kizuku before changing accessibility services." }
+            check(expectedHost == null || host === expectedHost) { "Kizuku host changed." }
             val key = Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             fun setting(operation: String, value: String = ""): String {
                 val result = host.systemSetting("secure", key, value, operation)
@@ -130,8 +137,23 @@ internal suspend fun setAccessibilityServiceEnabled(context: Context, component:
             val current = entries()
             if (current.any(::matches) == enabled) return@withLock
             val next = if (enabled) current + target.flattenToShortString() else current.filterNot(::matches)
-            setting("put", next.joinToString(":"))
-            check(entries().any(::matches) == enabled) { "Android did not confirm the accessibility change." }
+            fun canonical(values: List<String>) = values.mapNotNull(ComponentName::unflattenFromString)
+                .map { it.flattenToShortString() }.toSet()
+            val fresh = Settings.Secure.getString(context.contentResolver, key).orEmpty().split(':').filter(String::isNotBlank)
+            check(fresh == current) { "Accessibility settings changed concurrently. Try again." }
+            check(expectedConfigured == null || canonical(current) == expectedConfigured) { "Observed settings changed." }
+            val status = host.status()
+            check(CoreConnection.service === host && status.getInt("uid", -1) in setOf(0, 2000) &&
+                status.getBoolean("axeron_runtime") && !status.getBoolean("safe_mode")) { "Kizuku runtime changed." }
+            val value = next.joinToString(":")
+            check(value.length <= 4096) { "Accessibility settings exceed the runtime limit." }
+            authorize()
+            check(CoreConnection.service === host) { "Kizuku host changed." }
+            setting("put", value)
+            val readback = entries()
+            check(readback.any(::matches) == enabled && canonical(readback) == canonical(next)) {
+                "Android did not confirm the requested change without a competing edit."
+            }
             // Android's AccessibilityManagerService observes this list and derives its master setting.
         }
     }
@@ -148,3 +170,14 @@ internal fun readAccessibilityInventory(context: Context): List<AccessibilityEnt
         AccessibilityEntry(info.resolveInfo.loadLabel(context.packageManager).toString(), component.flattenToShortString(), component in enabled)
     }.sortedWith(compareBy({ !it.enabled }, { it.label }, { it.component }))
 }
+
+internal suspend fun editRuntimeSetting(context: Context, table: String, key: String, value: String, operation: String): android.os.Bundle =
+    withContext(Dispatchers.IO) {
+        if (table == "secure" && key in setOf(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, Settings.Secure.ACCESSIBILITY_ENABLED) && operation != "get") {
+            // A deliberate raw edit overrides every pending automatic change.
+            withContext(Dispatchers.Main) { AccessibilityGuardService.pause(context) }
+            accessibilityChanges.withLock {
+                checkNotNull(CoreConnection.service).systemSetting(table, key, value, operation)
+            }
+        } else checkNotNull(CoreConnection.service).systemSetting(table, key, value, operation)
+    }

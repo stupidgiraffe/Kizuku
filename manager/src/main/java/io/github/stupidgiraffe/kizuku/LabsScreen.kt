@@ -1,6 +1,10 @@
 package io.github.stupidgiraffe.kizuku
 
 import android.provider.Settings
+import android.content.Intent
+import android.os.Build
+import androidx.compose.material3.Switch
+import androidx.compose.ui.Alignment
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -165,8 +169,25 @@ private fun AccessibilityPanel(state: CoreState) {
     var selection by remember { mutableStateOf<AccessibilityEntry?>(null) }
     var changing by remember { mutableStateOf(false) }
     var changeFailure by remember { mutableStateOf<String?>(null) }
+    val guard by GuardStore.view.collectAsStateWithLifecycle()
+    val pinRevision by GuardStore.changes.collectAsStateWithLifecycle()
+    val pins = remember(pinRevision) { GuardStore.pins(context).associateBy { it.component } }
+    var pinSelection by remember { mutableStateOf<AccessibilityEntry?>(null) }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (allowed) {
+            runCatching { AccessibilityGuardService.start(context) }.onFailure { changeFailure = it.message }
+        } else changeFailure = "Allow notifications to keep Guard visible."
+    }
+    fun startGuard() {
+        AccessibilityGuardService.prepareChannel(context)
+        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        } else runCatching { AccessibilityGuardService.start(context) }.onFailure { changeFailure = it.message }
+    }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (inspecting) refresh++ }
+    LaunchedEffect(guard.details) { if (inspecting) refresh++ }
     LaunchedEffect(inspecting, refresh) {
         if (!inspecting) return@LaunchedEffect
         entries = null
@@ -181,6 +202,23 @@ private fun AccessibilityPanel(state: CoreState) {
             !systemUser -> LabsDetail("Changes are available from Android’s system user.")
             state.safeMode -> LabsDetail("Safe Mode pauses accessibility changes.")
             !canChange -> LabsDetail("Start the Kizuku runtime to make changes.")
+        }
+        HorizontalDivider()
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Accessibility Guard", style = MaterialTheme.typography.titleMedium)
+                LabsDetail("${guard.summary} · ${pins.size} pinned")
+            }
+            Switch(checked = guard.active, enabled = guard.active || (canChange && pins.isNotEmpty()),
+                onCheckedChange = { if (it) startGuard() else AccessibilityGuardService.pause(context) })
+        }
+        LabsDetail("Pin enabled services to monitor or restore them using your current Kizuku mode. Guard is paused after a stop or reboot.")
+        if (pins.isNotEmpty() && !guard.active && !AccessibilityGuardService.visible(context)) {
+            TextButton(onClick = {
+                AccessibilityGuardService.prepareChannel(context)
+                runCatching { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }
+            }) { Text("Notification settings") }
         }
         TextButton(onClick = { inspecting = !inspecting; readFailed = false }) {
             Text(if (inspecting) "Hide services" else "Inspect services")
@@ -205,7 +243,7 @@ private fun AccessibilityPanel(state: CoreState) {
                         it.label.contains(search.trim(), ignoreCase = true) || it.component.contains(search.trim(), ignoreCase = true)
                     }
                     if (visible.isEmpty()) LabsDetail("No services match this search.")
-                    visible.forEach { service ->
+                    visible.sortedBy { if (it.component in pins) 0 else 1 }.forEach { service ->
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(service.label, style = MaterialTheme.typography.titleSmall)
                             LabsDetail(service.component)
@@ -214,14 +252,59 @@ private fun AccessibilityPanel(state: CoreState) {
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (service.enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            TextButton(enabled = canChange && !changing, onClick = { selection = service }) {
-                                Text(if (service.enabled) "Disable" else "Enable")
+                            val pin = pins[service.component]
+                            if (pin != null) {
+                                LabsDetail((if (pin.policy == GuardPolicy.KEEP_ENABLED) "Keep enabled" else "Notify me") +
+                                    " · " + (guard.details[service.component] ?: "Paused / waiting"))
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                TextButton(enabled = canChange && !changing, onClick = { selection = service }) {
+                                    Text(if (service.enabled) "Disable" else "Enable")
+                                }
+                                if (pin != null) TextButton(onClick = {
+                                    scope.launch {
+                                        runCatching { withContext(Dispatchers.IO) { GuardStore.unpin(context, service.component) } }
+                                            .onFailure { changeFailure = it.message }
+                                        if (GuardStore.pins(context).isEmpty()) AccessibilityGuardService.pause(context)
+                                    }
+                                }) { Text("Unpin") }
+                                else if (service.enabled && !service.component.startsWith(context.packageName + "/")) {
+                                    TextButton(enabled = canChange && !changing, onClick = { pinSelection = service }) { Text("Pin") }
+                                }
                             }
                         }
                     }
                 }
             }
         }
+    }
+    pinSelection?.let { service ->
+        AlertDialog(onDismissRequest = { pinSelection = null }, title = { Text("Guard ${service.label}?") },
+            text = {
+                ProtectPermissionDialog()
+                LabsDetail("Notify me never changes Android settings. Keep enabled may restore this service if it disappears while Guard is running, including an external Settings toggle. Pause, unpin or disable in Kizuku to stop restoration.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pinSelection = null
+                    scope.launch {
+                        runCatching { withContext(Dispatchers.IO) { GuardStore.pin(context, service.component, GuardPolicy.KEEP_ENABLED) } }
+                            .onFailure { changeFailure = it.message }
+                    }
+                }) { Text("Keep enabled") }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { pinSelection = null }) { Text("Cancel") }
+                    TextButton(onClick = {
+                        pinSelection = null
+                        scope.launch {
+                            runCatching { withContext(Dispatchers.IO) { GuardStore.pin(context, service.component, GuardPolicy.NOTIFY) } }
+                                .onFailure { changeFailure = it.message }
+                        }
+                    }) { Text("Notify me") }
+                }
+            })
     }
     selection?.let { service ->
         val enable = !service.enabled
@@ -234,7 +317,7 @@ private fun AccessibilityPanel(state: CoreState) {
                     Text(service.label)
                     LabsDetail(service.component)
                     LabsDetail(if (enable) "This service can observe Android UI and may perform actions on your behalf. Enable it only if you trust the app."
-                    else "Android will stop this service.")
+                    else "Android will stop this service. If pinned, Guard will unpin it first.")
                 }
             },
             confirmButton = {

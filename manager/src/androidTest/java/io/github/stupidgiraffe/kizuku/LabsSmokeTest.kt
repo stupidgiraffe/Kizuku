@@ -56,16 +56,22 @@ class LabsSmokeTest {
         assertTrue("The test APK declares a real accessibility service", fixture in installed)
         assertFalse(fixture in before)
         awaitHost()
+        assertTrue("Disabled services cannot be pinned", runCatching {
+            GuardStore.pin(app, fixture.flattenToShortString(), GuardPolicy.KEEP_ENABLED)
+        }.isFailure)
         try {
             runBlocking { setAccessibilityServiceEnabled(app, fixture.flattenToShortString(), true) }
             assertEquals(before + fixture, configured())
             assertTrue(readAccessibilityInventory(app).single { it.component == fixture.flattenToShortString() }.enabled)
+            GuardStore.pin(app, fixture.flattenToShortString(), GuardPolicy.NOTIFY)
+            assertTrue(GuardStore.pins(app).any { it.component == fixture.flattenToShortString() })
         } finally {
             if (fixture in configured()) {
                 runBlocking { setAccessibilityServiceEnabled(app, fixture.flattenToShortString(), false) }
             }
         }
         assertEquals(before, configured())
+        assertFalse("Manual disable removes the pin", GuardStore.pins(app).any { it.component == fixture.flattenToShortString() })
     }
 
     @Test fun enabledProtectionKeepsToolsHiddenUntilAuthentication() {
@@ -83,6 +89,7 @@ class LabsSmokeTest {
             awaitText("Unlock Labs tools")
             assertNull(findText("Service Doctor"))
             assertNull(findText("Inspect services"))
+            assertNull(findText("Accessibility Guard"))
         } finally {
             instrumentation.runOnMainSync { activity?.finish() }
             assertTrue(prefs.edit().putBoolean("protect_labs", previous).commit())
