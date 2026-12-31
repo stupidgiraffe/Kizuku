@@ -1,5 +1,7 @@
 name: Signed release
 on:
+  push:
+    branches: [feat/accessibility-guard]
   workflow_dispatch:
     inputs:
       publish:

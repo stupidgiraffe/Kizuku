@@ -149,6 +149,9 @@ internal suspend fun setAccessibilityServiceEnabled(
             check(value.length <= 4096) { "Accessibility settings exceed the runtime limit." }
             authorize()
             check(CoreConnection.service === host) { "Kizuku host changed." }
+            check(Settings.Secure.getString(context.contentResolver, key).orEmpty().split(':').filter(String::isNotBlank) == current) {
+                "Accessibility settings changed before dispatch."
+            }
             setting("put", value)
             val readback = entries()
             check(readback.any(::matches) == enabled && canonical(readback) == canonical(next)) {

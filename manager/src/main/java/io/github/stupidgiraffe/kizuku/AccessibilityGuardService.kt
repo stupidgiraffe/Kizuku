@@ -281,6 +281,7 @@ class AccessibilityGuardService : Service() {
                             check(GuardStore.pins(this).contains(pin) && GuardStore.identity(this, pin.component) == pin.fingerprint)
                             check(!GuardStore.recentAttempt(this, pin.component, System.currentTimeMillis()))
                             GuardStore.markAttempt(this, pin.component, System.currentTimeMillis())
+                            check(GuardStore.epoch.get() == currentGeneration && eligibleNow())
                         }
                         restored = true
                         losses.remove(pin.component)
@@ -307,10 +308,10 @@ class AccessibilityGuardService : Service() {
     }
 
     @android.annotation.SuppressLint("MissingPermission") // visible() gates monitoring and notifications
-    private fun publish(summary: String, details: Map<String, String>) {
-        if (!GuardStore.view.value.active) return
+    private suspend fun publish(summary: String, details: Map<String, String>) = withContext(Dispatchers.Main) {
+        if (!GuardStore.view.value.active || generation != GuardStore.epoch.get()) return@withContext
         val next = GuardView(true, summary, details)
-        if (GuardStore.view.value == next) return
+        if (GuardStore.view.value == next) return@withContext
         GuardStore.view.value = next
         getSystemService(NotificationManager::class.java)?.notify(ID, notification(summary))
     }
