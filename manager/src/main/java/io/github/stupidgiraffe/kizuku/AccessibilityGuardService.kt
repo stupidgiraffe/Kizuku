@@ -225,12 +225,19 @@ class AccessibilityGuardService : Service() {
         }
         val now = SystemClock.elapsedRealtime()
         val current = configured()
+        if (current.isNotEmpty() && Settings.Secure.getInt(contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 0) {
+            invalidateEvidence()
+            publish("Review required · Android accessibility is off", emptyMap())
+            return
+        }
         val bound = reported()
         val previous = baseline
         val missing = previous.orEmpty() - current
         val added = current - previous.orEmpty()
-        if (added.isNotEmpty() || missing.size > 1) {
+        val conflictingLoss = missing.isNotEmpty() && losses.keys.any { it !in missing && it !in current }
+        if (added.isNotEmpty() || missing.size > 1 || conflictingLoss) {
             review.addAll(losses.keys)
+            review.addAll(missing)
             losses.clear()
         }
         val details = linkedMapOf<String, String>()
@@ -250,7 +257,7 @@ class AccessibilityGuardService : Service() {
                 if (pin.component in missing && missing.size == 1 && added.isEmpty() && valid &&
                     pin.component !in review) losses.putIfAbsent(pin.component, now)
             }
-            val age = if (enabled) now - binding.getOrPut(pin.component) { now }
+            val age = if (enabled) { if (pin.component in bound) 0L else now - binding.getOrPut(pin.component) { now } }
                 else now - (losses[pin.component] ?: now)
             val recent = GuardStore.recentAttempt(this, pin.component, System.currentTimeMillis())
             val decision = AccessibilityGuardPolicy.decide(true, valid, previous != null && pin.component in losses,

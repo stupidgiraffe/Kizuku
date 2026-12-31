@@ -220,6 +220,24 @@ private fun AccessibilityPanel(state: CoreState) {
                     .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }
             }) { Text("Notification settings") }
         }
+        if (inspecting && entries != null) {
+            val installedComponents = entries.orEmpty().map { it.component }.toSet()
+            pins.values.filter { it.component !in installedComponents }.forEach { pin ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        LabsDetail(pin.component)
+                        LabsDetail("Review required · Service unavailable")
+                    }
+                    TextButton(onClick = {
+                        scope.launch {
+                            runCatching { withContext(Dispatchers.IO) { GuardStore.unpin(context, pin.component) } }
+                                .onFailure { changeFailure = it.message }
+                            if (GuardStore.pins(context).isEmpty()) AccessibilityGuardService.pause(context)
+                        }
+                    }) { Text("Unpin") }
+                }
+            }
+        }
         TextButton(onClick = { inspecting = !inspecting; readFailed = false }) {
             Text(if (inspecting) "Hide services" else "Inspect services")
         }
