@@ -50,7 +50,6 @@ class AccessibilityGuardService : Service() {
 
         internal fun start(context: Context) {
             prepareChannel(context)
-            check(visible(context)) { "Allow Accessibility Guard notifications before starting." }
             check(GuardStore.pins(context).isNotEmpty()) { "Pin an enabled service first." }
             check(isPrimarySystemUser(context)) { "Guard requires Android's system user." }
             check(CoreConnection.service != null) { "Start Kizuku first." }
@@ -111,7 +110,7 @@ class AccessibilityGuardService : Service() {
         }
         if (started) return START_NOT_STICKY
         prepareChannel(this)
-        if (!visible(this) || !isPrimarySystemUser(this) || GuardStore.pins(this).isEmpty()) {
+        if (!isPrimarySystemUser(this) || GuardStore.pins(this).isEmpty()) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -181,7 +180,7 @@ class AccessibilityGuardService : Service() {
     }
 
     private fun eligibleNow(): Boolean =
-        GuardStore.view.value.active && visible(this) &&
+        GuardStore.view.value.active &&
             getSystemService(UserManager::class.java)?.isUserUnlocked == true &&
             getSystemService(KeyguardManager::class.java)?.isDeviceLocked == false &&
             getSystemService(AudioManager::class.java)?.mode == AudioManager.MODE_NORMAL
@@ -198,7 +197,7 @@ class AccessibilityGuardService : Service() {
         scheduled?.cancel()
         scheduled = null
         val pins = GuardStore.pins(this)
-        if (pins.isEmpty() || !visible(this)) {
+        if (pins.isEmpty()) {
             withContext(Dispatchers.Main) { pause(this@AccessibilityGuardService) }
             return
         }
@@ -314,13 +313,13 @@ class AccessibilityGuardService : Service() {
         }
     }
 
-    @android.annotation.SuppressLint("MissingPermission") // visible() gates monitoring and notifications
+    @android.annotation.SuppressLint("MissingPermission") // Android accepts the FGS notification even when drawer visibility is denied.
     private suspend fun publish(summary: String, details: Map<String, String>) = withContext(Dispatchers.Main) {
         if (!GuardStore.view.value.active || generation != GuardStore.epoch.get()) return@withContext
         val next = GuardView(true, summary, details)
         if (GuardStore.view.value == next) return@withContext
         GuardStore.view.value = next
-        getSystemService(NotificationManager::class.java)?.notify(ID, notification(summary))
+        if (visible(this@AccessibilityGuardService)) getSystemService(NotificationManager::class.java)?.notify(ID, notification(summary))
     }
 
     private fun notification(summary: String): Notification {

@@ -2,7 +2,6 @@ package io.github.stupidgiraffe.kizuku
 
 import android.provider.Settings
 import android.content.Intent
-import android.os.Build
 import androidx.compose.material3.Switch
 import androidx.compose.ui.Alignment
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -173,20 +172,16 @@ private fun AccessibilityPanel(state: CoreState) {
     val pinRevision by GuardStore.changes.collectAsStateWithLifecycle()
     val pins = remember(pinRevision) { GuardStore.pins(context).associateBy { it.component } }
     var pinSelection by remember { mutableStateOf<AccessibilityEntry?>(null) }
-    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
-        if (allowed) {
-            runCatching { AccessibilityGuardService.start(context) }.onFailure { changeFailure = it.message }
-        } else changeFailure = "Allow notifications to keep Guard visible."
-    }
+    var guardNotificationsVisible by remember { mutableStateOf(AccessibilityGuardService.visible(context)) }
     fun startGuard() {
-        AccessibilityGuardService.prepareChannel(context)
-        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
-            android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-        } else runCatching { AccessibilityGuardService.start(context) }.onFailure { changeFailure = it.message }
+        runCatching { AccessibilityGuardService.start(context) }.onFailure { changeFailure = it.message }
+        guardNotificationsVisible = AccessibilityGuardService.visible(context)
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (inspecting) refresh++ }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (inspecting) refresh++
+        guardNotificationsVisible = AccessibilityGuardService.visible(context)
+    }
     LaunchedEffect(guard.details) { if (inspecting) refresh++ }
     LaunchedEffect(inspecting, refresh) {
         if (!inspecting) return@LaunchedEffect
@@ -213,7 +208,8 @@ private fun AccessibilityPanel(state: CoreState) {
                 onCheckedChange = { if (it) startGuard() else AccessibilityGuardService.pause(context) })
         }
         LabsDetail("Pin enabled services to monitor or restore them using your current Kizuku mode. Guard is paused after a stop or reboot.")
-        if (pins.isNotEmpty() && !guard.active && !AccessibilityGuardService.visible(context)) {
+        if (pins.isNotEmpty() && !guardNotificationsVisible) {
+            LabsDetail("Notifications are optional. Guard remains active without them; review alerts and pause in Labs.")
             TextButton(onClick = {
                 AccessibilityGuardService.prepareChannel(context)
                 runCatching { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)

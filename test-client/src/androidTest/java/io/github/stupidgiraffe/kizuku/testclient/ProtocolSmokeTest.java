@@ -10,6 +10,12 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.ParcelFileDescriptor;
+import android.os.ResultReceiver;
+import android.content.pm.verify.domain.DomainVerificationManager;
+import android.content.pm.verify.domain.DomainVerificationUserState;
+import android.os.Build;
+import java.io.File;
+import java.util.concurrent.CompletableFuture;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.Test;
@@ -80,6 +86,7 @@ public class ProtocolSmokeTest {
             Parcel invalid=Parcel.obtain(),invalidReply=Parcel.obtain();
             try { assertThrows(SecurityException.class, () -> { new ShizukuBinderWrapper(new Binder()).transact(1,invalid,invalidReply,0); invalidReply.readException(); }); }
             finally { invalid.recycle();invalidReply.recycle(); }
+            if (Build.VERSION.SDK_INT >= 31) assertPackageLinkCommands(app, packageManager);
             assertLegacyUserService(app);
             assertRish(false);
             assertRish(true);
@@ -90,6 +97,13 @@ public class ProtocolSmokeTest {
         if (!legacyAllowed) {
             var legacyService = moe.shizuku.server.IShizukuService.Stub.asInterface(Shizuku.getBinder());
             assertThrows(SecurityException.class, legacyService::getUid);
+            if (Build.VERSION.SDK_INT >= 31) {
+                org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("Landroid/os/ServiceManager;");
+                IBinder packageManager = SystemServiceHelper.getSystemService("package");
+                assertNotNull(packageManager);
+                assertThrows(SecurityException.class, () -> packageCommand(packageManager,
+                    "set-app-links-allowed", "--user", "cur", "--package", app.getPackageName(), "true"));
+            }
             assertThrows(SecurityException.class, () -> legacyService.newProcess(new String[]{"/system/bin/id"}, null, null));
         }
         Bundle inventedToken = new Bundle();
@@ -99,6 +113,56 @@ public class ProtocolSmokeTest {
         if (stage.equals("denied")) service.requestCapabilities(app.getPackageName(), io.github.stupidgiraffe.kizuku.core.Capability.DIAGNOSTICS);
         assertThrows(IllegalArgumentException.class, () -> service.requestCapabilities(app.getPackageName(), io.github.stupidgiraffe.kizuku.core.Capability.SHELL));
     }
+    @androidx.annotation.RequiresApi(31)
+    private static void assertPackageLinkCommands(Context app, IBinder packageService) throws Exception {
+        final String pkg = app.getPackageName(), domain = "kizuku-test.invalid";
+        DomainVerificationManager manager = app.getSystemService(DomainVerificationManager.class);
+        assertNotNull(manager);
+        DomainVerificationUserState before = manager.getDomainVerificationUserState(pkg);
+        assertNotNull(before);
+        assertEquals(Integer.valueOf(DomainVerificationUserState.DOMAIN_STATE_NONE), before.getHostToStateMap().get(domain));
+        assertThrows(SecurityException.class, () -> packageCommand(packageService, "list", "packages"));
+        assertThrows(SecurityException.class, () -> packageCommand(new Binder(),
+            "set-app-links-allowed", "--user", "cur", "--package", pkg, "true"));
+        try {
+            // Exact same standard Binder wire and command order used by Morphe's Enable automatically.
+            assertEquals(0, packageCommand(packageService, "set-app-links-user-selection", "--user", "cur", "--package", pkg, "true", "all"));
+            assertEquals(0, packageCommand(packageService, "set-app-links-allowed", "--user", "cur", "--package", pkg, "true"));
+            DomainVerificationUserState selected = manager.getDomainVerificationUserState(pkg);
+            assertTrue(selected.isLinkHandlingAllowed());
+            assertEquals(Integer.valueOf(DomainVerificationUserState.DOMAIN_STATE_SELECTED), selected.getHostToStateMap().get(domain));
+            assertEquals(0, packageCommand(packageService, "set-app-links-user-selection", "--user", "cur", "--package", pkg, "false", domain));
+            assertEquals(Integer.valueOf(DomainVerificationUserState.DOMAIN_STATE_NONE), manager.getDomainVerificationUserState(pkg).getHostToStateMap().get(domain));
+        } finally {
+            // Restore only the test application's setting.
+            packageCommand(packageService, "set-app-links-user-selection", "--user", "cur", "--package", pkg, "false", domain);
+            packageCommand(packageService, "set-app-links-allowed", "--user", "cur", "--package", pkg, Boolean.toString(before.isLinkHandlingAllowed()));
+        }
+    }
+
+    private static int packageCommand(IBinder target, String... args) throws Exception {
+        CompletableFuture<Integer> result = new CompletableFuture<>();
+        ResultReceiver receiver = new ResultReceiver(null) {
+            @Override protected void onReceiveResult(int code, Bundle data) { result.complete(code); }
+        };
+        Parcel data = Parcel.obtain(), reply = Parcel.obtain();
+        try (ParcelFileDescriptor input = ParcelFileDescriptor.open(new File("/dev/null"), ParcelFileDescriptor.MODE_READ_ONLY);
+             ParcelFileDescriptor output = ParcelFileDescriptor.open(new File("/dev/null"), ParcelFileDescriptor.MODE_WRITE_ONLY)) {
+            data.writeFileDescriptor(input.getFileDescriptor());
+            data.writeFileDescriptor(output.getFileDescriptor());
+            data.writeFileDescriptor(output.getFileDescriptor());
+            data.writeStringArray(args);
+            data.writeStrongBinder(null);
+            receiver.writeToParcel(data, 0);
+            assertTrue(new ShizukuBinderWrapper(target).transact(0x5f434d44, data, reply, 0));
+            reply.readException();
+            return result.get(10, TimeUnit.SECONDS);
+        } finally {
+            data.recycle();
+            reply.recycle();
+        }
+    }
+
     private static void assertLegacyUserService(Context app) throws Exception {
         IShizukuService facade = IShizukuService.Stub.asInterface(Shizuku.getBinder());
         Bundle wrongPackage = new Bundle();

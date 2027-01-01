@@ -319,3 +319,10 @@ preserved in git history. No unchanged failure was blindly rerun.
 4. Boot-time automation, native Tasker plugin integration, certificate-lineage
    rotation, physical biometric acceptance, and a full in-app updater
    download-to-install cycle against a newer signed APK remain open.
+
+
+### 2027-01-01 — Preview 8 (test branch)
+- Accessibility Guard retains the real foreground-service lifecycle with notification drawer visibility optional; user can pause in Labs or Android active-app controls. Notify-only pins report in Labs when notifications are blocked.
+- Morphe Manager's supported web links use stock Shizuku Binder shell-command forwarding to the package manager, not newProcess. Allow only the two user-selected app-link commands on the actual package service, at the authenticated host UID and existing Shizuku capability. Validate and reconstruct the parcel; reject arbitrary shell commands, other service targets and cross-user/all-package syntax.
+- Test additions cover the exact Morphe bulk and individual wire calls, denied grants, unrelated commands, app-link readback, and blocked notification-channel startup. The previous Preview 7 Android 37 runtime and both device-policy acceptance jobs passed; Android 36 runtime failed in the wireless pairing-dialog timeout, not an observed Guard failure.
+- Owner's Pixel 9 Pro already showed all five Ground News domains selected; no device settings were changed. No production merge or release until owner tests.
