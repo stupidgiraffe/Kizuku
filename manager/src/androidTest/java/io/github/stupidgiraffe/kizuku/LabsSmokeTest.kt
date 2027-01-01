@@ -2,6 +2,8 @@ package io.github.stupidgiraffe.kizuku
 
 import android.accessibilityservice.AccessibilityService
 import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -56,16 +58,50 @@ class LabsSmokeTest {
         assertTrue("The test APK declares a real accessibility service", fixture in installed)
         assertFalse(fixture in before)
         awaitHost()
+        assertTrue("Disabled services cannot be pinned", runCatching {
+            GuardStore.pin(app, fixture.flattenToShortString(), GuardPolicy.KEEP_ENABLED)
+        }.isFailure)
         try {
             runBlocking { setAccessibilityServiceEnabled(app, fixture.flattenToShortString(), true) }
             assertEquals(before + fixture, configured())
             assertTrue(readAccessibilityInventory(app).single { it.component == fixture.flattenToShortString() }.enabled)
+            GuardStore.pin(app, fixture.flattenToShortString(), GuardPolicy.NOTIFY)
+            assertTrue(GuardStore.pins(app).any { it.component == fixture.flattenToShortString() })
+            assertGuardStartsWithBlockedChannel()
         } finally {
             if (fixture in configured()) {
                 runBlocking { setAccessibilityServiceEnabled(app, fixture.flattenToShortString(), false) }
             }
         }
         assertEquals(before, configured())
+        assertFalse("Manual disable removes the pin", GuardStore.pins(app).any { it.component == fixture.flattenToShortString() })
+    }
+
+    private fun assertGuardStartsWithBlockedChannel() {
+        val notifications = checkNotNull(app.getSystemService(NotificationManager::class.java))
+        // This test exercises a newly installed emulator manager, not a user's channel preferences.
+        notifications.createNotificationChannel(NotificationChannel(
+            AccessibilityGuardService.CHANNEL, "Accessibility Guard", NotificationManager.IMPORTANCE_NONE))
+        assertFalse("Guard notification drawer is blocked", AccessibilityGuardService.visible(app))
+        var activity: Activity? = null
+        try {
+            activity = instrumentation.startActivitySync(
+                Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            instrumentation.waitForIdleSync()
+            instrumentation.runOnMainSync { AccessibilityGuardService.start(app) }
+            val deadline = SystemClock.elapsedRealtime() + 7000
+            while (!GuardStore.view.value.active && SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(100)
+            assertTrue("Guard must start without notification visibility", GuardStore.view.value.active)
+            SystemClock.sleep(1200)
+            assertTrue("Reconciliation must not pause Guard because of notification visibility", GuardStore.view.value.active)
+        } finally {
+            instrumentation.runOnMainSync {
+                AccessibilityGuardService.pause(app)
+                activity?.finish()
+            }
+            instrumentation.waitForIdleSync()
+            notifications.deleteNotificationChannel(AccessibilityGuardService.CHANNEL)
+        }
     }
 
     @Test fun enabledProtectionKeepsToolsHiddenUntilAuthentication() {
@@ -83,6 +119,7 @@ class LabsSmokeTest {
             awaitText("Unlock Labs tools")
             assertNull(findText("Service Doctor"))
             assertNull(findText("Inspect services"))
+            assertNull(findText("Accessibility Guard"))
         } finally {
             instrumentation.runOnMainSync { activity?.finish() }
             assertTrue(prefs.edit().putBoolean("protect_labs", previous).commit())

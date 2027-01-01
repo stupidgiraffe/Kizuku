@@ -304,3 +304,9 @@ For the next preview, exercise an upgrade from the **actual published Preview 5*
 and verify that the UID, ADB identity and independent role grants survive.
 Require launcher checks on circular and rounded-square masks and a real Android
 17 root-manager prompt before claiming physical-device coverage.
+
+
+## Preview 8 · Accessibility and app links
+
+- [Morphe Manager 2.14.0-dev.8](https://github.com/MorpheApp/morphe-manager/blob/b3cc05432e9655d7bd6b0a74b6b1bb021311c711/app/src/main/java/app/morphe/manager/domain/links/AppLinksManager.kt) uses stock Shizuku Binder shell commands for app-link user selection and handling. Kizuku supports those two commands on Android's real package service while retaining its client authorization and target validation. No general shell-command forwarding is added.
+- [Accessibility Guard](ACCESSIBILITY-GUARD.md) is an independent event-driven implementation; it uses the existing manager and host rather than adding its own startup transport.

@@ -79,13 +79,31 @@ case "${KIZUKU_TEST_DEVICE_OWNER:-false}" in
   only) scripts/device-owner-acceptance.sh "${1:-artifacts}"; exit 0 ;;
   true) scripts/device-owner-acceptance.sh "${1:-artifacts}" ;;
 esac
+# adbd can close its own transport while changing privilege. The command's
+# exit code alone is not evidence of the resulting UID. Retry only the
+# transport transition, and require the real expected UID before any tests.
+switch_adb_uid() {
+  local action=$1 expected_uid=$2 actual_uid
+  for attempt in $(seq 1 4); do
+    timeout 15 adb wait-for-device || true
+    actual_uid=$(timeout 10 adb shell id -u 2>/dev/null | tr -d '\r' || true)
+    if [[ "$actual_uid" == "$expected_uid" ]]; then return 0; fi
+    echo "Switching emulator adbd to UID $expected_uid (attempt $attempt)"
+    timeout 15 adb "$action" || true
+    timeout 30 adb wait-for-device || true
+    actual_uid=$(timeout 10 adb shell id -u 2>/dev/null | tr -d '\r' || true)
+    if [[ "$actual_uid" == "$expected_uid" ]]; then return 0; fi
+    sleep 2
+  done
+  echo "Could not establish emulator adbd UID $expected_uid"
+  return 1
+}
+
 shell_status=0
 root_status=0
 KIZUKU_EVIDENCE_DIR=smoke-evidence/shell scripts/emulator-smoke.sh "${1:-artifacts}" || shell_status=$?
 if [[ "${KIZUKU_TEST_ROOT:-false}" == true ]]; then
-  adb root
-  timeout 30 adb wait-for-device
-  test "$(adb shell id -u | tr -d '\r')" == 0
+  switch_adb_uid root 0
   if (( shell_status != 0 )); then
     adb shell pkill -x kizuku_server || true
     adb uninstall io.github.stupidgiraffe.kizuku || true
@@ -98,8 +116,7 @@ if [[ "${KIZUKU_TEST_SIGNED_UPDATE:-false}" == true ]]; then
   # Finish the isolated upgrade scenario last: Android's replacement installer
   # can leave its completion Activity over later installer confirmations.
   adb shell pkill -x kizuku_server || true
-  adb unroot || true
-  timeout 30 adb wait-for-device
+  switch_adb_uid unroot 2000
   for package in io.github.stupidgiraffe.kizuku.test io.github.stupidgiraffe.kizuku.testclient io.github.stupidgiraffe.kizuku; do
     adb uninstall "$package" || true
   done

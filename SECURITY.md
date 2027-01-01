@@ -34,7 +34,8 @@ recovery requires the owner UI or a connection authorized to reveal those record
 This does not block builds using the encrypted GitHub secrets. Never regenerate this identity or use another
 project's key. No private signing material is in the repository.
 
-Signed release publication is manual and depends on build, lint, unit tests,
+Signed release publication requires an explicit manual dispatch or a main-branch
+version bump in a `release:` commit, and depends on build, lint, unit tests,
 and runtime acceptance of the same signed APKs as UID 2000 and UID 0 on
 Android 16 and 17, including an in-place upgrade from the previous signed preview.
 The compatibility APK is built with the same certificate and bundled byte-for-byte.

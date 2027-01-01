@@ -1,13 +1,21 @@
-# Kizuku 0.2.0 Preview 6
+# Kizuku 0.2.0 Preview 8
 
-- Connected Home shows your current host, live access counts and direct routes to Shizuku apps, the Axeron shell and modules. Activation options return when the service stops.
-- Settings > Appearance adds persistent System, Light and Dark mode, plus optional Android 12+ wallpaper colors. System bars and manager permission dialogs follow the selected theme.
-- The launcher icon uses the original art with a tighter crop and blue-violet edges.
-- Search installed modules by name, ID, author, description or format. Filter by enabled state or WebUI support. Expand Details for service controls, logs, shortcuts and uninstall.
-- Choose read-only or allow commands for one WebUI session. Kizuku checks the current privilege level before opening the page.
-- Axeron installers that use `SKIPUNZIP=1` can extract their own payload. Kizuku checks the archive before running the installer, then looks for actions, services and WebUI files again.
-- Ordinary navigation allows side panels and other user overlays. Sensitive approval dialogs retain overlay protection.
+Keep the accessibility tools you rely on working, without constantly returning to Android Settings.
 
-Root and ADB have separate grants and module libraries. Install only trusted ZIPs. Installer scripts can run with the full privileges of the selected host. BusyBox-specific installers and network WebUIs remain outside the tested scope.
+## Accessibility Guard
 
-When upgrading from a signed preview, use the signed manager APK and restart the service. Update the compatibility companion in Settings if prompted.
+- In Labs, pin an enabled accessibility service and choose **Keep enabled** or **Notify me**. Guard watches for changes and can restore a selected service after a confirmed loss.
+- Uses the connected Root or ADB host. Monitoring is event-driven; there is no separate privileged daemon or continuous polling.
+- Notifications are optional. When disabled, Guard continues to work and its status and Pause control remain in Labs.
+- Pause, unpin or disable a service in Kizuku at any time. External Settings changes may be reversed for a pin set to Keep enabled; uncertain or repeated losses are held for review.
+
+## Shizuku compatibility
+
+- Morphe's **Enable automatically** and individual supported-web-link toggles can use Kizuku's Shizuku connection. Select links for re-signed apps without approving each domain in Android Settings.
+- App-link commands use the current authenticated host and the client's existing Shizuku grant. The package-service command path is limited to link selection and handling.
+
+## Installing
+
+Download **Kizuku-v0.2.0-preview.8.apk** under Assets. Existing permanently signed Kizuku installations can update in place. Restart the Kizuku host after updating, and update the compatibility companion in Settings if prompted.
+
+Guard starts off until you enable it with a pin. After stopping Kizuku or rebooting, resume Guard manually. Android and OEM behavior can vary, and this is still a preview.

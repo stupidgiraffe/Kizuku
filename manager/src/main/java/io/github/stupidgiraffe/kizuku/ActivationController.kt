@@ -271,6 +271,7 @@ class ActivationController private constructor(private val app:Application) {
     }
 
     private suspend fun stopCore(): String? {
+        AccessibilityGuardService.pause(app)
         wanted = false
         recoveryJob?.cancel()
         cancelActivation()
@@ -464,7 +465,7 @@ class ActivationController private constructor(private val app:Application) {
         }
         return true
     }
-    fun safeMode(enabled:Boolean){scope.launch(Dispatchers.IO){try{AuthorizationStore.safeMode(app,enabled);CoreConnection.service?.setSafeMode(enabled);refresh()}catch(e:Exception){notice(e.message?:"Cannot update safe mode")}}}
+    fun safeMode(enabled:Boolean){if(enabled) AccessibilityGuardService.pause(app);scope.launch(Dispatchers.IO){try{AuthorizationStore.safeMode(app,enabled);CoreConnection.service?.setSafeMode(enabled);refresh()}catch(e:Exception){notice(e.message?:"Cannot update safe mode")}}}
     fun notice(message:String){mutable.update { it.copy(message=message) }}
     companion object {
         @Volatile private var instance:ActivationController?=null

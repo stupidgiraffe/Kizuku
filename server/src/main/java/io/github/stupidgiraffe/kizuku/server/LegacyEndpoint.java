@@ -6,12 +6,14 @@ import android.os.IBinder;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
 import android.os.Process;
 import android.os.RemoteException;
 import java.util.concurrent.ConcurrentHashMap;
 import io.github.stupidgiraffe.kizuku.api.Protocol;
 import io.github.stupidgiraffe.kizuku.core.Capability;
 import io.github.stupidgiraffe.kizuku.core.ClientIdentity;
+import io.github.stupidgiraffe.kizuku.core.PackageShellCommandPolicy;
 import moe.shizuku.api.BinderContainer;
 import moe.shizuku.server.IRemoteProcess;
 import moe.shizuku.server.IShizukuApplication;
@@ -184,6 +186,36 @@ final class LegacyEndpoint extends IShizukuService.Stub {
     @Override public int getFlagsForUid(int uid, int mask) { host.enforceManager(); throw unsupported(); }
     @Override public void updateFlagsForUid(int uid, int mask, int value) { host.enforceManager(); throw unsupported(); }
     private static UnsupportedOperationException unsupported() { return new UnsupportedOperationException("Not implemented in the foundation build"); }
+    private boolean forwardPackageLinkCommand(IBinder target, Parcel data, Parcel reply) throws RemoteException {
+        // Decode and rebuild the narrow Binder.onTransact shell-command wire. Never proxy an
+        // unchecked shell callback, parcel tail or arbitrary command. PFD copies close locally.
+        try (ParcelFileDescriptor input = data.readFileDescriptor();
+             ParcelFileDescriptor output = data.readFileDescriptor();
+             ParcelFileDescriptor error = data.readFileDescriptor()) {
+            String[] args = data.createStringArray();
+            IBinder shellCallback = data.readStrongBinder();
+            IBinder receiver = data.readStrongBinder();
+            if (input == null || output == null || error == null || shellCallback != null ||
+                receiver == null || data.dataAvail() != 0 || !PackageShellCommandPolicy.allows(args))
+                throw new SecurityException("Unsupported package shell command");
+            Parcel forwarded = Parcel.obtain();
+            long identity = Binder.clearCallingIdentity();
+            try {
+                forwarded.writeFileDescriptor(input.getFileDescriptor());
+                forwarded.writeFileDescriptor(output.getFileDescriptor());
+                forwarded.writeFileDescriptor(error.getFileDescriptor());
+                forwarded.writeStringArray(args);
+                forwarded.writeStrongBinder(null);
+                forwarded.writeStrongBinder(receiver);
+                return target.transact(PackageShellCommandPolicy.TRANSACTION, forwarded, reply, 0);
+            } finally {
+                Binder.restoreCallingIdentity(identity);
+                forwarded.recycle();
+            }
+        } catch (java.io.IOException failure) {
+            throw new IllegalStateException("Could not close package command descriptors", failure);
+        }
+    }
     @Override public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         if (data.dataSize() > Protocol.MAX_IPC_BYTES) throw new SecurityException("IPC size limit exceeded");
         if (code == 14 && reply != null) { // Stock attachApplication through API 12.
@@ -203,6 +235,16 @@ final class LegacyEndpoint extends IShizukuService.Stub {
         data.enforceInterface("moe.shizuku.server.IShizukuService");
         Client c = client(true); IBinder target = data.readStrongBinder(); int targetCode = data.readInt();
         int targetFlags = c.apiVersion() >= 13 ? data.readInt() : flags;
+        if (targetCode == PackageShellCommandPolicy.TRANSACTION) {
+            // Stock clients such as Morphe use the Binder shell-command wire instead of newProcess.
+            // Admit only the real PackageManager, a synchronous call, and the user-link commands.
+            IBinder packageService;
+            try { packageService = PlatformBridge.systemService("package"); }
+            catch (Exception failure) { throw new SecurityException("Package service unavailable", failure); }
+            if (target == null || targetFlags != 0 || reply == null || !target.equals(packageService))
+                throw new SecurityException("Invalid package shell command target");
+            return forwardPackageLinkCommand(target, data, reply);
+        }
         if (target == null || targetCode < IBinder.FIRST_CALL_TRANSACTION || targetCode > IBinder.LAST_CALL_TRANSACTION || (targetFlags & ~IBinder.FLAG_ONEWAY) != 0)
             throw new SecurityException("Invalid Binder target transaction");
         boolean verifiedTarget = false;
