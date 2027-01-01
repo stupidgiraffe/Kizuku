@@ -29,16 +29,20 @@ manager_header="package: name='$manager' versionCode='"
 candidate_code=${manifest#"$manager_header"}
 candidate_code=${candidate_code%%\'*}
 [[ $candidate_code =~ ^[1-9][0-9]*$ ]] || { echo 'Candidate manifest has no valid manager versionCode'; exit 1; }
-# Keep Preview 4 only for reproducing the previously tested Preview 5 upgrade.
-# All newer builds must upgrade from the published Preview 5 and preserve its data.
+# Keep older fixtures for reproducing prior releases. Current candidates must
+# install over the latest published signed preview and preserve its data.
 if (( candidate_code == 8 )) && [[ ${KIZUKU_REQUIRE_NEWER_VERSION:-false} != true ]]; then
   preview_version=0.2.0-preview.4
   preview_code=7
   preview_hash=303bde32afa6e03ad9ea5154dddaa6f70c97f8a7ee7cb70474ddb694fbff2d2a
-else
+elif (( candidate_code == 9 )) && [[ ${KIZUKU_REQUIRE_NEWER_VERSION:-false} != true ]]; then
   preview_version=0.2.0-preview.5
   preview_code=8
   preview_hash=59d8928c8507f4767652cb44a0dcec8f5b966b3b74ea5a5ae5dba46bec75bf85
+else
+  preview_version=0.2.0-preview.6
+  preview_code=9
+  preview_hash=2842cb8465ce9f857249bf6e7b831e51e18501d8489c0161041a5fe11bb6e326
 fi
 if (( candidate_code <= preview_code )); then
   echo "Candidate versionCode $candidate_code must exceed $preview_code"

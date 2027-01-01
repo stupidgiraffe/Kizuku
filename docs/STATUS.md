@@ -1,9 +1,25 @@
 # Implementation state
 
-Updated 2026-12-27. Canonical Plane mainline #3:
+Updated 2027-01-01. Canonical Plane mainline #3:
 `68ff91b5-1e6c-4a37-b755-8d284b4fffb4`.
 
-## Appearance follow-up
+## Preview 8 · Accessibility Guard and app links
+
+Version code 11, permanently signed. Adds opt-in accessibility monitoring and restoration,
+optional notification visibility, and the Shizuku package-service app-link commands used
+by Morphe Manager. See [release notes](RELEASE_NOTES.md) and the
+[Guard guide](ACCESSIBILITY-GUARD.md).
+
+- [Candidate signed build and acceptance](https://github.com/stupidgiraffe/Kizuku/actions/runs/53064167549):
+  compile, lint, core tests, signature verification and both device-policy suites passed.
+  Android 17 ADB runtime passed Labs and Shizuku wire tests, then lost the adbd transport
+  while switching to root. The release harness now verifies the actual UID after bounded
+  transport retries; it does not waive either privilege-mode test.
+- Publication requires successful signed Android 16/17 runtime and device-policy acceptance.
+  The in-place update fixture is the published Preview 6 APK with the pinned SHA-256 digest.
+  The existing permanent manager and companion signing identities are unchanged.
+
+## Historical: Preview 6 appearance follow-up
 
 Preview 6 runtime changes were squash-merged as PR #8. Appearance settings
 add persistent System, Light and Dark modes and optional Android 12+ wallpaper
@@ -16,7 +32,7 @@ The Android 17 runner timed out at emulator framework startup before app
 installation. Signed acceptance on both Android versions remains mandatory
 for publication.
 
-## Development branch · Home and modules
+## Historical: Preview 6 home and modules
 
 Based on main `6f888b5` with the overlay and installer changes from PR #7
 (`dbac74f`). Development candidate 0.2.0-preview.6 (9). No signing, companion identity or grant migrations.
@@ -59,7 +75,7 @@ the signed suite before shipping. Check that the UID, keys and separate
 grants survive, then verify launcher masks, overlays and real root-manager
 prompts on an explicitly authorized device.
 
-## Published 0.2.0 Preview 5
+## Historical: Published 0.2.0 Preview 5
 
 [Download the signed APK](https://github.com/stupidgiraffe/Kizuku/releases/download/v0.2.0-preview.5/Kizuku-v0.2.0-preview.5.apk) · [Release notes and checksum](https://github.com/stupidgiraffe/Kizuku/releases/tag/v0.2.0-preview.5) · [Signed Android 16/17 acceptance](https://github.com/stupidgiraffe/Kizuku/actions/runs/45746966514) · [Compatibility matrix](UPSTREAMS.md#preview-5-integration)
 
@@ -321,7 +337,7 @@ preserved in git history. No unchanged failure was blindly rerun.
    download-to-install cycle against a newer signed APK remain open.
 
 
-### 2027-01-01 — Preview 8 (test branch)
+### 2027-01-01 — Preview 8 implementation and candidate checks
 - Accessibility Guard retains the real foreground-service lifecycle with notification drawer visibility optional; user can pause in Labs or Android active-app controls. Notify-only pins report in Labs when notifications are blocked.
 - Morphe Manager's supported web links use stock Shizuku Binder shell-command forwarding to the package manager, not newProcess. Allow only the two user-selected app-link commands on the actual package service, at the authenticated host UID and existing Shizuku capability. Validate and reconstruct the parcel; reject arbitrary shell commands, other service targets and cross-user/all-package syntax.
 - Test additions cover the exact Morphe bulk and individual wire calls, denied grants, unrelated commands, app-link readback, and blocked notification-channel startup. The previous Preview 7 Android 37 runtime and both device-policy acceptance jobs passed; Android 36 runtime failed in the wireless pairing-dialog timeout, not an observed Guard failure.
