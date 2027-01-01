@@ -18,7 +18,7 @@
       ],
       "pushed_at": "2025-06-18T04:21:02Z",
       "license": "Apache-2.0",
-      "stars": 38368,
+      "stars": 38481,
       "archived": false,
       "fork": false
     },
@@ -40,7 +40,7 @@
       ],
       "pushed_at": "2026-12-20T11:19:17Z",
       "license": "Apache-2.0",
-      "stars": 491,
+      "stars": 494,
       "archived": false,
       "fork": false
     },
@@ -62,7 +62,7 @@
       ],
       "pushed_at": "2026-12-30T17:29:14Z",
       "license": "Apache-2.0",
-      "stars": 2112,
+      "stars": 2114,
       "archived": false,
       "fork": false
     },
@@ -72,10 +72,7 @@
       "url": "https://github.com/thejaustin/ShizukuPlus",
       "description": "Shizuku+ brings Root/ADB/Dhizuku unification, a Plus API suite, OneUI/Android 16+ support, M3E theming, TCP connectivity, improved customization, & more.",
       "head": "7dc2289581b7df12dd49e8603b7445ac3d217d08",
-      "head_changes": [
-        "fix(plugin): build the crash reporting add-on with the SDK the app uses",
-        "Merge pull request #786 from thejaustin/fix/sentry-plugin-packaging"
-      ],
+      "head_changes": [],
       "commit_subject": "Merge pull request #786 from thejaustin/fix/sentry-plugin-packaging",
       "release": "13.7.0.r3806",
       "release_url": "https://github.com/thejaustin/ShizukuPlus/releases/tag/13.7.0.r3806",
@@ -87,7 +84,7 @@
       ],
       "pushed_at": "2026-12-30T04:53:36Z",
       "license": "Apache-2.0",
-      "stars": 2356,
+      "stars": 2365,
       "archived": false,
       "fork": false
     },
@@ -109,7 +106,7 @@
       ],
       "pushed_at": "2026-12-16T05:55:05Z",
       "license": "Apache-2.0",
-      "stars": 337,
+      "stars": 339,
       "archived": false,
       "fork": false
     },
@@ -118,17 +115,9 @@
       "origin": "curated",
       "url": "https://github.com/rushiranpise/Shizuku-Next",
       "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
-      "head": "44605020fa64bac2b67ad586ce57ce4170022664",
-      "head_changes": [
-        "feat(manager): finish Compose migration and manager UI polish",
-        "feat(dhizuku): support device owner ownership transfer",
-        "fix(adb): turn wireless debugging off after every start",
-        "fix(home): show full USB debugging label on watches",
-        "fix(home): show USB icon on watches",
-        "fix(watch): fit the grant dialog on the watch screen",
-        "fix(stealth): rename resource table package in hidden copies"
-      ],
-      "commit_subject": "fix(stealth): rename resource table package in hidden copies",
+      "head": "4f48d1775aed1f26f08039da2c4c3f973a589768",
+      "head_changes": [],
+      "commit_subject": "chore(i18n): new translations from Crowdin",
       "release": "v14.0.48-next",
       "release_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.48-next",
       "release_published": "2026-12-29T05:29:57Z",
@@ -137,9 +126,9 @@
         "Apps:** Added app freezing through long press and Device Owner support.",
         "Startup:** Integrated no-Wi-Fi startup into Wireless Debugging."
       ],
-      "pushed_at": "2026-12-30T21:44:11Z",
+      "pushed_at": "2026-12-31T03:26:43Z",
       "license": "Apache-2.0",
-      "stars": 4560,
+      "stars": 4629,
       "archived": false,
       "fork": false
     },
@@ -161,7 +150,7 @@
       ],
       "pushed_at": "2026-12-28T13:00:24Z",
       "license": "Apache-2.0",
-      "stars": 439,
+      "stars": 441,
       "archived": false,
       "fork": false
     },
@@ -170,27 +159,31 @@
       "origin": "curated",
       "url": "https://github.com/krishna3163/OmniShizuku",
       "description": "An open-source Android utility for Shizuku, ADB, and Dhizuku workflows, with tools for Android phones, Android TV, and Wear OS.",
-      "head": "e66fb88bad5543a2d59050cf910a68b12d09d8bc",
+      "head": "b77f097499630ef19c4724a9faba5cc99e651d03",
       "head_changes": [
-        "fix(sound,dolphy): add Shizuku sound toggles/WRITE_SETTINGS grant and stop Dolphy from claiming APK files",
-        "fix(home): delay detail unmount after predictive back snap to avoid WindowOnBackInvokedDispatcher crash",
-        "fix(audit): remove all 25 !! assertions, fix predictive back & SafeProcessRunnerTest, add Compose keys",
-        "fix(audit): remove all 25 !! assertions, add Compose keys & cross-platform SafeProcessRunnerTest",
-        "fix(security,gestures): add ACCESS_NOTIFICATION_POLICY for Modes access, enforce SecureRandom, tighten workflow permissions & pin commons-compress",
-        "fix(deps): apply security resolution strategy to root buildscript and Guava Android variant",
-        "fix(freezer): pass --user 0 on defrost, add default-state fallback & clear errors",
-        "Merge pull request #1626 from krishna3163/fix/freezer-defrost-user-flag",
-        "feat(recommendations): sync awesome-shizuku README with categories and tests",
-        "Merge pull request #1632 from krishna3163/feat/recommendations-awesome-shizuku-sync"
+        "feat(i18n): complete and fix Brazilian Portuguese (pt-BR) translation",
+        "feat(i18n): complete and fix Brazilian Portuguese (pt-BR) translation",
+        "fix(i18n): address pt-BR review feedback and register pt-BR in LanguageCatalog",
+        "feat(dolphy,i18n): extract hardcoded Russian UI strings to strings.xml",
+        "fix(telemetry): set GlitchTip release/environment in SentryAndroid and pass SENTRY_DSN in CI",
+        "perf(anr): offload main-thread disk, bitmap, and prefs I/O in ModulesScreen and CatalogScreen",
+        "Merge pull request #1640 from krishna3163/fix/glitchtip-release-tagging",
+        "Merge pull request #1641 from krishna3163/perf/anr-prevention-modules-catalog",
+        "fix(soundmaster): disable SoundMaster DSP by default on fresh install",
+        "Merge pull request #1645 from krishna3163/fix/soundmaster-default-off"
       ],
-      "commit_subject": "Merge pull request #1634 from krishna3163/dev",
-      "release": "v3.0.0-dev.92",
-      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-dev.92",
-      "release_published": "2026-12-31T02:18:19Z",
-      "release_notes": [],
-      "pushed_at": "2026-12-31T02:18:18Z",
+      "commit_subject": "Merge pull request #1647 from krishna3163/dev",
+      "release": "v3.0.0-main.2281",
+      "release_url": "https://github.com/krishna3163/OmniShizuku/releases/tag/v3.0.0-main.2281",
+      "release_published": "2026-12-31T20:27:35Z",
+      "release_notes": [
+        "OmniShizuku v3.0.0-main.2281",
+        "Changes Since:** `v3.0.0-dev.99` ([Full Diff](https://github.com/krishna3163/OmniShizuku/compare/v3.0.0-dev.99...b77f097499630ef19c4724a9faba5cc99e651d03))",
+        "1 Universal Release APK (Recommended) `01-omnishizuku-v3.0.0-main.2281-universal-release.apk`"
+      ],
+      "pushed_at": "2026-12-31T20:27:35Z",
       "license": "GPL-3.0",
-      "stars": 257,
+      "stars": 260,
       "archived": false,
       "fork": false
     },
@@ -212,7 +205,7 @@
       ],
       "pushed_at": "2026-11-21T09:47:30Z",
       "license": "Apache-2.0",
-      "stars": 62,
+      "stars": 63,
       "archived": false,
       "fork": true
     },
@@ -221,20 +214,25 @@
       "origin": "curated",
       "url": "https://github.com/cr1437/Shizako",
       "description": "猫耳看板娘的系统权限助手：不 Root 也能用特权 API，兼容 Shizuku-API 生态（官方 SDK 应用零改动直连） A catgirl-mascot privileged-API assistant for Android. Shizuku-API compatible — apps built on the official SDK conne",
-      "head": "9f4a939867dc603ecec7187d81e052a5c4e10237",
-      "head_changes": [],
-      "commit_subject": "Merge branch 'main' of https://github.com/cr1437/Shizako",
-      "release": "zako4.50",
-      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.50",
-      "release_published": "2026-12-27T08:53:38Z",
-      "release_notes": [
-        "This release adds an official Miuix glass interface style and a bottom-bar label visibility switch, and fixes first-run setup progress loss, Miuix bottom-bar transparency artifacts, and custom backgro",
-        "Fixed first-run setup progress loss: the current step and disclaimer agreement are now saved immediately, so swiping the app away from Recents or force-stopping it resumes at the last reached step ins",
-        "Fixed Miuix bottom navigation bar transparency artifacts where the bar turned grey, black, or washed-out white depending on scrolling content: the bar now samples an opaque window background and the r"
+      "head": "5208de03588b390915e8609eaea3bc035596640c",
+      "head_changes": [
+        "fix: 同步安全修复、显示与可读性改造、Dhizuku 转移与 MD3 Expressive 迁移",
+        "fix: 修复 Miuix 风格专项问题、升级 miuix 0.9.5-rc08 并补充验证文档",
+        "fix: 修复设备验证发现的 MD3 底栏、翻转主题弹窗文字与无障碍错误卡片三项缺陷",
+        "fix: 修复验证可疑项中的开关滑块、授权列表刷新与弹窗重复文案"
       ],
-      "pushed_at": "2026-12-31T02:15:41Z",
+      "commit_subject": "chore: 删除 VERIFICATION.md",
+      "release": "zako4.51元旦特供",
+      "release_url": "https://github.com/cr1437/Shizako/releases/tag/zako4.51%E5%85%83%E6%97%A6%E7%89%B9%E4%BE%9B",
+      "release_published": "2026-12-31T18:03:38Z",
+      "release_notes": [
+        "这一版新增「转移设备所有者」与 MD3 Material 3 Expressive 官方组件升级，并集中修复存储代理、Dhizuku、自动化与三种界面风格在安全、对比度与交互上的多处问题。**",
+        "新增「转移设备所有者」：在 Dhizuku 页面可以把 Shizako 持有的设备所有者转移给另一个已声明支持所有权转移的 Device Admin 应用（Android 9 及以上）。选择目标并二次确认后完成转移；成功后 Shizako 自动关闭 Dhizuku 模式并清空本地授权白名单，失败时保持原状态并给出原因。",
+        "修复“撤销本批次”在快照缺失时按“原本无授权”处理、可能误删用户已有授权或清空已有 Dhizuku 委派的问题，现在缺少快照会跳过该项并说明原因。"
+      ],
+      "pushed_at": "2027-01-01T01:49:12Z",
       "license": "Apache-2.0",
-      "stars": 412,
+      "stars": 420,
       "archived": false,
       "fork": false
     },
@@ -256,7 +254,7 @@
       ],
       "pushed_at": "2026-12-10T15:05:12Z",
       "license": "MPL-2.0",
-      "stars": 2364,
+      "stars": 2371,
       "archived": false,
       "fork": false
     },
@@ -278,7 +276,7 @@
       ],
       "pushed_at": "2026-11-01T15:16:29Z",
       "license": "Apache-2.0",
-      "stars": 1651,
+      "stars": 1652,
       "archived": false,
       "fork": false
     },
@@ -318,7 +316,7 @@
       "release_notes": [],
       "pushed_at": "2026-11-22T09:08:48Z",
       "license": "Apache-2.0",
-      "stars": 165,
+      "stars": 166,
       "archived": false,
       "fork": false
     },
@@ -340,7 +338,7 @@
       ],
       "pushed_at": "2026-12-29T16:38:23Z",
       "license": "Apache-2.0",
-      "stars": 301,
+      "stars": 302,
       "archived": false,
       "fork": true
     },
@@ -360,7 +358,7 @@
       ],
       "pushed_at": "2026-07-15T03:12:10Z",
       "license": "Apache-2.0",
-      "stars": 7686,
+      "stars": 7707,
       "archived": false,
       "fork": true
     },
@@ -382,7 +380,7 @@
       ],
       "pushed_at": "2026-12-28T19:52:48Z",
       "license": "GPL-3.0",
-      "stars": 5438,
+      "stars": 5467,
       "archived": false,
       "fork": false
     },
@@ -474,41 +472,25 @@
       "archived": false,
       "fork": false
     },
-    "567tyu/stellar-next": {
-      "name": "567tyu/stellar-next",
-      "origin": "GitHub search",
-      "url": "https://github.com/567tyu/stellar-next",
-      "description": "stellar-next 1.0 — personal build of stellar (ADB-only Shizuku fork, Zayu-style Material 3)",
-      "head": "20f6d74bbad2244683765e5c8717f519c62cb7c6",
-      "head_changes": [],
-      "commit_subject": "2.1: mask style follows the root manager's chrome (heading title, labelled tabs)",
-      "release": "v2.1-next",
-      "release_url": "https://github.com/567tyu/stellar-next/releases/tag/v2.1-next",
-      "release_published": "2026-12-04T13:54:44Z",
-      "release_notes": [],
-      "pushed_at": "2026-12-04T13:54:43Z",
-      "license": "Apache-2.0",
-      "stars": 1,
-      "archived": false,
-      "fork": false
-    },
     "devprateekagrawal/shizuku-next-enhanced": {
       "name": "devprateekagrawal/shizuku-next-enhanced",
       "origin": "GitHub search",
       "url": "https://github.com/devprateekagrawal/shizuku-next-enhanced",
       "description": "Enhanced fork of Shizuku-Next: adds a per-app recovery grace period so apps that block debugging can run while Shizuku auto-recovers. Credit: RikkaApps/Shizuku, thedjchi, rushiranp",
-      "head": "cd41cb3dfc42be5505726c2d1f2fe627a8def407",
-      "head_changes": [],
-      "commit_subject": "README: list the Shizuku-Next features in 14.1.21",
-      "release": "v14.1.21-next-enhanced",
-      "release_url": "https://github.com/devprateekagrawal/shizuku-next-enhanced/releases/tag/v14.1.21-next-enhanced",
-      "release_published": "2026-12-23T17:35:20Z",
-      "release_notes": [
-        "Adds the newer Shizuku-Next features, each tested on a phone one at a time. Hiding and Restart work as in 14.1.4.",
-        "Permission history",
-        "Not included yet: persistent ADB port, work profile support, start without Wi-Fi."
+      "head": "b3891559c6a9dd5be015d4dd82b11c4796619b1e",
+      "head_changes": [
+        "Version 14.1.22: pairing crypto in Rust"
       ],
-      "pushed_at": "2026-12-28T13:40:10Z",
+      "commit_subject": "Changelog: the parts rewritten in Rust",
+      "release": "v14.1.24-next-enhanced",
+      "release_url": "https://github.com/devprateekagrawal/shizuku-next-enhanced/releases/tag/v14.1.24-next-enhanced",
+      "release_published": "2026-12-31T17:31:05Z",
+      "release_notes": [
+        "Starter** (`libshizuku.so`), the program that starts the Shizuku server over ADB or root. Its messages, exit codes,",
+        "Wireless pairing** (`libadb.so`): the key exchange and encryption steps behind the pairing code. (14.1.22)",
+        "The thin layer that connects the pairing code to the app, and BoringSSL, which does the cryptography itself."
+      ],
+      "pushed_at": "2026-12-31T17:31:04Z",
       "license": "Apache-2.0",
       "stars": 3,
       "archived": false,
@@ -549,6 +531,28 @@
         "An app installed after the service started no longer disappears from app management after its permission is toggled for the first time; its package membership is now recorded correctly."
       ],
       "pushed_at": "2026-12-30T13:53:21Z",
+      "license": "Apache-2.0",
+      "stars": 0,
+      "archived": false,
+      "fork": false
+    },
+    "QFYNAwn/shizuku-extra": {
+      "name": "QFYNAwn/shizuku-extra",
+      "origin": "GitHub search",
+      "url": "https://github.com/QFYNAwn/shizuku-extra",
+      "description": "Shizuku Extra — an Android Shizuku fork with a Liquid Glass UI, appearance customization, a built-in terminal, searchable all-app authorization, and an optional root/ADB service wa",
+      "head": "6afaa5b2abed5a9a616b0bd62eae320f264c7666",
+      "head_changes": [],
+      "commit_subject": "Add optional ADB Shell UID 2000 downgrade",
+      "release": "v1.0.9beta2.0",
+      "release_url": "https://github.com/QFYNAwn/shizuku-extra/releases/tag/v1.0.9beta2.0",
+      "release_published": "2027-01-01T01:47:09Z",
+      "release_notes": [
+        "Shizuku Extra v1.0.9beta2.0",
+        "Optional service watchdog in Settings - Startup: restarts a stopped or frozen Shizuku service using the last start method (root or wireless ADB), with a persistent notification, periodic fallback chec",
+        "User, ADB, ADB Shell, and Root modes"
+      ],
+      "pushed_at": "2027-01-01T01:47:08Z",
       "license": "Apache-2.0",
       "stars": 0,
       "archived": false,
