@@ -11,7 +11,8 @@ by Morphe Manager. See [release notes](RELEASE_NOTES.md) and the
 [Guard guide](ACCESSIBILITY-GUARD.md).
 
 - [Candidate signed build and acceptance](https://github.com/stupidgiraffe/Kizuku/actions/runs/53064167549):
-  compile, lint, core tests, signature verification and both device-policy suites passed.
+  compile, lint, core tests, signature verification, both device-policy suites and
+  Android 16 runtime (ADB, root and signed Preview 5 update) passed.
   Android 17 ADB runtime passed Labs and Shizuku wire tests, then lost the adbd transport
   while switching to root. The release harness now verifies the actual UID after bounded
   transport retries; it does not waive either privilege-mode test.
